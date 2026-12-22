@@ -60,12 +60,12 @@ test('clinic and hospital cards share one style and the same actions', () => {
   });
 });
 
-test.each(['fa', 'en'])('only the hospital warns about its approximate pin (%s)', (lang) => {
+test.each(['fa', 'ps', 'en'])('only the hospital warns about its approximate pin (%s)', (lang) => {
   render(<LanguageProvider initialLang={lang}><Locations /></LanguageProvider>);
   const { locations, ui } = siteContent[lang];
   const hospital = locations.find((loc) => loc.type === 'hospital');
   const section = within(screen.getByRole('article', { name: hospital.name }));
-  const notice = section.getByText(lang === 'fa' ? /روی نقشه تقریبی است/ : /map pin is approximate/);
+  const notice = section.getByText(lang === 'ps' ? /ځای اټکلي/ : lang === 'fa' ? /روی نقشه تقریبی است/ : /map pin is approximate/);
   expect(notice).toBeVisible();
   const directions = section.getByRole('link', { name: ui.locations.directions });
   expect(directions.href).toContain('destination=34.53086620344728,69.10817832799977');
@@ -74,7 +74,7 @@ test.each(['fa', 'en'])('only the hospital warns about its approximate pin (%s)'
     expect(control).toHaveAccessibleDescription(hospital.name + ' ' + notice.textContent);
   }
   fireEvent.click(toggle);
-  const frame = section.getByTitle(ui.locations.mapOf + ' ' + hospital.name);
+  const frame = section.getByTitle(ui.locations.mapOf.replace('{name}', hospital.name));
   expect(frame.src).toContain('q=34.53086620344728,69.10817832799977');
   expect(frame).toHaveAccessibleDescription(hospital.name + ' ' + notice.textContent);
   expect(screen.getAllByText(notice.textContent)).toHaveLength(1);

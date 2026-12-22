@@ -42,3 +42,15 @@ test('time-dependent opening status is not baked into the HTML', () => {
 test('the head marker is replaced', () => {
   expect(renderPage('fa', TEMPLATE)).not.toContain('x-seo-head');
 });
+
+test('Pashto prerenders the local script, localized count and sharing metadata', () => {
+  const html = renderPage('ps', TEMPLATE);
+  expect(html).toContain('<html lang="ps-AF" dir="rtl">');
+  expect(html).toContain('ډاکټر محمد احسان وردګ');
+  expect(html).toContain('۲۲ عملیات');
+  expect(html).toContain('د اپنډېکس ایستل');
+  expect(html).toContain('<link rel="canonical" href="https://drjebran.com/ps/" />');
+  expect(html).toContain('<meta property="og:image" content="https://drjebran.com/images/clinic-ps.jpg" />');
+  expect(html).toContain('<meta property="og:locale" content="ps_AF" />');
+  expect(html).not.toMatch(/نن د مازدیګر|سبا د مازدیګر|اوس پرانیستی دی/);
+});

@@ -9,14 +9,17 @@ export default function useCopy(resetMs = 2500) {
 
   const copy = async (text) => {
     clearTimeout(timer.current);
+    let success = false;
     try {
       if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
       await navigator.clipboard.writeText(text);
+      success = true;
       setStatus('copied');
     } catch (e) {
       setStatus('failed');
     }
     timer.current = setTimeout(() => setStatus('idle'), resetMs);
+    return success;
   };
 
   return [status, copy];

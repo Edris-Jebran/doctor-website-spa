@@ -41,7 +41,7 @@ const Hero = () => {
             <Icon name="clock" className="w-6 h-6" />
             <div>
               <strong>{ui.locations.hours}</strong>
-              <span>{ui.locations.everyDay} {formatTime(hours.open, lang)} {ui.locations.to} {formatTime(hours.close, lang)}</span>
+              <span>{ui.locations.everyDay} <time dateTime={hours.open}>{formatTime(hours.open, lang)}</time> {ui.locations.to} <time dateTime={hours.close}>{formatTime(hours.close, lang)}</time></span>
               <small className={status?.state === 'open' ? 'is-open' : ''}>{statusText}</small>
             </div>
             <Icon name="chevron" />

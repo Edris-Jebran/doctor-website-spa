@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { trackWhatsAppClick } from '../utils/analytics';
 import { whatsappHref } from '../utils/contactLinks';
+import { localDigits } from '../utils/numbers';
 import Icon from './Icon';
 
 export default function Procedures() {
@@ -12,7 +13,7 @@ export default function Procedures() {
   const [open, setOpen] = useState(null);
   const shown = active ? procedures.filter((p) => p.regions.includes(active)) : procedures;
   const count = shown.length === 1 ? t.one :
-    t.count.replace('{n}', shown.length.toLocaleString(lang === 'fa' ? 'fa-AF' : 'en'));
+    t.count.replace('{n}', localDigits(shown.length, lang));
 
   return (
     <section id="surgery" className="section bg-muted" aria-labelledby="surgery-title">

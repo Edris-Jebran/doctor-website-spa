@@ -6,9 +6,9 @@ The public site uses the Google tag for basic visit and contact measurement. The
 
 - One page view when the tag starts, then generic contact, language and map actions. These describe clicks, not completed appointments or messages.
 - The tag loads on production hosts after the first interaction or a short delay. Local previews and test hosts skip the loader.
-- The integration uses the canonical Dari or English page address. The loader and custom events skip URLs with query parameters, unknown paths or unrecognized fragments. Known section anchors are omitted from event data.
+- The integration uses the canonical Dari, Pashto or English page address. The loader and custom events skip URLs with query parameters, unknown paths or unrecognized fragments. Known section anchors are omitted from event data.
 - The site supplies a blank analytics referrer and sets a no-referrer document policy. The configuration disables Google signals and ad personalization signals.
-- The procedure finder keeps selections in React state. It sends no filter or procedure events. All WhatsApp links use the same neutral message for the current language. Patients choose what to share in WhatsApp.
+- The procedure finder keeps selections in React state. It sends no filter or procedure events. All WhatsApp links use the same neutral message for the current language. Patients choose what to share in WhatsApp. The clinic directions share button uses the public name, address and a fixed localized link to the locations section. It queues no custom analytics event.
 
 ## Boundaries and external settings
 

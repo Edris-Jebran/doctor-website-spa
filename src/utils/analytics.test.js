@@ -1,6 +1,6 @@
 import { analyticsPage } from './analytics';
 
-test.each(['/', '/en/'])('analytics allowlists the canonical path %s', (path) => {
+test.each(['/', '/ps/', '/en/'])('analytics allowlists the canonical path %s', (path) => {
   const visitor = new URL('https://www.drjebran.com' + path + '#surgery');
   expect(analyticsPage(visitor)).toEqual({
     page_location: 'https://drjebran.com' + path,
@@ -11,6 +11,8 @@ test.each(['/', '/en/'])('analytics allowlists the canonical path %s', (path) =>
 });
 
 test.each([
+  'https://drjebran.com/ps/?example=demo',
+  'https://drjebran.com/ps/#unknown',
   'https://drjebran.com/?example=demo',
   'https://drjebran.com/en/?example=demo#contact',
   'https://drjebran.com/#unknown',

@@ -2,6 +2,7 @@
 /*
  * Runs after `react-scripts build`. Renders the app to static HTML:
  *   build/index.html     -> Dari  (https://drjebran.com/)
+ *   build/ps/index.html  -> Pashto (https://drjebran.com/ps/)
  *   build/en/index.html  -> English (https://drjebran.com/en/)
  * so search engines and link previews see the full page without running JavaScript.
  *
@@ -49,9 +50,10 @@ function main() {
   const { renderPage } = require(path.join(outDir, 'seo', 'renderPage.js'));
 
   const template = fs.readFileSync(path.join(buildDir, 'index.html'), 'utf8');
-  const pages = { fa: path.join(buildDir, 'index.html'), en: path.join(buildDir, 'en', 'index.html') };
+  const { languages, pathForLang } = require(path.join(outDir, 'seo', 'languages.js'));
 
-  for (const [lang, file] of Object.entries(pages)) {
+  for (const lang of languages) {
+    const file = path.join(buildDir, pathForLang(lang), 'index.html');
     const html = renderPage(lang, template);
     if (!html.includes('<div id="root"><')) throw new Error(`prerender: ${lang} page body is empty`);
     fs.mkdirSync(path.dirname(file), { recursive: true });

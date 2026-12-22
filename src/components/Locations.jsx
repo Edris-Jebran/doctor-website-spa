@@ -4,6 +4,7 @@ import { telHref } from '../utils/contactLinks';
 import { trackMapInteraction, trackPhoneCall } from '../utils/analytics';
 import { formatTime } from '../utils/clinicHours';
 import useCopy from '../utils/useCopy';
+import ShareClinic from './ShareClinic';
 import Icon from './Icon';
 
 function Location({ loc }) {
@@ -31,12 +32,13 @@ function Location({ loc }) {
         <div className="clinic-details">
           <p className="hours">
             <Icon name="clock" />
-            {t.everyDay} {formatTime(hours.open, lang)} {t.to} {formatTime(hours.close, lang)}
+            {t.everyDay} <time dateTime={hours.open}>{formatTime(hours.open, lang)}</time> {t.to} <time dateTime={hours.close}>{formatTime(hours.close, lang)}</time>
           </p>
           <a href={telHref(contact)} onClick={trackPhoneCall} className="text-link">
             <Icon name="phone" />
             <bdi dir="ltr">{contact.phoneDisplay}</bdi>
           </a>
+          <ShareClinic key={lang} clinic={loc} />
         </div>
       )}
       {loc.approximatePinNote && (
@@ -77,7 +79,7 @@ function Location({ loc }) {
         {showMap && (
           <iframe
             aria-describedby={mapDescription}
-            title={t.mapOf + ' ' + loc.name}
+            title={t.mapOf.replace('{name}', loc.name)}
             src={`https://www.google.com/maps?q=${point}&z=16&hl=${lang}&output=embed`}
             className="mt-3 w-full h-64 border-0"
             referrerPolicy="no-referrer"

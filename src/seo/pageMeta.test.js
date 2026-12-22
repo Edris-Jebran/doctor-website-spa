@@ -1,7 +1,7 @@
 import siteContent from '../data/siteContent.json';
 import { pageMeta, langFromPath, pathForLang, SITE_URL } from './pageMeta';
 
-test.each(['fa', 'en'])('%s title and description fit in search results', (lang) => {
+test.each(['fa', 'ps', 'en'])('%s title and description fit in search results', (lang) => {
   const m = pageMeta(lang, siteContent[lang]);
   expect(m.title.length).toBeGreaterThan(20);
   expect(m.title.length).toBeLessThanOrEqual(60);
@@ -14,6 +14,7 @@ test('canonical URLs and language alternates', () => {
   expect(pageMeta('en', siteContent.en).canonical).toBe(`${SITE_URL}/en/`);
   expect(pageMeta('en', siteContent.en).alternates).toEqual([
     { hreflang: 'fa-AF', href: `${SITE_URL}/` },
+    { hreflang: 'ps-AF', href: `${SITE_URL}/ps/` },
     { hreflang: 'en', href: `${SITE_URL}/en/` },
     { hreflang: 'x-default', href: `${SITE_URL}/` },
   ]);
@@ -21,6 +22,9 @@ test('canonical URLs and language alternates', () => {
 
 test('language comes from the path', () => {
   expect(langFromPath('/')).toBe('fa');
+  expect(langFromPath('/ps')).toBe('ps');
+  expect(langFromPath('/ps/')).toBe('ps');
+  expect(langFromPath('/psalm')).toBe('fa');
   expect(langFromPath('/en')).toBe('en');
   expect(langFromPath('/en/')).toBe('en');
   expect(langFromPath('/english')).toBe('fa');
@@ -45,10 +49,10 @@ test('structured data describes the doctor, the clinic and the site', () => {
   expect(doc.logo).toBe(`${SITE_URL}/logo512.png`);
 });
 
-test.each(['fa', 'en'])('%s hospital affiliation carries the hospital street address', (lang) => {
+test.each(['fa', 'ps', 'en'])('%s hospital affiliation carries the hospital street address', (lang) => {
   const hospital = siteContent[lang].locations.find((l) => l.type === 'hospital');
   const doctor = pageMeta(lang, siteContent[lang]).jsonLd['@graph'].find((n) => n['@type'] === 'IndividualPhysician');
-  expect(hospital.address).toMatch(lang === 'fa' ? /خوشحال خان/ : /Khushal Khan/);
+  expect(hospital.address).toMatch(lang !== 'en' ? /خوشحال خان/ : /Khushal Khan/);
   const graph = pageMeta(lang, siteContent[lang]).jsonLd['@graph'];
   const facility = graph.find((node) => node['@type'] === 'Hospital');
   const clinic = graph.find((node) => node['@type'] === 'MedicalClinic');
@@ -56,7 +60,7 @@ test.each(['fa', 'en'])('%s hospital affiliation carries the hospital street add
   expect(doctor.name).toBe(siteContent[lang].brand.full);
   expect(doctor.address).toEqual(clinic.address);
   expect(facility.address.streetAddress).toBe(hospital.address);
-  expect(facility.address.streetAddress).toContain(lang === 'fa' ? 'بازار افشار' : 'Bazar-e-Afshar');
+  expect(facility.address.streetAddress).toContain(lang === 'ps' ? 'د افشار بازار' : lang === 'fa' ? 'بازار افشار' : 'Bazar-e-Afshar');
   expect(facility.geo).toBeUndefined();
   expect(facility.hasMap).toBeUndefined();
   expect(clinic.geo).toEqual(expect.objectContaining({

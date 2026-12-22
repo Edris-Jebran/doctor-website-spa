@@ -1,36 +1,40 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { trackLanguageChange } from '../utils/analytics';
-import Icon from './Icon';
-import { pathForLang } from '../seo/pageMeta';
+import { languages, locales } from '../seo/languages';
 
-// A real link to the other language's URL, so search engines can follow it.
-const LanguageToggle = ({ onChange }) => {
+export default function LanguageToggle({ onChange }) {
   const { lang, content, setLang } = useLanguage();
-  const { ui } = content;
-  const target = lang === 'fa' ? 'en' : 'fa';
 
-  const handleClick = (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+  const handleClick = (event, target) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    trackLanguageChange(target);
-    setLang(target);
+    if (target !== lang) {
+      setLang(target);
+      trackLanguageChange(target);
+    }
     onChange?.();
   };
 
   return (
-    <a
-      href={pathForLang(target)}
-      hrefLang={target === 'fa' ? 'fa-AF' : 'en'}
-      onClick={handleClick}
-      lang={target === 'fa' ? 'fa-AF' : 'en'}
-      aria-label={ui.switchLang}
-      className="language"
-    >
-      <Icon name="globe" className="w-[18px] h-[18px]" />
-      <span>{ui.langButton}</span>
-    </a>
+    <nav className="languages" aria-label={content.ui.language} dir="rtl">
+      {languages.map((key) => {
+        const { path, tag, name, dir } = locales[key];
+        return (
+          <a
+            key={key}
+            href={path}
+            hrefLang={tag}
+            lang={tag}
+            dir={dir}
+            className="language"
+            aria-current={key === lang ? 'page' : undefined}
+            onClick={(event) => handleClick(event, key)}
+          >
+            {name}
+          </a>
+        );
+      })}
+    </nav>
   );
-};
-
-export default LanguageToggle;
+}
