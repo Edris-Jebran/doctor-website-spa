@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Header from './Header';
 import { LanguageProvider } from '../context/LanguageContext.jsx';
@@ -45,4 +45,40 @@ test('in English the brand link is the full clinic logo, named by its alt text',
   renderHeader();
   const brand = screen.getByRole('link', { name: 'Dr. Ehsan Jebran' });
   expect(brand.querySelector('img[data-logo="full"]')).not.toBeNull();
+});
+
+test.each(['/', '/en/'])('a touch on the X survives WebKit blur and allows reopening at %s', (path) => {
+  window.history.replaceState({}, '', path);
+  const { container } = renderHeader();
+  const button = container.querySelector('.menu-button');
+  const icon = button.querySelector('path');
+  const menu = container.querySelector('#mobile-nav-panel');
+  for (let i = 0; i < 2; i++) {
+    fireEvent.click(icon);
+    expect(menu).toBeVisible();
+    const first = menu.querySelector('a');
+    expect(first).toHaveFocus();
+    fireEvent.pointerDown(icon, { pointerType: 'touch' });
+    fireEvent.blur(first, { relatedTarget: null });
+    fireEvent.click(icon);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).not.toBeVisible();
+    expect(button).toHaveFocus();
+    expect(window.location.pathname).toBe(path);
+  }
+});
+
+test('Escape returns focus, and outside interaction dismisses the mobile menu', () => {
+  const { container } = renderHeader();
+  const button = container.querySelector('.menu-button');
+  fireEvent.click(button);
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(button).toHaveFocus();
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(button);
+  fireEvent.pointerDown(document.body);
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(button);
+  fireEvent.focusIn(document.body);
+  expect(button).toHaveAttribute('aria-expanded', 'false');
 });

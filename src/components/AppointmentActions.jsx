@@ -9,10 +9,10 @@ export default function AppointmentActions({ origin }) {
   return (
     <div className="appointment-actions" id={origin + '-actions'}>
       <a
-        href={whatsappHref(contact, contact.whatsappMessage)}
+        href={whatsappHref(contact)}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={origin === 'hero' ? () => trackAppointmentClick('hero_whatsapp') : trackWhatsAppClick}
+        onClick={origin === 'hero' ? trackAppointmentClick : trackWhatsAppClick}
         className="btn btn-primary"
       >
         <Icon name="whatsapp" className="w-6 h-6" />

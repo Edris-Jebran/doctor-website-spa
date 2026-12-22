@@ -16,7 +16,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build && node scripts/prerender.js",
+    "build": "node scripts/build.js && node scripts/prerender.js",
     "test": "react-scripts test",
     "check:secrets": "bash ./scripts/check-secrets.sh",
     "eject": "react-scripts eject"

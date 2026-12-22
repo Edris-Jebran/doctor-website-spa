@@ -138,7 +138,7 @@ If automatic deployment fails:
 ## Next Steps
 
 1. **Custom Domain**: You can add a custom domain in GitHub Pages settings
-2. **Analytics**: Add Google Analytics for visitor tracking
+2. Review [analytics scope and external settings](ANALYTICS_SETUP.md)
 3. **SEO**: Optimize meta tags and descriptions
 4. **Performance**: Monitor and optimize loading speeds
 

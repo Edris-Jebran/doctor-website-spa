@@ -327,8 +327,7 @@
       },
       "whatsappMessage": "سلام داکتر صاحب، برای معاینه در کلینیک چه وقت می‌توانم بیایم؟",
       "abroadNote": "اگر از خارج تماس می‌گیرید، واتساپ ساده‌ترین راه تماس است.",
-      "emergencyNote": "در حالت عاجل، به نزدیک‌ترین بخش عاجل شفاخانه مراجعه کنید.",
-      "whatsappProcedureMessage": "سلام داکتر صاحب، برای مشوره دربارهٔ «{name}» چه وقت می‌توانم بیایم؟"
+      "emergencyNote": "در حالت عاجل، به نزدیک‌ترین بخش عاجل شفاخانه مراجعه کنید."
     },
     "ui": {
       "nav": {
@@ -356,7 +355,6 @@
         "orthopedic": "جراحی ارتوپیدی",
         "general": "جراحی عمومی",
         "count": "{n} عملیات",
-        "askAbout": "برای مشوره در واتساپ وقت بگیرید",
         "one": "۱ عملیات",
         "where": "داکتر وردک در شفاخانهٔ مولا علی، بازار افشار، کابل عملیات انجام می‌دهد."
       },
@@ -733,8 +731,7 @@
       },
       "whatsappMessage": "Salaam Dr. Sahib, when could I have an appointment for an examination at your clinic?",
       "abroadNote": "Calling from abroad? WhatsApp is the easiest way to reach us.",
-      "emergencyNote": "For a medical emergency, go to the nearest hospital emergency department.",
-      "whatsappProcedureMessage": "Salaam Dr. Sahib, could I arrange a consultation about {name}?"
+      "emergencyNote": "For a medical emergency, go to the nearest hospital emergency department."
     },
     "ui": {
       "nav": {
@@ -762,7 +759,6 @@
         "orthopedic": "Orthopedic surgery",
         "general": "General surgery",
         "count": "{n} operations",
-        "askAbout": "Ask for a consultation on WhatsApp",
         "one": "1 operation",
         "where": "Dr. Wardak operates at Mawla Ali Hospital in Bazar-e-Afshar, Kabul."
       },

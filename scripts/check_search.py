@@ -2,6 +2,7 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
@@ -62,7 +63,16 @@ def check_page(lang, path):
     links = [a["href"] for a in tags["a"]]
     assert ("/en/" if lang == "fa" else "/") in links
     assert "tel:+93789158627" in links
-    assert any(link.startswith("https://wa.me/93789158627?text=") for link in links)
+    assert any(m.get("name") == "referrer" and m["content"] == "no-referrer" for m in tags["meta"])
+    whatsapp = [urlsplit(link) for link in links if link.startswith("https://wa.me/")]
+    assert whatsapp
+    for link in whatsapp:
+        assert link.path == "/" + data["contact"]["whatsapp"]
+        assert parse_qs(link.query) == {"text": [data["contact"]["whatsappMessage"]]}
+    assert data["hero"]["imageUrl"] in [img["src"].lstrip("/") for img in tags["img"]]
+    assert (BUILD / data["hero"]["imageUrl"]).is_file()
+    for img in tags["img"]:
+        assert (BUILD / img["src"].lstrip("/")).is_file()
     text = " ".join(page.text)
     assert data["ui"]["consultations"]["answer"] in text
     assert data["brand"]["full"] in text and data["about"]["visit"] in text
@@ -90,6 +100,17 @@ def check_page(lang, path):
 
 
 def main():
+    assert not list(BUILD.rglob("*.map")), "Source maps must stay out of the public build"
+    for path in BUILD.rglob("*"):
+        if path.suffix in {".js", ".css"}:
+            assert "sourceMappingURL=" not in path.read_text(encoding="utf8"), path
+    expected_images = {
+        "clinic-en.jpg", "clinic-fa.jpg", "dr-wardak-480.webp", "dr-wardak-960.webp",
+        "logo-full.png", "logo-full.webp", "logo-mark.png", "logo-mark.webp",
+    }
+    assert {p.name for p in (BUILD / "images").iterdir()} == expected_images
+    assert not list(BUILD.glob("*.jpg")), "Review unapproved top-level photos"
+    print("OK approved images and no source maps")
     lines = (BUILD / "robots.txt").read_text().splitlines()
     robots = RobotFileParser()
     robots.parse(lines)

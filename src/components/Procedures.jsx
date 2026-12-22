@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { trackServiceClick, trackWhatsAppClick } from '../utils/analytics';
+import { trackWhatsAppClick } from '../utils/analytics';
 import { whatsappHref } from '../utils/contactLinks';
 import Icon from './Icon';
 
@@ -29,7 +29,6 @@ export default function Procedures() {
               onClick={() => {
                 setActive(id === active ? null : id);
                 setOpen(null);
-                trackServiceClick('filter');
               }}
             >
               {label}
@@ -53,10 +52,7 @@ export default function Procedures() {
                           type="button"
                           aria-expanded={isOpen}
                           aria-controls={`op-${p.id}`}
-                          onClick={() => {
-                            setOpen(isOpen ? null : p.id);
-                            if (!isOpen) trackServiceClick('procedure');
-                          }}
+                          onClick={() => setOpen(isOpen ? null : p.id)}
                         >
                           {p.name}
                           <Icon name={isOpen ? 'minus' : 'plus'} />
@@ -65,12 +61,12 @@ export default function Procedures() {
                           <p>{p.plain}</p>
                           {isOpen && (
                             <a
-                              href={whatsappHref(contact, contact.whatsappProcedureMessage.replace('{name}', p.name))}
+                              href={whatsappHref(contact)}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={trackWhatsAppClick}
                             >
-                              <Icon name="whatsapp" />{t.askAbout}
+                              <Icon name="whatsapp" />{ui.whatsappLong}
                             </a>
                           )}
                         </div>

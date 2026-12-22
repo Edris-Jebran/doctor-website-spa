@@ -8,7 +8,7 @@ test('telHref has no spaces', () => {
 });
 
 test('whatsappHref round-trips Dari text', () => {
-  const href = whatsappHref(contact, contact.whatsappMessage);
+  const href = whatsappHref(contact);
   expect(href.startsWith('https://wa.me/93789158627?text=')).toBe(true);
   const text = decodeURIComponent(href.split('?text=')[1]);
   expect(text).toBe('سلام داکتر صاحب، برای معاینه در کلینیک چه وقت می‌توانم بیایم؟');

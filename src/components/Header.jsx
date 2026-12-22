@@ -11,6 +11,7 @@ const Header = () => {
   const { ui, brand, contact, locations } = content;
   const clinic = locations.find((loc) => loc.type === 'clinic');
   const [open, setOpen] = useState(false);
+  const headerRef = useRef(null);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
 
@@ -21,26 +22,35 @@ const Header = () => {
     { href: '#contact', label: ui.nav.contact },
   ];
 
+  const dismissMenu = () => {
+    setOpen(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
+
   useEffect(() => {
     if (!open) return undefined;
     const first = menuRef.current?.querySelector('a, button');
     if (first instanceof HTMLElement) first.focus();
     const onKeyDown = (event) => {
-      if (event.key !== 'Escape') return;
-      setOpen(false);
-      toggleRef.current?.focus();
+      if (event.key === 'Escape') dismissMenu();
+    };
+    // WebKit can blur a link with no relatedTarget before the X receives its
+    // click. Dismiss on an actual outside target, never on that transient blur.
+    const onOutside = (event) => {
+      if (!headerRef.current?.contains(event.target)) setOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onOutside, true);
+    document.addEventListener('focusin', onOutside);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onOutside, true);
+      document.removeEventListener('focusin', onOutside);
+    };
   }, [open]);
 
   return (
-    <header
-      className="site-header"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
+    <header className="site-header" ref={headerRef}>
       <a className="skip" href="#main">{ui.skip}</a>
       <div className="container-page masthead">
         <a href="#main" className="brand" onClick={() => setOpen(false)}>
@@ -65,7 +75,7 @@ const Header = () => {
             ref={toggleRef}
             type="button"
             className="menu-button"
-            onClick={() => setOpen(!open)}
+            onClick={open ? dismissMenu : () => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
             aria-label={open ? ui.closeMenu : ui.menu}
