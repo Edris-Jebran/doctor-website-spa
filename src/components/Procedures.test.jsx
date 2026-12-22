@@ -76,13 +76,14 @@ test('a group with no matching operations is hidden', () => {
   expect(screen.getByRole('list', { name: 'General surgery' })).toBeInTheDocument();
 });
 
-test('an operation opens to show what it is and a WhatsApp link about it', () => {
+test('an operation opens to show what it is and a neutral appointment link', () => {
   renderEn();
   const toggle = within(section()).getByRole('button', { name: 'Hernia repair' });
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  expect(within(section()).queryByRole('link', { name: /Ask for a consultation on WhatsApp/ })).toBeNull();
+  expect(within(section()).queryByRole('link', { name: /Request a visit via WhatsApp/ })).toBeNull();
   userEvent.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const ask = within(section()).getByRole('link', { name: /Ask for a consultation on WhatsApp/ });
-  expect(decodeURIComponent(ask.getAttribute('href'))).toMatch('Hernia repair');
+  const ask = within(section()).getByRole('link', { name: /Request a visit via WhatsApp/ });
+  expect(new URL(ask.href).searchParams.get('text')).toMatch(/appointment for an examination/);
+  expect(decodeURIComponent(ask.href)).not.toMatch(/Hernia|Groin/i);
 });

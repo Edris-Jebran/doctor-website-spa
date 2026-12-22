@@ -113,7 +113,7 @@
 
 ### Task 5: Hero
 
-**Files:** Modify `src/components/Hero.jsx`; Add `public/images/doctorEhsanPhoto-a.webp` (960×1280, `cwebp -q 78`); Test `src/components/Hero.test.jsx`
+**Files:** Modify `src/components/Hero.jsx`; Add `public/images/dr-wardak-960.webp` (960×1280, `cwebp -q 78`); Test `src/components/Hero.test.jsx`
 
 **Interfaces:** Consumes `content.hero`, `content.brand`, `getOpenStatus`, `formatTime`, `whatsappHref`, `telHref`.
 
