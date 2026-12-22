@@ -8,13 +8,13 @@ export default function StickyCTA() {
 
   useEffect(() => {
     const locations = document.getElementById('locations');
-    const contact = document.getElementById('contact-actions');
-    // Keep both sets of directions and expandable maps clear of the fixed bar.
+    const finder = document.getElementById('surgery');
+    // The finder has its own booking links. Keep the last visible row fully tappable.
     const update = () => {
       setVisible(
         window.innerWidth < 800 &&
         locations.getBoundingClientRect().bottom < window.innerHeight - 110 &&
-        contact.getBoundingClientRect().top > window.innerHeight
+        finder.getBoundingClientRect().top >= window.innerHeight
       );
     };
     const observer = window.ResizeObserver && new ResizeObserver(update);

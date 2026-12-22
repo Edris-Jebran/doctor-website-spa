@@ -9,9 +9,9 @@ export default function Portrait({ hero }) {
           <path id="arch-shape" d="M38 550V271C38 152 125 98 250 32C375 98 462 152 462 271V550Z" />
           <clipPath id="alcove"><use href="#arch-shape" /></clipPath>
           <linearGradient id="stone" x2=".18" y2="1">
-            <stop stopColor="#a9dbd3" />
-            <stop offset=".65" stopColor="#409e99" />
-            <stop offset="1" stopColor="#166a72" />
+            <stop stopColor="#46ddea" />
+            <stop offset=".65" stopColor="#107899" />
+            <stop offset="1" stopColor="#0b4268" />
           </linearGradient>
           <g id="inlay">
             <path id="petal" d="M0-114 25-61 0-24-25-61Z M0-114 0-24 M0-114 47-114 81-81 25-61" />
@@ -25,9 +25,9 @@ export default function Portrait({ hero }) {
           <use href="#inlay" x="38" y="257" />
           <use href="#inlay" x="462" y="257" />
         </g>
-        <use href="#arch-shape" transform="translate(-16 -19) scale(1.064)" stroke="#559994" strokeWidth="1.5" />
-        <use href="#arch-shape" transform="translate(-8 -10) scale(1.032)" stroke="#b99a62" />
-        <path d="M250 5 258 17 250 29 242 17Z" fill="#ac8955" stroke="#edf6f5" strokeWidth="3" />
+        <use href="#arch-shape" transform="translate(-16 -19) scale(1.064)" stroke="#1798b6" strokeWidth="1.5" />
+        <use href="#arch-shape" transform="translate(-8 -10) scale(1.032)" stroke="#7fe5f3" />
+        <path d="M250 5 258 17 250 29 242 17Z" fill="#2fd6e0" stroke="#d7fcff" strokeWidth="3" />
       </svg>
       <picture>
         <source

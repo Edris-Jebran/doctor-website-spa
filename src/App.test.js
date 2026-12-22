@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import siteContent from './data/siteContent.json';
+import { treatmentPath } from './seo/treatmentPaths';
 
 beforeEach(() => window.localStorage.clear());
 
@@ -25,6 +27,25 @@ test.each(['fa', 'ps', 'en'])('page makes no unsupported claims (%s)', (lang) =>
   expect(container.querySelectorAll('.specialties li')).toHaveLength(22);
   expect(container.querySelector('.hero')).toHaveTextContent(lang === 'ps' ? 'د قمبر څلورلاره' : lang === 'fa' ? 'چهارراهی قمبر' : 'Chahrahi Qambar');
   expect(container).not.toHaveTextContent(/24\/7|۲۴\/۷|Emergency Care Available|under 10 minutes|Family physician|پزشک خانواده/i);
+});
+
+test.each(['fa', 'ps', 'en'])('all guides are reachable without opening a summary (%s)', (lang) => {
+  const { container } = render(<App initialLang={lang} />);
+  const { procedures, hero, locations, ui } = siteContent[lang];
+  const clinic = locations.find((loc) => loc.type === 'clinic');
+  expect(container.querySelector('.hero .city')).toHaveTextContent(clinic.address);
+  const shortcut = screen.getByRole('link', { name: hero.guides });
+  expect(shortcut).toHaveAttribute('href', '#surgery');
+  expect(container.querySelector('.hero')).toContainElement(shortcut);
+  const finder = container.querySelector('#surgery');
+  expect(finder.querySelectorAll('button[aria-expanded="false"]')).toHaveLength(22);
+  for (const { id, name } of procedures) {
+    const link = finder.querySelector(`a[href="${treatmentPath(lang, id)}"]`);
+    expect(link).toBeVisible();
+    expect(link).toHaveAccessibleName(`${ui.procedures.guide} ${name}`);
+    expect(link).toHaveAttribute('rel', 'noreferrer');
+    expect(link.closest('li').querySelector('button')).toHaveTextContent(name);
+  }
 });
 
 test.each(['fa', 'ps', 'en'])('clinic booking uses a localized appointment inquiry (%s)', (lang) => {

@@ -63,6 +63,7 @@ export function pageMeta(lang, content) {
       {
         '@type': 'MedicalClinic',
         ...place(clinic),
+        areaServed: { '@type': 'City', name: lang === 'en' ? 'Kabul' : 'کابل' },
         description: hero.intro,
         url: canonical,
         logo,

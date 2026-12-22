@@ -8,7 +8,7 @@ import { LogoFull, LogoMark } from './Logo';
 
 const Header = ({ home = '', pathForTreatment }) => {
   const { lang, content } = useLanguage();
-  const { ui, brand, contact, locations } = content;
+  const { ui, contact, locations } = content;
   const clinic = locations.find((loc) => loc.type === 'clinic');
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
@@ -54,7 +54,7 @@ const Header = ({ home = '', pathForTreatment }) => {
       <a className="skip" href="#main">{ui.skip}</a>
       <div className="container-page masthead">
         <a href={home || '#main'} className="brand" onClick={() => setOpen(false)}>
-          {lang === 'en' ? <LogoFull alt={brand.short} /> : (
+          {lang === 'en' ? <LogoFull alt={clinic.name} /> : (
             <>
               <LogoMark />
               <span>{clinic.name}</span>

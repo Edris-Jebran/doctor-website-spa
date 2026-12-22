@@ -1,6 +1,6 @@
 {
-  "short_name": "Dr. Ehsan Jebran",
-  "name": "Dr. Ehsan Jebran – Surgeon, Kabul",
+  "short_name": "کلینیک احسان جبران",
+  "name": "کلینیک داکتر احسان جبران، کابل",
   "icons": [
     {
       "src": "logo192.png?v=2",
@@ -14,9 +14,9 @@
       "purpose": "any"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#0B2A4A",
+  "theme_color": "#05243D",
   "background_color": "#FFFFFF",
   "lang": "fa-AF",
   "dir": "rtl"

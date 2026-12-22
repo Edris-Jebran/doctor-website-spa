@@ -1,7 +1,6 @@
 {
   "fa": {
     "brand": {
-      "short": "داکتر احسان جبران",
       "full": "داکتر محمد احسان وردک"
     },
     "hero": {
@@ -9,9 +8,9 @@
       "specialty": "جراح ارتوپیدی و عمومی",
       "imageUrl": "images/dr-wardak-960.webp",
       "imageAlt": "تصویر داکتر محمد احسان وردک",
-      "place": "چهارراهی قمبر، کابل",
-      "intro": "برای معاینه و مشوره دربارهٔ تداوی به کلینیک شخصی داکتر وردک در سرک فامیلی‌ها مراجعه کنید. پس از معاینه، در صورت ضرورت داکتر برای‌تان دوا تجویز می‌کند.",
-      "services": "معاینه و مشوره در کلینیک شخصی داکتر"
+      "intro": "داکتر وردک در کلینیک شخصی‌اش، کلینیک داکتر احسان جبران، شما را معاینه می‌کند، در مورد تداوی مشوره می‌دهد و در صورت ضرورت دوا تجویز می‌کند.",
+      "services": "معاینه و مشوره در کلینیک داکتر احسان جبران",
+      "guides": "راهنمای ۲۲ نوع تداوی"
     },
     "regions": [
       {
@@ -278,7 +277,7 @@
     "about": {
       "bio": "داکتر محمد احسان وردک از اواخر دههٔ ۱۹۸۰ میلادی در کابل به حیث جراح ارتوپیدی و عمومی کار می‌کند. او شکستگی استخوان، صدمات مفاصل، فتق و سنگ کیسهٔ صفرا را تداوی می‌کند.",
       "languages": "داکتر به زبان‌های دری، پشتو و انگلیسی صحبت می‌کند.",
-      "visit": "برای معاینه و پیگیری تداوی، به کلینیک داکتر احسان جبران در سرک فامیلی‌ها، چهارراهی قمبر، کابل مراجعه کنید.",
+      "visit": "داکتر محمد احسان وردک در کلینیک داکتر احسان جبران در سرک فامیلی‌ها، چهارراهی قمبر، کابل بیماران را معاینه می‌کند و تداوی‌شان را پیگیری می‌کند.",
       "schedule": "کلینیک هر روز از ساعت {open} تا {close} باز است."
     },
     "locations": [
@@ -331,7 +330,7 @@
     },
     "ui": {
       "nav": {
-        "surgery": "انواع عملیات",
+        "surgery": "راهنمای تداوی",
         "about": "دربارهٔ داکتر",
         "locations": "آدرس و اوقات کار",
         "contact": "تماس"
@@ -347,7 +346,7 @@
       },
       "procedures": {
         "title": "جراحی ارتوپیدی و عمومی",
-        "intro": "یک قسمت بدن را انتخاب کنید. برای دیدن خلاصه و راهنمای کامل، روی نام عملیات بزنید.",
+        "intro": "برای خواندن خلاصه، روی نام عملیات بزنید یا راهنما را باز کنید.",
         "filterLabel": "قسمت بدن",
         "all": "همه",
         "orthopedic": "جراحی ارتوپیدی",
@@ -355,7 +354,7 @@
         "count": "{n} عملیات",
         "one": "۱ عملیات",
         "where": "داکتر وردک در شفاخانهٔ مولا علی، بازار افشار، کابل عملیات انجام می‌دهد.",
-        "guide": "معلومات بیشتر"
+        "guide": "راهنما"
       },
       "consultations": {
         "title": "معاینه در کلینیک",
@@ -365,7 +364,7 @@
       "about": {
         "title": "دربارهٔ داکتر وردک",
         "treats": "داکتر وردک کدام امراض را تداوی می‌کند؟",
-        "visit": "برای معاینه به کجا و چه وقت مراجعه کنم؟"
+        "visit": "در چهارراهی قمبر کجا می‌توانم به جراح ارتوپیدی مراجعه کنم؟"
       },
       "locations": {
         "title": "آدرس کلینیک و شفاخانه",
@@ -402,14 +401,13 @@
       "language": "زبان"
     },
     "seo": {
-      "title": "جراح ارتوپیدی و عمومی در کابل | کلینیک داکتر احسان جبران",
-      "description": "برای معاینه و مشوره نزد داکتر محمد احسان وردک در سرک فامیلی‌ها، چهارراهی قمبر، کابل از طریق واتساپ وقت بگیرید. عملیات در شفاخانهٔ مولا علی، بازار افشار.",
+      "title": "جراح ارتوپیدی و عمومی در کابل | داکتر محمد احسان وردک",
+      "description": "داکتر محمد احسان وردک در کلینیک داکتر احسان جبران، سرک فامیلی‌ها، چهارراهی قمبر، کابل معاینه می‌کند. برای گرفتن وقت از طریق واتساپ پیام بدهید.",
       "ogImageAlt": "داکتر محمد احسان وردک، کلینیک داکتر احسان جبران"
     }
   },
   "en": {
     "brand": {
-      "short": "Dr. Ehsan Jebran",
       "full": "Dr. Mohammad Ehsan Wardak"
     },
     "hero": {
@@ -417,9 +415,9 @@
       "specialty": "Orthopedic & general surgeon",
       "imageUrl": "images/dr-wardak-960.webp",
       "imageAlt": "Portrait of Dr. Mohammad Ehsan Wardak",
-      "place": "Chahrahi Qambar, Kabul",
-      "intro": "Visit Dr. Wardak’s private clinic on Family Street for an examination and treatment advice. After examining you, he can prescribe medication if needed.",
-      "services": "Exams and advice at his private clinic"
+      "intro": "Visit Dr. Wardak at his private practice, Dr. Ehsan Jebran Clinic, for an examination and treatment advice. He can prescribe medication if needed.",
+      "services": "Exams and advice at Dr. Ehsan Jebran Clinic",
+      "guides": "Browse 22 treatment guides"
     },
     "regions": [
       {
@@ -686,7 +684,7 @@
     "about": {
       "bio": "Dr. Mohammad Ehsan Wardak is an orthopedic and general surgeon in Kabul. He has practised surgery since the late 1980s. He treats fractures, joint injuries, hernias and gallstones.",
       "languages": "He speaks Dari, Pashto and English.",
-      "visit": "Dr. Wardak sees patients for consultations and follow-up at Dr. Ehsan Jebran Clinic on Family Street, Chahrahi Qambar, Kabul.",
+      "visit": "Dr. Mohammad Ehsan Wardak sees patients for consultations and follow-up at Dr. Ehsan Jebran Clinic on Family Street, Chahrahi Qambar, Kabul.",
       "schedule": "The clinic is open daily from {open} to {close} Kabul time."
     },
     "locations": [
@@ -739,7 +737,7 @@
     },
     "ui": {
       "nav": {
-        "surgery": "Operations",
+        "surgery": "Treatment guides",
         "about": "About",
         "locations": "Hours & directions",
         "contact": "Contact"
@@ -755,7 +753,7 @@
       },
       "procedures": {
         "title": "Orthopedic and general surgery",
-        "intro": "Filter by body area. Select an operation for a summary and a link to its full guide.",
+        "intro": "Filter by body area. Tap a name for a summary or read its guide.",
         "filterLabel": "Body area",
         "all": "All",
         "orthopedic": "Orthopedic surgery",
@@ -773,7 +771,7 @@
       "about": {
         "title": "About Dr. Wardak",
         "treats": "What does Dr. Wardak treat?",
-        "visit": "Where and when can I see him?"
+        "visit": "Where can I see an orthopedic surgeon near Chahrahi Qambar?"
       },
       "locations": {
         "title": "Clinic and hospital",
@@ -810,24 +808,23 @@
       "language": "Language"
     },
     "seo": {
-      "title": "Kabul Orthopedic & General Surgeon | Dr. Ehsan Jebran Clinic",
-      "description": "See Dr. Mohammad Ehsan Wardak on Family Street, Chahrahi Qambar, Kabul. Request a clinic visit via WhatsApp. Surgery at Mawla Ali Hospital, Bazar-e-Afshar.",
+      "title": "Dr. Mohammad Ehsan Wardak | Orthopedic Surgeon in Kabul",
+      "description": "See Dr. Mohammad Ehsan Wardak, orthopedic and general surgeon, at Dr. Ehsan Jebran Clinic on Family Street, Chahrahi Qambar, Kabul. Book via WhatsApp.",
       "ogImageAlt": "Dr. Mohammad Ehsan Wardak, Dr. Ehsan Jebran Clinic"
     }
   },
   "ps": {
     "brand": {
-      "short": "ډاکټر احسان جبران",
       "full": "ډاکټر محمد احسان وردګ"
     },
     "hero": {
       "title": "ډاکټر محمد احسان وردګ",
-      "specialty": "د ارتوپېډۍ جراح او عمومي جراح",
+      "specialty": "د هډوکو او بندونو جراح او عمومي جراح",
       "imageUrl": "images/dr-wardak-960.webp",
       "imageAlt": "د ډاکټر محمد احسان وردګ انځور",
-      "place": "د قمبر څلورلاره، کابل",
-      "intro": "د معاینې او درملنې په اړه د سلا لپاره د فامیلیو پر سړک د ډاکټر وردګ شخصي کلینیک ته ورشئ. ډاکټر له معاینې وروسته د اړتیا په صورت کې درمل درته لیکلی شي.",
-      "services": "په شخصي کلینیک کې معاینه او مشوره"
+      "intro": "ډاکټر وردګ په خپل شخصي کلینیک (د ډاکټر احسان جبران کلینیک) کې تاسې معاینه کوي، د درملنې په اړه مشوره درکوي او د اړتیا په صورت کې درمل درته لیکي.",
+      "services": "د ډاکټر احسان جبران په کلینیک کې معاینه او مشوره",
+      "guides": "د درملنې ۲۲ لارښودونه"
     },
     "regions": [
       {
@@ -1094,7 +1091,7 @@
     "about": {
       "bio": "ډاکټر محمد احسان وردګ په کابل کې د هډوکو او بندونو جراح او عمومي جراح دی. د ۱۹۸۰مې لسیزې له وروستیو راهیسې جراحي کوي. د هډوکو د ماتېدنو، د بندونو د ټپونو، فتق او د صفرا د کڅوړې د تیږو درملنه کوي.",
       "languages": "ډاکټر په پښتو، دري او انګلیسي خبرې کوي.",
-      "visit": "ډاکټر وردګ د کابل د قمبر څلورلارې د فامیلیو پر سړک د ډاکټر احسان جبران په کلینیک کې ناروغان معاینه کوي او د درملنې بهیر یې څاري.",
+      "visit": "ډاکټر محمد احسان وردګ د کابل د قمبر څلورلارې د فامیلیو پر سړک د ډاکټر احسان جبران په کلینیک کې ناروغان معاینه کوي او د درملنې بهیر یې څاري.",
       "schedule": "کلینیک د کابل پر وخت هره ورځ {open} بجې پرانیستل کېږي او {close} بجې تړل کېږي."
     },
     "locations": [
@@ -1147,7 +1144,7 @@
     },
     "ui": {
       "nav": {
-        "surgery": "عملیات",
+        "surgery": "د درملنې لارښودونه",
         "about": "د ډاکټر په اړه",
         "locations": "پته او وختونه",
         "contact": "اړیکه"
@@ -1162,8 +1159,8 @@
         "tomorrow": "سبا {time} بجې پرانیستل کېږي"
       },
       "procedures": {
-        "title": "ارتوپېډي او عمومي جراحي",
-        "intro": "د بدن یوه برخه وټاکئ. د لنډو معلوماتو او بشپړ لارښود لپاره د عملیاتو پر نوم کېکاږئ.",
+        "title": "ارتوپیدي او عمومي جراحي",
+        "intro": "د لنډیز لپاره د عملیاتو پر نوم کېکاږئ یا لارښود ولولئ.",
         "filterLabel": "د بدن برخه",
         "all": "ټول",
         "orthopedic": "د هډوکو او بندونو جراحي",
@@ -1171,7 +1168,7 @@
         "count": "{n} عملیات",
         "one": "۱ عملیات",
         "where": "ډاکټر وردګ د کابل د افشار بازار په مولا علي روغتون کې عملیات کوي.",
-        "guide": "نور معلومات"
+        "guide": "لارښود"
       },
       "consultations": {
         "title": "په کلینیک کې معاینه",
@@ -1181,7 +1178,7 @@
       "about": {
         "title": "د ډاکټر وردګ په اړه",
         "treats": "ډاکټر وردګ د کومو ناروغیو درملنه کوي؟",
-        "visit": "د معاینې لپاره چېرته او څه وخت ورشم؟"
+        "visit": "د کابل د قمبر څلورلارې ته نږدې د هډوکو او بندونو جراح چېرته پیدا کولی شم؟"
       },
       "locations": {
         "title": "د کلینیک او روغتون پتې",
@@ -1218,8 +1215,8 @@
       "language": "ژبه"
     },
     "seo": {
-      "title": "په کابل کې د ارتوپېډۍ جراح او عمومي جراح | ډاکټر وردګ",
-      "description": "کابل، د قمبر څلورلاره، د فامیلیو سړک. د ډاکټر احسان جبران په کلینیک کې پر واټساپ د معاینې وخت واخلئ. عملیات د افشار بازار په مولا علي روغتون کې کېږي.",
+      "title": "په کابل کې د هډوکو او بندونو جراح | ډاکټر محمد احسان وردګ",
+      "description": "ډاکټر محمد احسان وردګ د هډوکو او بندونو جراح او عمومي جراح دی. د کابل د قمبر څلورلارې د فامیلیو پر سړک د ډاکټر احسان جبران په کلینیک کې وخت واخلئ.",
       "ogImageAlt": "ډاکټر محمد احسان وردګ، د ډاکټر احسان جبران کلینیک"
     }
   }

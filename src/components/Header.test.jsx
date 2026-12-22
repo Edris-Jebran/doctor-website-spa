@@ -24,7 +24,7 @@ test('language button switches to English', () => {
   expect(toggles[0]).toHaveAttribute('href', '/en/');
   expect(toggles[0]).toHaveAttribute('hreflang', 'en');
   userEvent.click(toggles[0]);
-  expect(screen.getByRole('link', { name: 'Dr. Ehsan Jebran' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Dr. Ehsan Jebran Clinic' })).toBeInTheDocument();
 });
 
 test('call link dials the number without spaces', () => {
@@ -43,7 +43,7 @@ test('brand link shows the logo mark without changing its name', () => {
 test('in English the brand link is the full clinic logo, named by its alt text', () => {
   window.history.replaceState({}, '', '/en/');
   renderHeader();
-  const brand = screen.getByRole('link', { name: 'Dr. Ehsan Jebran' });
+  const brand = screen.getByRole('link', { name: 'Dr. Ehsan Jebran Clinic' });
   expect(brand.querySelector('img[data-logo="full"]')).not.toBeNull();
 });
 

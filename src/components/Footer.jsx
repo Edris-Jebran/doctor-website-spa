@@ -8,7 +8,7 @@ import { LogoMark, JTMark } from './Logo';
 
 const Footer = () => {
   const { lang, content } = useLanguage();
-  const { brand, contact, hours, locations, ui } = content;
+  const { contact, hours, locations, ui } = content;
   const clinic = locations.find((l) => l.type === 'clinic');
   const year = new Date().getFullYear();
   const social = [
@@ -69,7 +69,7 @@ const Footer = () => {
       <div className="border-t border-white/15 ">
         <div className="container-page flex flex-col gap-3 py-5 text-sm text-white/80 md:pe-20 sm:flex-row sm:items-center sm:justify-between">
           <p suppressHydrationWarning>
-            © {year} {brand.short}. {ui.footer.rights}
+            © {year} {clinic.name}. {ui.footer.rights}
           </p>
           <a
             href="https://jebrantech.com"

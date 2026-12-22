@@ -57,15 +57,15 @@ export default function Procedures() {
                           aria-controls={`op-${p.id}`}
                           onClick={() => setOpen(isOpen ? null : p.id)}
                         >
-                          {p.name}
                           <Icon name={isOpen ? 'minus' : 'plus'} />
+                          {p.name}
                         </button>
+                        <a className="guide-link" href={treatmentPath(lang, p.id)} rel="noreferrer">
+                          {t.guide}<span className="sr-only"> {p.name}</span>
+                          <Icon name="chevron" />
+                        </a>
                         <div id={`op-${p.id}`} hidden={!isOpen}>
                           <p>{p.plain}</p>
-                          <a className="guide-link" href={treatmentPath(lang, p.id)} rel="noreferrer">
-                            {t.guide}<span className="sr-only"> {p.name}</span>
-                            <Icon name="chevron" />
-                          </a>
                           {isOpen && (
                             <a
                               href={whatsappHref(contact)}
