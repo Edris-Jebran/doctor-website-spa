@@ -80,7 +80,12 @@ def check_page(lang, path):
         assert node["address"]["streetAddress"] == location["address"]
         assert location["address"] in text and location["name"] in text
         point = "{lat},{lng}".format(**location["coords"])
-        assert point in node["hasMap"] and any("destination=" + point in link for link in links)
+        assert any("destination=" + point in link for link in links)
+        if location["type"] == "hospital":
+            assert location["approximatePinNote"] in text
+            assert "geo" not in node and "hasMap" not in node
+        else:
+            assert point in node["hasMap"]
     print("OK", url, code, "HTML, links and structured data")
 
 

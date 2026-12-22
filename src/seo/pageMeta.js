@@ -35,8 +35,11 @@ export function pageMeta(lang, content) {
     ...ref(loc.type),
     name: loc.name,
     address: address(loc),
-    geo: { '@type': 'GeoCoordinates', latitude: loc.coords.lat, longitude: loc.coords.lng },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${loc.coords.lat},${loc.coords.lng}`,
+    // Approximate pins are only useful alongside the visible directions notice.
+    ...(!loc.approximatePinNote && {
+      geo: { '@type': 'GeoCoordinates', latitude: loc.coords.lat, longitude: loc.coords.lng },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${loc.coords.lat},${loc.coords.lng}`,
+    }),
   });
 
   const jsonLd = {

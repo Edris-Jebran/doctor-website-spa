@@ -301,7 +301,8 @@
           "lat": 34.53086620344728,
           "lng": 69.10817832799977
         },
-        "note": "محل انجام عملیات"
+        "note": "محل انجام عملیات",
+        "approximatePinNote": "موقعیت روی نقشه تقریبی است. برای پیدا کردن دروازهٔ شفاخانه به کلینیک زنگ بزنید."
       }
     ],
     "hours": {
@@ -706,7 +707,8 @@
           "lat": 34.53086620344728,
           "lng": 69.10817832799977
         },
-        "note": "Surgery with Dr. Wardak"
+        "note": "Surgery with Dr. Wardak",
+        "approximatePinNote": "The map pin is approximate. Call the clinic to confirm the hospital entrance."
       }
     ],
     "hours": {

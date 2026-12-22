@@ -250,7 +250,8 @@
   @media (max-width: 799px) {
     #locations { padding-block-start: 1.3rem; }
     .places { gap: 1.25rem; margin-top: 1rem; }
-    .places article + article { padding-block-start: 1.25rem; }
+    .places article + article { padding-block-start: .8rem; }
+    .places article + article .place-heading { margin-block-end: .25rem; }
     .place-heading { margin-block-end: .6rem; }
     .places .place-actions { padding-top: .6rem; }
     .places .clinic-details + .place-actions { padding-top: .2rem; }

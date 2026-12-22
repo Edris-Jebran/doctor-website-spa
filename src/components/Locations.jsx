@@ -14,6 +14,7 @@ function Location({ loc }) {
   const clinic = loc.type === 'clinic';
   const point = `${loc.coords.lat},${loc.coords.lng}`;
   const id = `place-${loc.type}`;
+  const mapDescription = loc.approximatePinNote ? `${id} ${id}-notice` : id;
 
   return (
     <article aria-labelledby={id}>
@@ -38,10 +39,13 @@ function Location({ loc }) {
           </a>
         </div>
       )}
+      {loc.approximatePinNote && (
+        <p id={id + '-notice'} className="text-steel">{loc.approximatePinNote}</p>
+      )}
       <div className="place-actions">
         <a
           href={`https://www.google.com/maps/dir/?api=1&destination=${point}`}
-          aria-describedby={id}
+          aria-describedby={mapDescription}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackMapInteraction(clinic ? 'locations_directions' : 'hospital_directions')}
@@ -54,7 +58,7 @@ function Location({ loc }) {
         </button>
         <button
           type="button"
-          aria-describedby={id}
+          aria-describedby={mapDescription}
           aria-expanded={showMap}
           aria-controls={id + '-map'}
           onClick={() => {
@@ -72,6 +76,7 @@ function Location({ loc }) {
       <div id={id + '-map'}>
         {showMap && (
           <iframe
+            aria-describedby={mapDescription}
             title={t.mapOf + ' ' + loc.name}
             src={`https://www.google.com/maps?q=${point}&z=16&hl=${lang}&output=embed`}
             className="mt-3 w-full h-64 border-0"

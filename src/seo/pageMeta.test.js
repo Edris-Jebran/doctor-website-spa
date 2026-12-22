@@ -57,8 +57,11 @@ test.each(['fa', 'en'])('%s hospital affiliation carries the hospital street add
   expect(doctor.address).toEqual(clinic.address);
   expect(facility.address.streetAddress).toBe(hospital.address);
   expect(facility.address.streetAddress).toContain(lang === 'fa' ? 'بازار افشار' : 'Bazar-e-Afshar');
-  expect(facility.geo).not.toEqual(clinic.geo);
-  expect(facility.hasMap).toContain('34.53086620344728,69.10817832799977');
+  expect(facility.geo).toBeUndefined();
+  expect(facility.hasMap).toBeUndefined();
+  expect(clinic.geo).toEqual(expect.objectContaining({
+    latitude: 34.53376621853714, longitude: 69.0844923124286,
+  }));
   expect(clinic.hasMap).toContain('34.53376621853714,69.0844923124286');
   expect(facility.openingHoursSpecification).toBeUndefined();
   expect(facility.telephone).toBeUndefined();
