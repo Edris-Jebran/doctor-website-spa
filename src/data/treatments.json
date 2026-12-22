@@ -1,0 +1,848 @@
+{
+  "orif": {
+    "sources": [
+      "fix",
+      "fracture",
+      "fractured",
+      "disloc"
+    ],
+    "related": [
+      "closed-reduction",
+      "nailing"
+    ],
+    "notice": "fracture",
+    "en": {
+      "answer": "A plate sits along the outside of a broken bone, under the skin. Screws hold the pieces in position after the surgeon lines them up.",
+      "assessment": "X-rays show where the break is and how far the pieces have shifted. Whether a cast can keep them aligned is one reason to discuss a plate.",
+      "questions": [
+        "What on my X-ray makes a plate worth considering?",
+        "How will we know when I can use the limb again?"
+      ],
+      "discuss": "If you have films from before and after the bone was set, bring both sets for comparison."
+    },
+    "fa": {
+      "answer": "پلیت در زیر جلد، روی سطح استخوان شکسته قرار می‌گیرد. جراح پس از برابر کردن پارچه‌های استخوان، آن‌ها را با پیچ به پلیت محکم می‌کند.",
+      "assessment": "اکسری نشان می‌دهد استخوان در کجا شکسته و پارچه‌ها چقدر از جای خود بیجا شده‌اند. داکتر بررسی می‌کند که آیا گچ می‌تواند آن‌ها را در جای درست نگه دارد یا پلیت لازم است.",
+      "questions": [
+        "در اکسری من چه دیده می‌شود که پلیت را پیشنهاد می‌کنید؟",
+        "از کجا بدانم چه وقت می‌توانم دوباره از دست یا پایم استفاده کنم؟"
+      ],
+      "discuss": "اگر اکسری پیش و پس از جااندازی دارید، هر دو را برای مقایسه بیاورید."
+    },
+    "ps": {
+      "answer": "پلېټ تر پوستکي لاندې د مات هډوکي پر مخ اېښودل کېږي. جراح د هډوکي ټوټې سره برابروي او په پېچونو یې له پلېټ سره ټینګوي.",
+      "assessment": "ایکس‌رې ښيي چې هډوکی چېرته مات شوی او ټوټې یې څومره بې‌ځایه شوې دي. ډاکټر ګوري چې ګچ به یې په سم ځای کې وساتلی شي که پلېټ ته اړتیا ده.",
+      "questions": [
+        "زما په ایکس‌رې کې څه ښکاري چې پلېټ راته وړاندیز کوئ؟",
+        "څنګه پوه شم چې کله بیا خپل لاس یا پښه کارولی شم؟"
+      ],
+      "discuss": "که د هډوکي له سمولو مخکې او وروسته ایکس‌رې لرئ، دواړه د پرتله کولو لپاره راوړئ."
+    }
+  },
+  "nailing": {
+    "sources": [
+      "femur",
+      "tibia",
+      "fractured",
+      "disloc"
+    ],
+    "related": [
+      "orif",
+      "external-fixation"
+    ],
+    "notice": "fracture",
+    "en": {
+      "answer": "For some breaks through the long part of the thigh or shin bone, a metal rod passes inside the bone across the break. Screws can secure the rod at both ends.",
+      "assessment": "The surgeon looks at the shape of the break and how close it is to the knee, hip or ankle. Where the break ends can affect whether a rod fits the injury.",
+      "questions": [
+        "Why use a rod inside the bone instead of a plate on its surface?",
+        "How much weight can I put on this leg, and when should that change?"
+      ],
+      "discuss": "Explain whether you normally use stairs, walk to work or need to carry loads."
+    },
+    "fa": {
+      "answer": "در بعضی شکستگی‌های تنهٔ استخوان ران یا ساق، میلهٔ فلزی از داخل استخوان از محل شکستگی می‌گذرد. دو سر میله را می‌توان با پیچ محکم کرد.",
+      "assessment": "جراح شکل شکستگی و فاصلهٔ آن را از زانو، مفصل ران یا بجلک بررسی می‌کند. جایی که خط شکستگی ختم می‌شود در انتخاب میله اهمیت دارد.",
+      "questions": [
+        "چرا به جای پلیت روی استخوان، میله در داخل آن پیشنهاد می‌شود؟",
+        "چه مقدار وزن روی این پا گذاشته می‌توانم و چه وقت می‌توانم آن را بیشتر کنم؟"
+      ],
+      "discuss": "بگویید که در رفت‌وآمد روزمره از زینه بالا می‌روید، پیاده به کار می‌روید یا بار می‌برید."
+    },
+    "ps": {
+      "answer": "د ورانه یا پنډۍ د هډوکي د منځنۍ برخې په ځینو ماتېدنو کې فلزي مېله د هډوکي دننه د ماتېدو له ځایه تېرېږي. د مېلې دواړه سرونه په پېچونو ټینګېدای شي.",
+      "assessment": "جراح ګوري چې هډوکی څنګه مات شوی او درز یې زنګون، د ورون بند یا ښنګري ته څومره نږدې دی. د ماتېدنې ځای د درملنې د لارې په ټاکلو کې مهم دی.",
+      "questions": [
+        "ولې د هډوکي پر مخ د پلېټ پر ځای دننه مېله ږدئ؟",
+        "پر دې پښه څومره وزن اچولی شم او کله یې زیاتولی شم؟"
+      ],
+      "discuss": "ووایئ چې هره ورځ پر زینو خېژئ، کار ته په پښو ځئ او که بار وړئ."
+    }
+  },
+  "hip-fracture": {
+    "sources": [
+      "hip",
+      "fractured"
+    ],
+    "related": [
+      "orif",
+      "nailing"
+    ],
+    "notice": "hip",
+    "en": {
+      "answer": "A hip fracture is a break near the top of the thigh bone. Surgery may hold the bone together or replace part or all of the hip joint.",
+      "assessment": "The hospital team checks the X-ray for the exact location of the break. Age and the fracture pattern help guide the choice between repair and replacement.",
+      "questions": [
+        "Can you show us the break and explain the proposed operation?",
+        "What help will be needed to get out of bed and start walking?"
+      ],
+      "discuss": "A family member can explain how the person walked before the fall and what help is available at home."
+    },
+    "fa": {
+      "answer": "در این آسیب، قسمت بالایی استخوان ران نزدیک مفصل می‌شکند. در عملیات ممکن است استخوان را تثبیت کنند یا بخشی از مفصل ران یا تمام آن را تبدیل کنند.",
+      "assessment": "تیم شفاخانه محل دقیق شکستگی را در اکسری می‌بیند. سن مریض و نوع شکستگی در انتخاب میان تثبیت استخوان و تبدیل مفصل اهمیت دارند.",
+      "questions": [
+        "می‌توانید محل شکستگی را نشان بدهید و عملیات پیشنهادی را توضیح دهید؟",
+        "برای برخاستن از بستر و شروع راه رفتن به چه کمکی نیاز است؟"
+      ],
+      "discuss": "یکی از اعضای خانواده می‌تواند بگوید مریض پیش از افتادن چطور راه می‌رفت و در خانه چه کمکی دارد."
+    },
+    "ps": {
+      "answer": "په دې ټپ کې د ورانه د هډوکي پورتنۍ برخه بند ته نږدې ماتېږي. په عملیاتو کې هډوکی ټینګېږي یا د ورون د بند یوه برخه یا ټول بند بدلېږي.",
+      "assessment": "په روغتون کې ډاکټران په ایکس‌رې کې د ماتېدو کره ځای ګوري. د ناروغ عمر او د ماتېدنې ډول د هډوکي د ټینګولو او د بند د بدلولو ترمنځ په ټاکنه کې مهم دي.",
+      "questions": [
+        "د ماتېدو ځای راته ښودلی شئ او د وړاندیز شویو عملیاتو په اړه معلومات راکولی شئ؟",
+        "له کټ څخه د پورته کېدو او په پښو تګ لپاره به څه ډول مرستې ته اړتیا وي؟"
+      ],
+      "discuss": "د کورنۍ یو غړی کولی شي ووایي چې ناروغ له لوېدو مخکې څنګه تګ کاوه او په کور کې څه مرسته ورسره کېدای شي."
+    }
+  },
+  "external-fixation": {
+    "sources": [
+      "open",
+      "fracture",
+      "fractured",
+      "disloc"
+    ],
+    "related": [
+      "debridement",
+      "orif"
+    ],
+    "notice": "fracture",
+    "en": {
+      "answer": "Pins anchored in bone connect to a frame outside the limb. The frame holds the fracture steady while leaving an injured area accessible for wound care.",
+      "assessment": "The team checks the skin, soft tissues and position of the fragments. A frame may be temporary while a wound heals or another operation is planned.",
+      "questions": [
+        "Is the frame likely to stay until the fracture heals?",
+        "Who will show us how to care for the skin around the pins?"
+      ],
+      "discuss": "For a review, note when the frame was fitted and any changes you have noticed at the pin sites."
+    },
+    "fa": {
+      "answer": "سیخ‌های مخصوص در استخوان قرار می‌گیرند و به چوکاتی در بیرون دست یا پا وصل می‌شوند. چوکات شکستگی را ثابت نگه می‌دارد و رسیدگی به زخم را آسان می‌سازد.",
+      "assessment": "تیم معالج جلد، انساج نرم و جای پارچه‌های استخوان را بررسی می‌کند. تا ترمیم زخم یا آمادگی برای عملیات بعدی ممکن است چوکات موقتی باشد.",
+      "questions": [
+        "آیا چوکات تا جوش خوردن استخوان باقی می‌ماند؟",
+        "چه کسی طرز مراقبت از جلد اطراف سیخ‌ها را به ما نشان می‌دهد؟"
+      ],
+      "discuss": "برای پیگیری، تاریخ نصب چوکات و تغییراتی را که در محل سیخ‌ها دیده‌اید یادداشت کنید."
+    },
+    "ps": {
+      "answer": "په هډوکي کې لګېدلي فلزي سیخان د لاس یا پښې له بهرني چوکاټ سره نښلي. چوکاټ مات هډوکی ټینګ ساتي او د زخم پاملرنه اسانه کوي.",
+      "assessment": "ډاکټران پوستکی، نرم نسجونه او د هډوکي د ټوټو ځای ګوري. تر هغه چې زخم ورغېږي یا نورو عملیاتو ته چمتووالی ونیول شي، چوکاټ لنډمهالی کېدای شي.",
+      "questions": [
+        "ایا چوکاټ به د هډوکي تر رغېدو پاتې وي؟",
+        "څوک به راته وښيي چې د سیخانو شاوخوا پوستکي ته څنګه پاملرنه وکړم؟"
+      ],
+      "discuss": "د بیا کتنې لپاره د چوکاټ د لګولو نېټه او د سیخانو په ځایونو کې لیدل شوي بدلونونه ولیکئ."
+    }
+  },
+  "closed-reduction": {
+    "sources": [
+      "cast",
+      "disloc",
+      "fractured"
+    ],
+    "related": [
+      "orif",
+      "external-fixation"
+    ],
+    "notice": "fracture",
+    "en": {
+      "answer": "Closed reduction means moving a broken bone or dislocated joint back into position without cutting the skin. A cast or splint may hold it in place.",
+      "assessment": "For a fracture, the team can check alignment again on an X-ray after setting the bone. If the pieces will not stay aligned, the options may change.",
+      "questions": [
+        "Does the new X-ray show the bone in the right position?",
+        "Which changes in feeling or swelling under the cast need urgent attention?"
+      ],
+      "discuss": "Tell the doctor when and where the bone or joint was set and when the cast was applied."
+    },
+    "fa": {
+      "answer": "در جااندازی بسته، داکتر استخوان شکسته یا مفصل بیجا شده را بدون بریدن جلد به جای آن برمی‌گرداند. برای ثابت نگه داشتن آن ممکن است گچ یا تختهٔ شکسته‌بندی به کار برود.",
+      "assessment": "در صورت شکستگی، داکتر می‌تواند پس از جااندازی با اکسری دوباره وضعیت استخوان را ببیند. اگر پارچه‌ها در جای درست نمانند، شاید روش تداوی تغییر کند.",
+      "questions": [
+        "آیا در اکسری جدید، استخوان در جای درست است؟",
+        "کدام تغییر در حس یا پندیدگی زیر گچ به رسیدگی عاجل نیاز دارد؟"
+      ],
+      "discuss": "به داکتر بگویید که استخوان یا مفصل چه وقت و کجا جااندازی شد و چه وقت گچ گرفتید."
+    },
+    "ps": {
+      "answer": "ډاکټر مات هډوکی یا بې‌ځایه شوی بند د پوستکي له پرېکولو پرته خپل ځای ته راولي. د ټینګ ساتلو لپاره یې ګچ یا تخته لګول کېدای شي.",
+      "assessment": "له سمولو وروسته ډاکټر په ایکس‌رې کې د مات هډوکي ځای بیا کتلی شي. که ټوټې په سم ځای کې پاتې نه شي، د درملنې لاره بدلېدای شي.",
+      "questions": [
+        "ایا په نوې ایکس‌رې کې هډوکی په سم ځای کې دی؟",
+        "تر ګچ لاندې د حس کوم بدلون یا څومره پړسوب بیړنۍ پاملرنې ته اړتیا لري؟"
+      ],
+      "discuss": "ډاکټر ته ووایئ چې هډوکی یا بند مو کله او چېرته سم شوی او ګچ مو کله لګولی دی."
+    }
+  },
+  "debridement": {
+    "sources": [
+      "infection",
+      "open"
+    ],
+    "related": [
+      "external-fixation",
+      "skin-burns"
+    ],
+    "notice": "infection",
+    "en": {
+      "answer": "Surgical wound cleaning removes damaged tissue. When infection has damaged bone, the surgeon may also need to remove the affected part of the bone.",
+      "assessment": "Wound depth matters. Blood tests, scans or a sample from the affected area can help distinguish a surface wound from bone infection and guide antibiotic treatment.",
+      "questions": [
+        "Is there evidence that the infection has reached the bone?",
+        "Who will review the sample results and arrange dressing changes?"
+      ],
+      "discuss": "Pain, heat, redness and swelling over a bone need urgent medical assessment. Report any previous wound procedures or antibiotics."
+    },
+    "fa": {
+      "answer": "در پاک‌کاری زخم با عملیات، نسج آسیب‌دیده برداشته می‌شود. اگر عفونت به استخوان صدمه رسانده باشد، شاید برداشتن قسمت آسیب‌دیدهٔ استخوان هم لازم شود.",
+      "assessment": "عمق زخم مهم است. معاینهٔ خون، تصویربرداری یا گرفتن نمونه از محل می‌تواند در تشخیص عفونت استخوان و انتخاب انتی‌بیوتیک کمک کند.",
+      "questions": [
+        "آیا نشانه‌ای هست که عفونت به استخوان رسیده باشد؟",
+        "چه کسی نتیجهٔ معاینهٔ نمونه را می‌بیند و برای تبدیل پانسمان وقت می‌دهد؟"
+      ],
+      "discuss": "درد، گرمی، سرخی و پندیدگی روی استخوان نیاز به معاینهٔ عاجل دارد. در بارهٔ عملیات قبلی زخم و انتی‌بیوتیک‌هایی که گرفته‌اید معلومات بدهید."
+    },
+    "ps": {
+      "answer": "د زخم د جراحي پاکولو پر مهال زیانمن نسج لرې کېږي. که انتان هډوکي ته زیان رسولی وي، د هډوکي د زیانمنې برخې لرې کول هم اړین کېدای شي.",
+      "assessment": "د زخم ژوروالی مهم دی. د وینې ازموینه، طبي انځورونه یا له ټپي ځایه اخیستل شوې نمونه د هډوکي د انتان په پېژندلو او د انټي‌بیوټیک په ټاکلو کې مرسته کولی شي.",
+      "questions": [
+        "ایا داسې نښې شته چې انتان هډوکي ته رسېدلی وي؟",
+        "څوک به د نمونې پایله ګوري او د پانسمان بدلولو وخت به ټاکي؟"
+      ],
+      "discuss": "د هډوکي پر سر درد، تودوخه، سوروالی او پړسوب بیړنۍ معاینه غواړي. د زخم د پخوانیو عملیاتو او کارول شویو انټي‌بیوټیکونو په اړه ډاکټر ته ووایئ."
+    }
+  },
+  "amputation": {
+    "sources": [
+      "amp",
+      "revision"
+    ],
+    "related": [
+      "debridement",
+      "skin-burns"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "Amputation removes a limb or part of it when severe injury or disease makes that necessary. Revision is a separate operation on the remaining part.",
+      "assessment": "For a planned operation the team considers the extent of tissue damage, general health and future mobility. Pain in a healed limb can have different causes, so a review does not automatically mean another operation.",
+      "questions": [
+        "What options are there for preserving as much of the limb as possible?",
+        "What help with wound care, pain and movement will be available?"
+      ],
+      "discuss": "Describe the tasks that matter most at home. If you use an artificial limb, explain where it rubs or hurts."
+    },
+    "fa": {
+      "answer": "در صورت آسیب شدید یا بیماری، گاهی قطع تمام یا قسمتی از دست یا پا لازم می‌شود. ترمیم انتهای عضو، عملیات جداگانه‌ای روی قسمت باقی‌مانده است.",
+      "assessment": "پیش از عملیات پلان‌شده، اندازهٔ آسیب نسج، صحت عمومی و توانایی حرکت در آینده بررسی می‌شود. درد پس از ترمیم زخم علت‌های گوناگون دارد و همیشه به معنی ضرورت عملیات دیگر نیست.",
+      "questions": [
+        "چه راه‌هایی برای حفظ بیشترین قسمت ممکن دست یا پا وجود دارد؟",
+        "برای مراقبت زخم، کاهش درد و حرکت چه کمکی دریافت کرده می‌توانم؟"
+      ],
+      "discuss": "بگویید انجام کدام کارهای روزمره برای‌تان مهم است. اگر عضو مصنوعی دارید، جای ساییدگی یا درد را نشان بدهید."
+    },
+    "ps": {
+      "answer": "د سخت ټپ یا ناروغۍ له امله کله ناکله د لاس یا پښې د یوې برخې یا ټول غړي پرې کول اړین وي. د پاتې برخې د سر سمول جلا عملیات دي.",
+      "assessment": "له پلان شویو عملیاتو مخکې ډاکټران د نسج زیان، عمومي روغتیا او د راتلونکي حرکت وړتیا ارزوي. د زخم له رغېدو وروسته درد بېلابېل لاملونه لري او تل د نورو عملیاتو معنا نه لري.",
+      "questions": [
+        "د غړي د ډېرې برخې د ساتلو لپاره کومې لارې شته؟",
+        "د زخم د پاملرنې، د درد د کمولو او حرکت لپاره به څه مرسته راسره کېږي؟"
+      ],
+      "discuss": "هغه ورځني کارونه یاد کړئ چې درته مهم دي. که مصنوعي غړی کاروئ، هغه ځای وښيئ چې موښل کېږي یا درد کوي."
+    }
+  },
+  "tendon": {
+    "sources": [
+      "hand",
+      "ligament",
+      "achilles"
+    ],
+    "related": [
+      "closed-reduction",
+      "debridement"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "Tendons join muscles to bones. Ligaments help keep a joint stable. Repair aims to restore movement or stability when one of these structures tears.",
+      "assessment": "Which movement changed after the injury? Difficulty bending a finger after a cut is different from an ankle that keeps giving way. The examination helps identify the damaged structure and whether repair is needed.",
+      "questions": [
+        "Which tendon or ligament is involved and is the tear complete?",
+        "When would I need a splint, and who will guide exercises after repair?"
+      ],
+      "discuss": "Describe the exact movement you could do before the injury and when that changed."
+    },
+    "fa": {
+      "answer": "وتر عضله را به استخوان وصل می‌کند و رباط به ثابت ماندن مفصل کمک می‌کند. هدف ترمیم پارگی، برگرداندن حرکت یا ثبات مفصل است.",
+      "assessment": "پس از آسیب کدام حرکت تغییر کرده است؟ خم نشدن انگشت پس از بریدگی با خالی کردن مکرر بجلک فرق دارد. معاینه به شناخت قسمت آسیب‌دیده و ضرورت ترمیم کمک می‌کند.",
+      "questions": [
+        "کدام وتر یا رباط صدمه دیده و آیا پارگی کامل است؟",
+        "چه وقت به تختهٔ ثابت‌کننده ضرورت دارم و کی تمرین‌های پس از ترمیم را به من یاد می‌دهد؟"
+      ],
+      "discuss": "بگویید پیش از آسیب کدام حرکت را انجام داده می‌توانستید و چه وقت توانایی آن تغییر کرد."
+    },
+    "ps": {
+      "answer": "تاندون عضله له هډوکي سره نښلوي او رباط د بند په ټینګ ساتلو کې مرسته کوي. د شلېدلې برخې د ترمیم موخه د حرکت یا د بند د ټینګښت بېرته ترلاسه کول دي.",
+      "assessment": "له ټپ وروسته کوم حرکت بدل شوی؟ له پرې کېدو وروسته د ګوتې نه کږېدل د ښنګري له بیا بیا اوښتو سره توپیر لري. معاینه د ټپي شوې برخې او د ترمیم د اړتیا په معلومولو کې مرسته کوي.",
+      "questions": [
+        "کوم تاندون یا رباط زیانمن شوی او ایا په بشپړ ډول شلېدلی؟",
+        "کله به د بند د ټینګ ساتلو لپاره تختې ته اړتیا لرم او له ترمیم وروسته تمرینونه به څوک راښيي؟"
+      ],
+      "discuss": "ووایئ چې له ټپ مخکې مو کوم حرکت کولی شو او له کله راهیسې دا وړتیا بدله شوې ده."
+    }
+  },
+  "clubfoot": {
+    "sources": [
+      "club",
+      "foot"
+    ],
+    "related": [
+      "tendon",
+      "closed-reduction"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "Clubfoot is a condition present at birth in which a foot turns inward. A series of casts gradually changes the position. A small procedure on the heel tendon may also be part of care.",
+      "assessment": "The clinician checks how far the foot can be moved and whether one or both feet are affected. A brace helps maintain the correction after casting, so follow-up is part of the plan.",
+      "questions": [
+        "How often will we need to return for a new cast?",
+        "Could you show us how the boots and connecting bar should fit?"
+      ],
+      "discuss": "If casting has already started elsewhere, bring the dates of cast changes and any brace the child uses."
+    },
+    "fa": {
+      "answer": "در پای چنبری، پنجهٔ پای طفل از تولد به داخل چرخیده است. با گچ‌گیری پی‌هم، وضعیت پا به تدریج تغییر می‌کند. گاهی یک عملیات کوچک روی وتر پاشنه هم لازم می‌شود.",
+      "assessment": "داکتر می‌بیند که پا چقدر حرکت می‌کند و یک پا یا هر دو پا چنبری است. بوت‌های مخصوص با میلهٔ رابط به حفظ وضعیت پا پس از گچ‌گیری کمک می‌کنند و پیگیری مهم است.",
+      "questions": [
+        "برای تبدیل گچ هر چند وقت یک بار باید بیاییم؟",
+        "می‌توانید طرز پوشاندن بوت‌ها و تنظیم میلهٔ بین آن‌ها را نشان بدهید؟"
+      ],
+      "discuss": "اگر گچ‌گیری قبلاً در جای دیگر شروع شده، تاریخ‌های تبدیل گچ و بوت‌های مخصوص طفل را با خود بیاورید."
+    },
+    "ps": {
+      "answer": "په دې حالت کې د ماشوم د پښې پنجه له زېږون سره دننه خوا ته کږه وي. پرله‌پسې ګچ لګول د پښې حالت ورو ورو سموي. کله ناکله د پوندې پر تاندون کوچنیو عملیاتو ته هم اړتیا وي.",
+      "assessment": "ډاکټر ګوري چې پښه څومره خوځېږي او یوه پښه کږه ده که دواړه. له ګچ وروسته په مېله تړلي ځانګړي بوټان د پښې د سم حالت په ساتلو کې مرسته کوي، نو بیا کتنه مهمه ده.",
+      "questions": [
+        "د ګچ بدلولو لپاره به څو ورځې وروسته بیا راځو؟",
+        "راته ښودلی شئ چې بوټان څنګه ورپه پښو کړو او د منځ مېله څنګه برابره کړو؟"
+      ],
+      "discuss": "که مو په بل ځای کې ګچ لګول پیل کړي وي، د ګچ بدلولو نېټې او د ماشوم ځانګړي بوټان درسره راوړئ."
+    }
+  },
+  "bone-lesion": {
+    "sources": [
+      "bone",
+      "cyst",
+      "metal"
+    ],
+    "related": [
+      "orif",
+      "nailing"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "A bone cyst is a fluid-filled space. A growth in bone needs its own assessment. Removing a plate or screws from an old fracture is a different decision.",
+      "assessment": "For a cyst or growth, imaging helps show its size and whether the bone is at risk of breaking. A sample or specialist referral may be needed. For an old implant, the question is whether it is causing symptoms after healing.",
+      "questions": [
+        "Do I need more imaging or a tissue sample before deciding on removal?",
+        "If the bone has healed, what are the benefits and risks of leaving the metal in place?"
+      ],
+      "discuss": "Bring the oldest and newest available X-rays. For an implant, include the previous operation report if available."
+    },
+    "fa": {
+      "answer": "کیست استخوان حفره‌ای پر از مایع است. یک تودهٔ استخوانی به بررسی جداگانه نیاز دارد. کشیدن پلیت یا پیچ شکستگی قبلی موضوع دیگری است.",
+      "assessment": "در مورد کیست یا توده، تصاویر اندازهٔ آن و خطر شکستن استخوان را نشان می‌دهند. گاهی گرفتن نمونه یا ارجاع به متخصص لازم است. در مورد پلیت قبلی، داکتر می‌بیند آیا پس از جوش خوردن استخوان باعث تکلیف شده است یا خیر.",
+      "questions": [
+        "پیش از تصمیم به برداشتن توده به تصویر یا نمونه‌گیری بیشتر ضرورت دارم؟",
+        "اگر استخوان جوش خورده، باقی ماندن پلیت چه فایده و خطری دارد؟"
+      ],
+      "discuss": "قدیمی‌ترین و تازه‌ترین اکسری موجود را بیاورید. برای بررسی پلیت، اگر راپور عملیات قبلی را دارید با خود بیاورید."
+    },
+    "ps": {
+      "answer": "د هډوکي کیست له مایع ډک تش ځای دی. په هډوکي کې غوټه جلا ارزونه غواړي. د پخوانۍ ماتېدنې د پلېټ یا پېچونو د ایستلو پرېکړه بیا بېله ده.",
+      "assessment": "انځورونه د کیست یا غوټې اندازه او د هډوکي د ماتېدو خطر په ګوته کوي. کله ناکله نمونې اخیستلو یا بل متخصص ته د ورلېږلو اړتیا وي. د پخواني پلېټ په اړه ډاکټر ګوري چې له رغېدو وروسته د ستونزې لامل شوی که نه.",
+      "questions": [
+        "د غوټې له لرې کولو مخکې نورو انځورونو یا د نسج نمونې ته اړتیا لرم؟",
+        "که هډوکی رغېدلی وي، د پلېټ پرېښودل څه ګټې او خطرونه لري؟"
+      ],
+      "discuss": "تر ټولو پخوانۍ او نوې ایکس‌رې راوړئ. که د پلېټ د لګولو د عملیاتو راپور لرئ، هغه هم راوړئ."
+    }
+  },
+  "appendectomy": {
+    "sources": [
+      "app"
+    ],
+    "related": [
+      "laparotomy",
+      "volvulus"
+    ],
+    "notice": "appendix",
+    "en": {
+      "answer": "An appendectomy removes the appendix, a small pouch attached to the bowel. Suspected appendicitis needs urgent hospital assessment even when the pain is not in the usual place.",
+      "assessment": "The team asks when the pain began and how it changed, then examines the abdomen. Blood or urine tests and imaging can help because other conditions can cause similar pain.",
+      "questions": [
+        "What did the examination show and are further tests needed now?",
+        "If the appendix has burst, how would the care plan change?"
+      ],
+      "discuss": "Tell the emergency team where the pain started and whether it moved, and mention any fever or vomiting."
+    },
+    "fa": {
+      "answer": "در عملیات اپاندیسیت، اپاندیس که زایدهٔ کوچکی متصل به روده است برداشته می‌شود. در صورت شک به التهاب اپاندیس، حتی اگر درد در جای معمول نباشد، معاینهٔ عاجل در شفاخانه لازم است.",
+      "assessment": "تیم معالج در بارهٔ زمان شروع و تغییر درد می‌پرسد و شکم را معاینه می‌کند. چون مشکلات دیگر هم درد مشابه دارند، معاینهٔ خون یا ادرار و تصویربرداری می‌تواند کمک کند.",
+      "questions": [
+        "معاینه چه نشان داد و آیا همین حالا آزمایش دیگری لازم است؟",
+        "اگر اپاندیس پاره شده باشد، در تداوی چه تغییری می‌آید؟"
+      ],
+      "discuss": "به تیم عاجل بگویید درد از کجا شروع شد، آیا جایش تغییر کرد و تب یا استفراغ داشتید یا نه."
+    },
+    "ps": {
+      "answer": "په دې عملیاتو کې اپنډېکس ایستل کېږي. دا یوه وړه کڅوړه ده چې له کولمې سره نښتې ده. د اپنډېکس پر التهاب د شک په صورت کې په روغتون کې بیړنۍ معاینه اړینه ده، که څه هم درد په معمول ځای کې نه وي.",
+      "assessment": "ډاکټران د درد د پیل او بدلون په اړه پوښتنې کوي او نس معاینه کوي. نورې ناروغۍ هم ورته درد لرلی شي، نو د وینې یا ادرار ازموینې او د نس انځورونه مرسته کولی شي.",
+      "questions": [
+        "په معاینه کې څه معلوم شول او اوس نورو ازموینو ته اړتیا شته؟",
+        "که اپنډېکس چاودلی وي، په درملنه کې به څه بدلون راشي؟"
+      ],
+      "discuss": "بیړنۍ ډلې ته ووایئ چې درد چېرته پیل شو، ځای یې بدل شو که نه او تبه یا کانګې مو لرلې که نه."
+    }
+  },
+  "hernia": {
+    "sources": [
+      "hernia",
+      "herniaRepair",
+      "inguinal"
+    ],
+    "related": [
+      "laparotomy",
+      "hydrocele"
+    ],
+    "notice": "hernia",
+    "en": {
+      "answer": "A hernia forms when tissue pushes through a weak area, for example in the groin or near the navel. Repair closes or reinforces the weak spot.",
+      "assessment": "The doctor checks the location and type of hernia, asks whether the bulge changes when you lie down and how it limits work or walking. These details help guide the discussion about repair.",
+      "questions": [
+        "Is it reasonable to monitor this hernia, or is repair advisable?",
+        "What should I discuss about lifting at work after a repair?"
+      ],
+      "discuss": "Mention any operation near the bulge and whether it has returned after an earlier repair."
+    },
+    "fa": {
+      "answer": "در فتق، نسج از یک نقطهٔ ضعیف، مثلاً در کشالهٔ ران یا نزدیک ناف، بیرون می‌زند. در عملیات، جای ضعیف بسته یا محکم می‌شود.",
+      "assessment": "داکتر می‌پرسد برآمدگی چه وقت پیدا می‌شود، با دراز کشیدن تغییر می‌کند یا نه و چقدر مانع کار یا راه رفتن می‌شود. محل و نوع فتق در انتخاب روش تداوی مهم است.",
+      "questions": [
+        "آیا می‌توان این فتق را تحت نظر گرفت یا عملیات بهتر است؟",
+        "بعد از عملیات، در مورد برداشتن بار در محل کار چه احتیاطی لازم است؟"
+      ],
+      "discuss": "عملیات قبلی نزدیک برآمدگی و برگشت فتق پس از ترمیم را به داکتر یادآوری کنید."
+    },
+    "ps": {
+      "answer": "فتق هغه وخت رامنځته کېږي چې نسج د نس د دېوال له کمزوري ځایه راووځي. فتق د ورانه په بېخ یا د نامه شاوخوا پیدا کېدای شي. جراح کمزوری ځای تړي یا یې ټینګوي.",
+      "assessment": "ډاکټر د فتق ځای او ډول ګوري او پوښتي چې پړسوب په څملاستو سره بدلېږي که نه او په کار یا تګ کې څومره خنډ جوړوي. دا معلومات د درملنې په ټاکلو کې مرسته کوي.",
+      "questions": [
+        "ایا دا فتق تر څارنې لاندې ساتلی شو که عملیات غوره دي؟",
+        "له عملیاتو وروسته په کار کې د بار پورته کولو په اړه څه باید په پام کې ونیسم؟"
+      ],
+      "discuss": "ډاکټر ته ووایئ چې د پړسوب ځای ته نږدې مو پخوا عملیات کړي که نه او ایا فتق تر ترمیم وروسته بیا راوتلی دی."
+    }
+  },
+  "cholecystectomy": {
+    "sources": [
+      "gall",
+      "emergency"
+    ],
+    "related": [
+      "laparotomy",
+      "hydatid"
+    ],
+    "notice": "abdomen",
+    "en": {
+      "answer": "Gallstones seen on a scan do not always need treatment. When they cause symptoms or complications, an operation may remove the gallbladder itself, along with the stones.",
+      "assessment": "The pattern of the pain, ultrasound findings and blood tests help the doctor assess whether stones are causing the problem and whether a bile duct may be blocked.",
+      "questions": [
+        "Do the scan findings explain my episodes of pain?",
+        "Is there any sign of a stone in a bile duct that needs separate treatment?"
+      ],
+      "discuss": "Describe where each episode began, how long it lasted and whether it followed a meal."
+    },
+    "fa": {
+      "answer": "دیدن سنگ در کیسهٔ صفرا در التراسوند همیشه به معنی ضرورت تداوی نیست. اگر سنگ‌ها باعث تکلیف یا عوارض شوند، ممکن است کیسهٔ صفرا همراه با سنگ‌ها برداشته شود.",
+      "assessment": "چگونگی درد، نتیجهٔ التراسوند و معاینات خون به داکتر کمک می‌کند تا علت تکلیف و احتمال بندش مجرای صفرا را بررسی کند.",
+      "questions": [
+        "آیا یافته‌های التراسوند علت دردهای گاه‌گاه مرا توضیح می‌دهد؟",
+        "آیا در مجرای صفرا هم نشانهٔ سنگی هست که تداوی جداگانه بخواهد؟"
+      ],
+      "discuss": "بگویید هر بار درد از کجا شروع شد، چقدر دوام کرد و آیا پس از غذا بود."
+    },
+    "ps": {
+      "answer": "په الټراساونډ کې د صفرا د کڅوړې د تیږو لیدل تل د درملنې معنا نه لري. که تیږې د تکلیف یا نورو ستونزو لامل شي، د صفرا کڅوړه له تیږو سره یوځای ایستل کېدای شي.",
+      "assessment": "د درد څرنګوالی، د الټراساونډ پایله او د وینې ازموینې له ډاکټر سره مرسته کوي چې د ستونزې لامل او د صفرا د نل د بندېدو احتمال وارزوي.",
+      "questions": [
+        "ایا په الټراساونډ کې زما د تکراري درد لامل څرګندېږي؟",
+        "ایا د صفرا په نل کې هم د داسې تیږې نښه شته چې جلا درملنه وغواړي؟"
+      ],
+      "discuss": "ووایئ چې هر ځل درد له کوم ځایه پیل شو، څومره وخت یې دوام وکړ او له خوړو وروسته و که نه."
+    }
+  },
+  "hydatid": {
+    "sources": [
+      "hydatid"
+    ],
+    "related": [
+      "cholecystectomy",
+      "laparotomy"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "A hydatid cyst is caused by a parasite and often occurs in the liver or lungs. Surgery is one possible approach. Some cysts are monitored or treated with medicine.",
+      "assessment": "The location and appearance of the cyst on imaging, symptoms and overall health all matter. Comparing earlier scans with recent ones helps frame the discussion about the next step and where care is available.",
+      "questions": [
+        "What does the scan show about the cyst’s location and stage?",
+        "Which options need specialist care, and how will follow-up be arranged?"
+      ],
+      "discuss": "If you have a report, note which organ it names. Bring the dates of any previous treatment for the cyst."
+    },
+    "fa": {
+      "answer": "کیست هایداتید از اثر یک پرازیت به وجود می‌آید و بیشتر در جگر یا شش‌ها دیده می‌شود. عملیات یکی از راه‌های تداوی است. بعضی کیست‌ها تحت نظر گرفته می‌شوند یا با دوا تداوی می‌شوند.",
+      "assessment": "جای کیست، شکل آن در تصاویر، علایم و صحت عمومی مریض مهم است. مقایسهٔ تصاویر قبلی و تازه در گفت‌وگو در بارهٔ قدم بعدی و محل تداوی کمک می‌کند.",
+      "questions": [
+        "در تصاویر، در بارهٔ جای کیست و مرحلهٔ آن چه دیده می‌شود؟",
+        "کدام روش‌ها مراقبت تخصصی می‌خواهند و پیگیری چگونه تنظیم می‌شود؟"
+      ],
+      "discuss": "اگر راپور دارید، ببینید نام کدام عضو در آن آمده است. تاریخ تداوی قبلی کیست را با خود بیاورید."
+    },
+    "ps": {
+      "answer": "هایداتید کیست د یوه پرازیت له امله جوړېږي او ډېر وخت په ځیګر یا سږو کې وي. عملیات یې د درملنې یوه لاره ده. ځینې کیستونه تر څارنې لاندې ساتل کېږي یا په درملو یې درملنه کېږي.",
+      "assessment": "په انځورونو کې د کیست ځای او بڼه، نښې او د ناروغ عمومي روغتیا مهم دي. د زړو او نویو انځورونو پرتله کول د بل ګام او د درملنې د ځای په اړه په خبرو کې مرسته کوي.",
+      "questions": [
+        "انځورونه د کیست د ځای او پړاو په اړه څه ښيي؟",
+        "کومې لارې ځانګړې پاملرنه غواړي او بیا کتنه به څنګه تنظیمېږي؟"
+      ],
+      "discuss": "که راپور لرئ، وګورئ چې د کوم غړي نوم پکې لیکل شوی دی. د کیست د پخوانۍ درملنې نېټې درسره راوړئ."
+    }
+  },
+  "thyroid": {
+    "sources": [
+      "thyroid"
+    ],
+    "related": [
+      "breast-mass"
+    ],
+    "notice": "breathing",
+    "en": {
+      "answer": "A goitre is an enlarged thyroid gland at the front of the neck. Some need no treatment. Surgery may remove part or all of the gland when enlargement causes problems such as difficulty swallowing.",
+      "assessment": "The size of the swelling and how the thyroid works are separate questions. Blood tests can check function. Ultrasound or a small needle sample may help identify the cause of the swelling.",
+      "questions": [
+        "What do my blood tests tell us that the scan cannot?",
+        "If surgery is advised, how much of the gland would be removed and why?"
+      ],
+      "discuss": "Mention any change in swallowing or voice and bring previous thyroid test results if you have them."
+    },
+    "fa": {
+      "answer": "گواتر بزرگ شدن غدهٔ تیروئید در پیش روی گردن است. بعضی موارد تداوی نمی‌خواهد. اگر بزرگی غده مثلاً بلعیدن را مشکل بسازد، ممکن است بخشی از غده یا تمام آن با عملیات برداشته شود.",
+      "assessment": "اندازهٔ غده و طرز کار آن دو موضوع جداگانه است. معاینهٔ خون کار غده را نشان می‌دهد. التراسوند یا نمونه‌گیری با سوزن باریک در شناخت علت پندیدگی کمک می‌کند.",
+      "questions": [
+        "معاینهٔ خون چه معلوماتی می‌دهد که در التراسوند دیده نمی‌شود؟",
+        "اگر عملیات لازم باشد، چه مقدار از غده برداشته می‌شود و چرا؟"
+      ],
+      "discuss": "تغییر در بلعیدن یا صدا را یادآوری کنید و اگر نتایج معاینات قبلی تیروئید را دارید، بیاورید."
+    },
+    "ps": {
+      "answer": "جاغور د غاړې په مخکینۍ برخه کې د تایرایډ د غدې غټېدو ته وایي. ځینې وخت درملنه نه غواړي. که غټه شوې غده د خوړو په تېرولو کې ستونزه پیدا کړي، په عملیاتو کې یې یوه برخه یا ټوله غده ایستل کېدای شي.",
+      "assessment": "د غدې اندازه او د هغې کار دوه بېل شیان دي. د وینې ازموینه د غدې کار ښيي. الټراساونډ یا په نرۍ ستنه د نمونې اخیستل د پړسوب د لامل په موندلو کې مرسته کوي.",
+      "questions": [
+        "د وینې ازموینه څه راښيي چې په الټراساونډ کې نه ښکاري؟",
+        "که عملیات اړین وي، د غدې څومره برخه به ایستل کېږي او ولې؟"
+      ],
+      "discuss": "په غږ یا د خوړو په تېرولو کې بدلونونه یاد کړئ او که د تایرایډ د پخوانیو ازموینو پایلې لرئ، راوړئ."
+    }
+  },
+  "laparotomy": {
+    "sources": [
+      "lap",
+      "perforation",
+      "acute",
+      "emergency"
+    ],
+    "related": [
+      "appendectomy",
+      "volvulus"
+    ],
+    "notice": "abdomen",
+    "en": {
+      "answer": "An emergency laparotomy opens the abdomen so a surgeon can examine the organs and treat a serious problem, such as a hole in the bowel. The exact operation may depend on what is found.",
+      "assessment": "The hospital team looks for evidence of a blockage, injury or leak. Examination and scans may help locate the problem, but the cause is sometimes only clear during surgery.",
+      "questions": [
+        "What problem needs attention immediately?",
+        "Who will explain to the family what was found and what care is needed next?"
+      ],
+      "discuss": "If possible, tell the emergency team about previous abdominal operations, recent injuries and current medicines."
+    },
+    "fa": {
+      "answer": "در عملیات عاجل باز شکم، جراح شکم را باز می‌کند تا اعضای داخل آن را معاینه و مشکلی جدی مانند سوراخ شدن روده را تداوی کند. نوع عملیات به آنچه دیده می‌شود بستگی دارد.",
+      "assessment": "تیم شفاخانه نشانه‌های بندش، صدمه یا نشت مواد از روده را بررسی می‌کند. معاینه و تصاویر در یافتن محل مشکل کمک می‌کنند، اما گاهی علت تنها در جریان عملیات روشن می‌شود.",
+      "questions": [
+        "کدام مشکل همین حالا رسیدگی می‌خواهد؟",
+        "چه کسی نتیجهٔ عملیات و مراقبت بعدی را به خانواده توضیح می‌دهد؟"
+      ],
+      "discuss": "اگر ممکن است، به تیم عاجل در بارهٔ عملیات قبلی شکم، آسیب تازه و دواهای فعلی معلومات بدهید."
+    },
+    "ps": {
+      "answer": "د نس په بیړنیو عملیاتو کې جراح نس پرانیزي، دننه غړي ګوري او د کولمې د سوري کېدو په څېر د جدي ستونزې درملنه کوي. د عملیاتو ډول په دې پورې تړلی دی چې جراح څه ومومي.",
+      "assessment": "په روغتون کې ډاکټران د بندښت، ټپ یا له کولمې څخه د موادو د وتلو نښې ګوري. معاینه او انځورونه د ستونزې د ځای په موندلو کې مرسته کوي، خو کله ناکله لامل یوازې د عملیاتو پر مهال معلومېږي.",
+      "questions": [
+        "کومه ستونزه همدا اوس پاملرنې ته اړتیا لري؟",
+        "کورنۍ ته به څوک ووایي چې څه وموندل شول او وروسته کومې پاملرنې ته اړتیا ده؟"
+      ],
+      "discuss": "که شونې وي، بیړنۍ ډلې ته د نس د پخوانیو عملیاتو، تازه ټپونو او اوسنیو درملو په اړه ووایئ."
+    }
+  },
+  "volvulus": {
+    "sources": [
+      "volv",
+      "acute"
+    ],
+    "related": [
+      "laparotomy"
+    ],
+    "notice": "twist",
+    "en": {
+      "answer": "When the sigmoid part of the large bowel twists, it can block the bowel and cut off its blood supply. This is a hospital emergency.",
+      "assessment": "Doctors assess whether the bowel has been damaged. In some cases a flexible scope can undo the twist. If the bowel is damaged or cannot be untwisted this way, immediate surgery may be needed.",
+      "questions": [
+        "Is there evidence that this part of the bowel has lost its blood supply?",
+        "If the twist is relieved, what can reduce the risk of it happening again?"
+      ],
+      "discuss": "Tell the hospital team when the swelling began, when you last passed stool or gas and whether this has happened before."
+    },
+    "fa": {
+      "answer": "وقتی قسمت سیگموید، نزدیک انتهای رودهٔ بزرگ، پیچ می‌خورد ممکن است راه روده و جریان خون آن بند شود. این یک حالت عاجل است و به شفاخانه نیاز دارد.",
+      "assessment": "داکتران بررسی می‌کنند که روده آسیب دیده است یا نه. گاهی با یک تیوب نازک و انعطاف‌پذیر می‌توان پیچ را باز کرد. در صورت آسیب روده یا باز نشدن پیچ با این روش، ممکن است عملیات فوری لازم شود.",
+      "questions": [
+        "آیا نشانه‌ای هست که خون به این قسمت روده نرسیده باشد؟",
+        "پس از باز شدن پیچ، برای کم کردن احتمال تکرار آن چه می‌توان کرد؟"
+      ],
+      "discuss": "به تیم شفاخانه بگویید پندیدگی شکم چه وقت شروع شد، آخرین بار چه وقت رفع حاجت یا دفع گاز داشتید و آیا قبلاً هم چنین شده بود."
+    },
+    "ps": {
+      "answer": "د غټې کولمې پای ته نږدې سیګمویډ برخه چې تاو شي، د کولمې لاره او د وینې بهیر یې بندېدای شي. دا بیړنی حالت دی او روغتون ته اړتیا لري.",
+      "assessment": "ډاکټران ګوري چې کولمې ته زیان رسېدلی که نه. کله ناکله تاو د یوې نرمې او نرۍ نلۍ په مرسته خلاصېدای شي. که کولمه زیانمنه وي یا تاو په دې لاره خلاص نه شي، سمدستي عملیات اړین کېدای شي.",
+      "questions": [
+        "ایا داسې نښه شته چې د کولمې دې برخې ته وینه نه رسېږي؟",
+        "د تاو تر خلاصېدو وروسته یې د بیا پېښېدو خطر څنګه کمېدای شي؟"
+      ],
+      "discuss": "په روغتون کې ووایئ چې نس مو کله وپړسېد، وروستی ځل مو حاجت کله وکړ یا باد کله ووت او پخوا هم داسې شوي وو که نه."
+    }
+  },
+  "anorectal": {
+    "sources": [
+      "piles",
+      "fissure",
+      "fistula"
+    ],
+    "related": [
+      "pilonidal",
+      "skin-burns"
+    ],
+    "notice": "bleeding",
+    "en": {
+      "answer": "Piles are swollen lumps around the anus. A fissure is a small tear, while a fistula is a tunnel between the bowel and nearby skin. The treatments differ.",
+      "assessment": "Pain with bowel movements, bleeding and drainage are useful details to describe. Examination can help distinguish these problems. Many fissures improve without surgery, while a fistula often needs an operation.",
+      "questions": [
+        "Which of these problems did the examination identify?",
+        "If an operation is proposed, how might it affect bowel control?"
+      ],
+      "discuss": "Explain whether the main difficulty is pain during or after a bowel movement, bleeding or a spot that keeps draining."
+    },
+    "fa": {
+      "answer": "بواسیر به شکل برجستگی‌های پندیده در اطراف یا داخل مقعد است. فیشر یک درز کوچک است و فیستول راهی است که بین انتهای روده و جلد اطراف مقعد ایجاد می‌شود. تداوی آن‌ها فرق دارد.",
+      "assessment": "در مورد درد هنگام رفع حاجت، خون‌ریزی و ترشح با داکتر صحبت کنید. معاینه به تشخیص این مشکلات کمک می‌کند. بسیاری از درزها بدون عملیات بهتر می‌شوند، اما فیستول بیشتر به عملیات نیاز دارد.",
+      "questions": [
+        "در معاینه کدام یک از این مشکلات دیده شد؟",
+        "اگر عملیات پیشنهاد شود، چه تأثیری بر کنترول دفع مواد غایطه داشته می‌تواند؟"
+      ],
+      "discuss": "بگویید مشکل عمده درد در جریان یا پس از رفع حاجت است، خون‌ریزی است یا ترشح مکرر از یک نقطه."
+    },
+    "ps": {
+      "answer": "بواسېر د مقعد شاوخوا یا دننه پړسېدلې غوټې دي. شقاق یو کوچنی درز دی او ناسور هغه لاره ده چې د کولمې پای د مقعد شاوخوا پوستکي سره نښلوي. د هر یوه درملنه بېله ده.",
+      "assessment": "د حاجت پر مهال د درد، وینې راتلو او ترشحاتو په اړه له ډاکټر سره خبرې وکړئ. معاینه د دې ستونزو په توپیر کې مرسته کوي. ډېر درزونه له عملیاتو پرته ښه کېږي، خو ناسور ډېر وخت عملیات غواړي.",
+      "questions": [
+        "په معاینه کې له دې ستونزو کومه یوه څرګنده شوه؟",
+        "که عملیات وشي، د غایطه موادو پر کنټرول څه اغېز لرلی شي؟"
+      ],
+      "discuss": "ووایئ چې اصلي ستونزه مو د حاجت پر مهال یا وروسته درد دی، وینه ده او که له یوه ځایه بیا بیا ترشحات راځي."
+    }
+  },
+  "pilonidal": {
+    "sources": [
+      "pilo",
+      "abscess"
+    ],
+    "related": [
+      "skin-burns",
+      "anorectal"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "A pilonidal sinus is a small opening or tract near the top of the crease between the buttocks. Draining a painful collection of pus is different from removing a tract that keeps getting infected.",
+      "assessment": "The doctor checks for a current abscess and asks about previous swelling or discharge. For repeated infections, how the wound will heal and who can help with dressings are important parts of planning.",
+      "questions": [
+        "Is drainage the immediate issue, or are we discussing a recurring tract?",
+        "Will the wound be closed with stitches or left open, and where can I have dressings changed?"
+      ],
+      "discuss": "Note how many times the swelling has returned, whether it was drained and how the wound healed last time."
+    },
+    "fa": {
+      "answer": "سینوس پایلونیدال سوراخ یا مجرای کوچکی در قسمت بالای چین بین دو سرین است. تخلیهٔ چرک از یک دُمل دردناک با برداشتن مجرایی که بارها عفونی می‌شود فرق دارد.",
+      "assessment": "داکتر موجودیت دُمل و سابقهٔ پندیدگی یا ترشح را بررسی می‌کند. اگر عفونت تکرار شده باشد، چگونگی ترمیم زخم و کمک برای تبدیل پانسمان در پلان تداوی مهم است.",
+      "questions": [
+        "آیا فعلاً تخلیهٔ چرک لازم است یا در مورد مجرایی صحبت می‌کنیم که مکرر عفونی می‌شود؟",
+        "زخم بخیه می‌شود یا باز می‌ماند و پانسمان را کجا تبدیل کرده می‌توانم؟"
+      ],
+      "discuss": "یادداشت کنید پندیدگی چند بار برگشته، چرک تخلیه شده یا نه و بار قبلی زخم چطور ترمیم شد."
+    },
+    "ps": {
+      "answer": "د ویښتانو ناسور د کوناټو ترمنځ د درز په سر کې یو کوچنی سوری یا نری کانال دی. له دردناکې ابسې د زوو ایستل د هغه کانال له لرې کولو سره توپیر لري چې بیا بیا په انتان اخته کېږي.",
+      "assessment": "ډاکټر ګوري چې اوس ابسه شته که نه او د پخواني پړسوب یا ترشحاتو پوښتنه کوي. که انتان تکرارېږي، د زخم د رغېدو څرنګوالی او د پانسمان بدلولو مرسته د پلان مهمې برخې دي.",
+      "questions": [
+        "اوس د زوو ایستل اړین دي که د تکراري ناسور په اړه خبرې کوو؟",
+        "زخم به ګنډل کېږي که خلاص پاتې کېږي او پانسمان به چېرته بدلوم؟"
+      ],
+      "discuss": "ولیکئ چې پړسوب څو ځله بیا پیدا شوی، زوې ترې ایستل شوې که نه او تېر ځل زخم څنګه ورغېد."
+    }
+  },
+  "hydrocele": {
+    "sources": [
+      "hydro",
+      "varico",
+      "testis"
+    ],
+    "related": [
+      "hernia"
+    ],
+    "notice": "testis",
+    "en": {
+      "answer": "A hydrocele is fluid around a testicle. A varicocele is a group of enlarged veins in the scrotum. An operation for one addresses a different problem from an operation for the other.",
+      "assessment": "The clinician examines the swelling and may use ultrasound to identify the cause. The discussion can include discomfort, how long the swelling has been present and whether a varicocele raises fertility concerns.",
+      "questions": [
+        "Which finding explains the swelling, and can it be monitored?",
+        "What would repair aim to improve in my case?"
+      ],
+      "discuss": "Describe whether one or both sides are affected and whether the swelling changes when you stand or lie down."
+    },
+    "fa": {
+      "answer": "هایدروسیل جمع شدن مایع در اطراف بیضه است. واریکوسیل گشاد شدن رگ‌های وریدی در خریطهٔ بیضه است. هدف عملیات در این دو حالت فرق دارد.",
+      "assessment": "داکتر پندیدگی را معاینه می‌کند و شاید برای یافتن علت از التراسوند کمک بگیرد. مدت پندیدگی، درد و در صورت واریکوسیل نگرانی در بارهٔ توانایی فرزنددار شدن را می‌توان مطرح کرد.",
+      "questions": [
+        "علت پندیدگی چیست و آیا می‌توان آن را تحت نظر گرفت؟",
+        "در مورد من هدف از عملیات بهبود کدام مشکل است؟"
+      ],
+      "discuss": "بگویید پندیدگی در یک طرف است یا هر دو طرف و با ایستادن یا دراز کشیدن تغییر می‌کند یا نه."
+    },
+    "ps": {
+      "answer": "هایدروسیل د خصیې شاوخوا د مایع راټولېدو ته وایي. واریکوسیل د خصیو په کڅوړه کې د وریدونو پراخېدل دي. په دې دوو حالتونو کې د عملیاتو موخه توپیر لري.",
+      "assessment": "ډاکټر پړسوب معاینه کوي او د لامل د معلومولو لپاره الټراساونډ هم کارولی شي. د پړسوب د مودې، درد او د واریکوسیل په صورت کې د اولاد لرلو د وړتیا په اړه خپلې اندېښنې ورسره شریکولی شئ.",
+      "questions": [
+        "د پړسوب لامل څه دی او ایا تر څارنې لاندې یې ساتلی شو؟",
+        "زما په حالت کې به د عملیاتو موخه د کومې ستونزې ښه کول وي؟"
+      ],
+      "discuss": "ووایئ چې پړسوب په یوه خوا دی که دواړو او په درېدو یا څملاستو سره بدلېږي که نه."
+    }
+  },
+  "breast-mass": {
+    "sources": [
+      "breast",
+      "lump",
+      "breastbiopsy"
+    ],
+    "related": [
+      "thyroid",
+      "skin-burns"
+    ],
+    "notice": "general",
+    "en": {
+      "answer": "A new breast lump should be examined. A biopsy takes tissue for testing. Sometimes a needle sample is enough, while in other cases a surgeon removes part or all of a lump.",
+      "assessment": "Where the lump is, how it has changed and examination findings guide the next step. Breast imaging may include ultrasound or a mammogram. A lump under the skin elsewhere may need a different assessment.",
+      "questions": [
+        "Is a scan or a needle sample appropriate before deciding on removal?",
+        "Who will explain the laboratory result, and how will I receive it?"
+      ],
+      "discuss": "Note when you first felt the lump. If it was examined previously, bring the imaging or tissue report."
+    },
+    "fa": {
+      "answer": "برآمدگی تازه در پستان باید معاینه شود. در نمونه‌گیری، نسج برای آزمایش گرفته می‌شود. گاهی نمونه با سوزن کافی است و گاهی جراح بخشی از توده یا تمام آن را برمی‌دارد.",
+      "assessment": "جای توده، تغییرات آن و نتیجهٔ معاینه در تعیین قدم بعدی مهم است. برای پستان شاید التراسوند یا ماموگرافی لازم شود. تودهٔ زیر جلد در جای دیگر بدن ممکن است بررسی متفاوت بخواهد.",
+      "questions": [
+        "پیش از تصمیم به برداشتن توده، آیا تصویربرداری یا نمونه‌گیری با سوزن مناسب است؟",
+        "چه کسی نتیجهٔ لابراتوار را برایم توضیح می‌دهد و چطور آن را دریافت کنم؟"
+      ],
+      "discuss": "زمانی را که اولین بار متوجه توده شدید به یاد بیاورید. اگر قبلاً معاینه شده، راپور تصویربرداری یا نمونه‌گیری را بیاورید."
+    },
+    "ps": {
+      "answer": "په تي کې نوې غوټه باید معاینه شي. په بایوپسي کې د ازموینې لپاره د نسج نمونه اخیستل کېږي. کله ناکله په ستنه اخیستل شوې نمونه بس وي، خو ځینې وخت جراح د غوټې یوه برخه یا ټوله غوټه لرې کوي.",
+      "assessment": "د غوټې ځای، بدلونونه او د معاینې پایله د بل ګام په ټاکلو کې مهم دي. د تي الټراساونډ یا ماموګرافي ته اړتیا پیدا کېدای شي. د بدن په بل ځای کې تر پوستکي لاندې غوټه ښایي بېله ارزونه وغواړي.",
+      "questions": [
+        "ایا ښه به وي چې د غوټې تر لرې کولو مخکې یې انځور واخیستل شي یا په ستنه ترې نمونه واخیستل شي؟",
+        "د لابراتوار پایله به څنګه ترلاسه کوم او څوک به یې راته تشریح کوي؟"
+      ],
+      "discuss": "ووایئ چې غوټه مو لومړی ځل کله حس کړه. که مخکې معاینه شوې وي، د انځور یا د نسج د ازموینې راپور راوړئ."
+    }
+  },
+  "skin-burns": {
+    "sources": [
+      "abscess",
+      "burn",
+      "graft"
+    ],
+    "related": [
+      "debridement",
+      "pilonidal"
+    ],
+    "notice": "burn",
+    "en": {
+      "answer": "An abscess is a pocket of pus that may need to be drained through a small cut. A skin graft is different. It moves skin from one area to cover a wound, such as a deep burn.",
+      "assessment": "For a painful lump the doctor checks for pus and spreading inflammation. With a burn, its depth, size and location matter. If grafting is considered, the site that supplies the skin also needs care.",
+      "questions": [
+        "Does this wound need drainage, dressings or assessment for a graft?",
+        "If skin is taken from another area, how will both wounds be cared for?"
+      ],
+      "discuss": "For a burn, explain when and how it happened. For a lump, mention any drainage or previous episodes in the same place."
+    },
+    "fa": {
+      "answer": "دُمل محل تجمع چرک است که گاهی با یک برش کوچک تخلیه می‌شود. پیوند پوست کار دیگری است. برای پوشاندن زخم، مثلاً سوختگی عمیق، از قسمت دیگر بدن پوست گرفته می‌شود.",
+      "assessment": "در برآمدگی دردناک، داکتر موجودیت چرک و گسترش التهاب را بررسی می‌کند. در سوختگی، عمق، وسعت و محل آن مهم است. اگر پیوند مطرح باشد، جایی که از آن پوست گرفته می‌شود هم مراقبت می‌خواهد.",
+      "questions": [
+        "زخم به تخلیه، پانسمان یا بررسی برای پیوند نیاز دارد؟",
+        "اگر از قسمت دیگر بدن پوست گرفته شود، از هر دو زخم چطور مراقبت می‌شود؟"
+      ],
+      "discuss": "در سوختگی بگویید حادثه چه وقت و چطور رخ داد. در مورد دُمل، ترشح یا تکرار مشکل در همان محل را یادآوری کنید."
+    },
+    "ps": {
+      "answer": "ابسه هغه ځای دی چې زوې پکې راټولې شوې وي. کله ناکله جراح د یوه کوچني پرېکون له لارې زوې ترې وباسي. د پوستکي پیوند بېل کار دی. د ژورې سوځېدنې په څېر د زخم د پوښلو لپاره د بدن له بل ځایه پوستکی اخیستل کېږي.",
+      "assessment": "په دردناکه غوټه کې ډاکټر د زوو او د التهاب د خپرېدو نښې ګوري. په سوځېدنه کې ژوروالی، پراخوالی او ځای مهم دي. که پیوند په پام کې وي، هغه ځای هم پاملرنه غواړي چې پوستکی ترې اخیستل کېږي.",
+      "questions": [
+        "ایا له دې زخمه د زوو ایستلو، پانسمان یا د پیوند ارزونې ته اړتیا ده؟",
+        "که د بدن له بل ځایه پوستکی واخیستل شي، د دواړو ټپونو پاملرنه به څنګه کېږي؟"
+      ],
+      "discuss": "د سوځېدنې وخت او لامل ووایئ. که غوټه وي، د زوو وتل یا په هماغه ځای کې د پخوانۍ غوټې یادونه وکړئ."
+    }
+  }
+}

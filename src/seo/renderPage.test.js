@@ -54,3 +54,14 @@ test('Pashto prerenders the local script, localized count and sharing metadata',
   expect(html).toContain('<meta property="og:locale" content="ps_AF" />');
   expect(html).not.toMatch(/نن د مازدیګر|سبا د مازدیګر|اوس پرانیستی دی/);
 });
+
+test.each(['ps', 'fa', 'en'])('static %s guide includes the warning and uses only the local menu', (lang) => {
+  const html = renderPage(lang, TEMPLATE, 'appendectomy');
+  expect(html).toContain('MedicalWebPage');
+  expect(html).toContain('BreadcrumbList');
+  expect(html).toContain('/guide-menu.js');
+  expect(html).not.toContain('/static/js/main.js');
+  expect(html).not.toContain('googletagmanager');
+  expect(html.indexOf('guide-alert')).toBeGreaterThan(0);
+  expect(html.indexOf('guide-alert')).toBeLessThan(html.indexOf('https://wa.me/'));
+});

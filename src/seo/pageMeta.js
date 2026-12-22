@@ -1,6 +1,7 @@
 // Per-language <head> data. Used at build time (scripts/prerender.js) and in the
 // browser when the visitor switches language.
 
+import { treatmentPath } from './treatmentPaths';
 import { languages, locales, htmlLang, pathForLang } from './languages';
 export { langFromPath, htmlLang, pathForLang } from './languages';
 
@@ -57,7 +58,7 @@ export function pageMeta(lang, content) {
         sameAs,
         practicesAt: [ref('clinic'), ref('hospital')],
         hospitalAffiliation: ref('hospital'),
-        availableService: procedures.map((p) => ({ '@type': 'MedicalProcedure', name: p.name })),
+        availableService: procedures.map((p) => ({ '@type': 'MedicalProcedure', name: p.name, url: SITE_URL + treatmentPath(lang, p.id) })),
       },
       {
         '@type': 'MedicalClinic',

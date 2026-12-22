@@ -402,3 +402,14 @@
   .break-anywhere { overflow-wrap: anywhere; }
   .ltr-number { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 }
+
+.specialties a.guide-link {
+  display: flex;
+  width: fit-content;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+}
+.guide-link svg { transform: rotate(-90deg); }
+html[dir=rtl] .guide-link svg { transform: rotate(90deg); }
