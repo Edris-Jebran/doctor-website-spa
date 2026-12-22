@@ -1,0 +1,89 @@
+# Dr. Ehsan Jebran Clinic website audit
+
+Local release candidate for drjebran.com. The starting point was the existing React site and its 390 px and 1440 px captures. The review follows a patient who needs to choose a location, request an examination and understand the care available. No production changes, listings, calls or messages were made.
+
+## What changed, in priority order
+
+| Priority | Finding and patient impact | Implemented change |
+| --- | --- | --- |
+| Critical | The two addresses came after 22 operations. The hospital address lacked the neighborhood needed to distinguish it from a similarly named facility in Kote Sangi. | The opening screen links to hours and directions. The clinic comes first, followed by Mawla Ali Hospital in Bazar-e-Afshar. Each has its own address, pin, copy action and directions. |
+| Critical | The site invited patients to send medical images and made an operation sound like the starting point. | A short appointment inquiry opens in WhatsApp. The user decides whether to send. The clinic offers an examination, advice and follow-up even without a planned operation. The doctor can prescribe medication when appropriate after evaluation. No remote prescription, booking confirmation or response time is promised. |
+| High | Repeated buttons crowded the small portrait. The wallpaper and stick figure competed with the doctor. | A single framed portrait, location and specialty lead the page. Contact actions stay together. On phones the fixed bar appears between the two sets of in-page actions. The two addresses and visit questions precede the procedure finder. |
+| High | The physician and clinic labels were mixed in search data, with several assumed aliases. | The visible clinic brand is Dr. Ehsan Jebran. Dr. Mohammad Ehsan Wardak is the physician. Titles, headings, local answers, link previews and distinct linked entities follow this split. No additional legal name or alias is inferred. |
+| High | Hidden horizontal filters were hard to discover. Most procedure controls referenced panels missing from the document. | All eight body areas and All are visible as wrapping buttons. Selection, count, specialty groups and expansion state have accessible labels. The 10 orthopedic and 12 general procedures keep the original IDs and region assignments. The individual inquiry includes the selected procedure. |
+| High | External type loading and automatic desktop map requests increased the cost of looking up hours. | Three locally served variable font subsets with licenses, responsive WebP portrait, no empty map panels, and opt-in inline maps on every device. Directions work without loading an embed. |
+| Medium | The contact block repeated the prompt above it. Language changes left some sharing metadata stale. | One appointment section follows the list. Language links, browser history and metadata change together. Mobile navigation supports Escape and returns focus to its trigger. |
+
+## Patient information and trust
+
+| Destination | Purpose and hours | Published coordinates carried forward |
+| --- | --- | --- |
+| Dr. Ehsan Jebran Clinic, Family Street, Chahrahi Qambar, Kabul · سرک فامیلی‌ها، چهارراهی قمبر، کابل | Private examinations, advice and follow-up. Every day from 5:30 PM to 8:00 PM Kabul time. | 34.53376621853714, 69.0844923124286 |
+| Mawla Ali Hospital, Bazar-e-Afshar, Kabul · شفاخانهٔ مولا علی، بازار افشار | Operations. The directions retain the main road from Chahrahi Qambar toward Khushal Khan and Bagh-e Bala, before the Khushal Khan fuel station. | 34.53086620344728, 69.10817832799977 |
+
+The owner confirmed the hospital neighborhood and division of services. The coordinates are the existing site pins. Neither entrance was independently verified. The [hospital listing](https://hamkaar.com/en/company/mawla-ali-hospital-afshar), [nearby clinic listing](https://www.findhealthclinics.org/AF/Kabul/151816832198816/Sadaf-Asia-Dental-Clinic) and [locality reference](https://maskanyab.af/property/three-room-apartment-for-mortgage-in-afshar-bazaar-kabul/) were supplied for context only. No third-party address or telephone number was imported.
+
+The clinic number is **+93 78 915 8627**. Direct calls use `tel:+93789158627`. WhatsApp uses `wa.me/93789158627` with URL-encoded text. The message follows the selected language.
+
+- سلام داکتر صاحب، برای معاینه در کلینیک چه وقت می‌توانم بیایم؟
+- Salaam Dr. Sahib, when could I have an appointment for an examination at your clinic?
+
+The finder no longer reports body areas or operation IDs in custom analytics labels. A selected operation can still appear in the outgoing WhatsApp URL. Review third-party outbound link collection, consent and retention before release. The existing production analytics script is restricted to the production hostnames. No analytics property settings were changed.
+
+### Portrait approval and remaining publication checks
+
+1. The site owner approved the white-coat edit. See the [portrait comparison](previews/portrait-review.png). The [transparent master](assets/dr-wardak-coat.png) is an AI edit of the [existing photograph](../public/images/doctorEhsanPhoto-a.jpeg). It adds a white coat and teal scrubs and reconstructs facial detail. It is not a new photograph. Both hero images and the [Dari](../public/images/clinic-fa.jpg) and [English](../public/images/clinic-en.jpg) sharing cards use this edit. The originals remain intact.
+2. Confirm the public clinic and physician labels for use in official listings, current contact details, daily schedule, exceptions and both entrances. The status uses the published schedule in Asia/Kabul, without live attendance or holiday data.
+3. The existing history of surgery since the late 1980s and spoken languages remain. University and professional membership claims were omitted pending evidence. The approved operation list is preserved. Have a local clinician review terminology and descriptions in both languages, particularly the earlier Dari procedure translations. No new specialty, testimonial or hospital ownership was inferred.
+
+## Design and access
+
+The portrait sits in a pointed arch with two fine inlay lines and restrained geometric detail. The same shape appears in the sharing cards. Navy and deep teal come from the clinic mark. Vazirmatn supports the primary Dari layout, with Source Sans 3 for Latin text and Source Serif 4 for English headings. The design uses logical alignment, isolated left-to-right numbers, local time formatting and generous Dari line spacing. Header, location and procedure controls stay in reading order. The sticky bar clears the 390 × 844 directions view. At 320 px the English directions button takes a separate row.
+
+| Color pair | Contrast |
+| --- | --- |
+| Navy #0B2A4A on white | 14.54:1 |
+| White on teal #00695E | 6.60:1 |
+| Slate #415767 on mist #EDF6F5 | 6.86:1 |
+| Teal on the darker hero background #C2E3DD | 4.82:1 |
+| Navy on mint #71DFC8 | 9.06:1 |
+
+The page includes a skip link, visible focus styles on both backgrounds, labeled navigation and sections, pressed filters, expanded panels, live copy and count feedback, a native visit checklist and reduced motion support. The map buttons disclose named frames. With scripts off, the phone, WhatsApp, directions, language links, answers and all procedure descriptions remain available. Filtering, copy buttons, status updates and inline maps need JavaScript.
+
+## Local search and ChatGPT Search
+
+The primary searches are for an orthopedic or general surgeon in Kabul and a clinic visit near Family Street in Chahrahi Qambar. The hospital location answers a separate question about operations. The visible headings and short answers cover what Dr. Wardak treats, visits without surgery, when and where to see him, and how to request an appointment. No additional neighborhood pages or hidden search copy were added.
+
+- The first HTML response contains the local information, appointment links, 22 procedure names and descriptions, and a distinct title and description for each language. Dari uses `fa-AF` and RTL at `/`. English uses `en` and LTR at `/en/`. Both have self-canonicals and reciprocal alternates including the Dari default. The sitemap contains only those two canonical URLs. Obsolete modification dates were removed. Unknown paths no longer have a blanket success rewrite in `_redirects`. GitHub Pages uses the separate noindex 404 page.
+- [IndividualPhysician](https://schema.org/IndividualPhysician) links to MedicalClinic and Hospital through practice and affiliation references. The physician carries the 22 procedures. The clinic carries examination information, phone and hours. Hospital data is limited to its name, address, coordinates and map link. Stable entity IDs link both localized WebPage nodes to one WebSite and physician.
+- The existing wildcard allow rule permits Googlebot and OAI-SearchBot on both URLs. [OpenAI crawler guidance](https://developers.openai.com/api/docs/bots) distinguishes search crawling from GPTBot training controls. The previous training policy is unchanged. These checks establish local crawlability only. They cannot establish production access, indexing, rankings, recommendations or citations.
+
+### Monitoring after a separately approved release
+
+Check both live URLs, 404 handling, robots and sitemap responses, HTTP headers, canonical selection and any CDN or firewall restrictions. Validate structured data on the published documents. Inspect both pages in Search Console and check the sitemap. Compare impressions and clicks by language, neighborhood and specialty over the next four weeks. Where available, inspect access logs for verified crawler requests and aggregate ChatGPT referral traffic. Check mobile field performance and aggregate contact clicks separately from confirmed appointments. If visibility is weak, look first for blocked requests, indexing problems, mismatched location details or unanswered patient questions.
+
+## Verification record
+
+Run from the project root with Node, npm and Python 3. The preview server is local only.
+
+```sh
+npm ci
+CI=true npm test -- --runInBand
+npm run build
+python3 scripts/check_search.py
+python3 -m http.server 4186 --bind 127.0.0.1 --directory build
+```
+
+- **Build and tests** — Production compilation and both prerenders passed. All 82 tests in 13 suites passed. The existing Browserslist database warning remains. The offline search script checks HTML, links, language metadata, sitemap XML, robot access, JSON-LD relationships, locations and sharing assets.
+- **Rendered checks** — Local Playwright Chromium with external requests blocked, in both languages. Widths of 320, 360, 375, 390, 430, 500, 640, 768, 800, 980, 990, 1024, 1280 and 1440 CSS pixels had no page overflow or visible controls below 44 × 44. Checked keyboard travel, focus visibility, menu Escape, jumping to locations, copy actions, eight filters and reset, disclosure by Space, localized phone and WhatsApp links, language switching and Back. No browser errors. Both paths returned 200 with scripts disabled, no noindex headers and all 22 descriptions visible. Map coordinates and embed toggling were tested locally. No external routing or message delivery was attempted.
+- **Accessibility** — axe WCAG 2.1 A/AA rules reported zero violations on initial pages at 390 and 1440 px in both languages. Keyboard traversal at 390 px found no obscured focus centers. Automated results do not certify compliance. VoiceOver, TalkBack, actual mobile browsers, zoom and slow connections still warrant field checks.
+- **Performance** — The build reported 75.68 kB main JS and 7.21 kB CSS after gzip. HTML compressed to about 9 kB per language. The 480 px WebP is 33,096 bytes, the 960 px version 92,858 bytes. The master PNG stays outside the public bundle. No external fonts or initial map downloads. Production analytics, cache policies, real network conditions and field Web Vitals were outside this local run.
+
+### Preview captures
+
+| View | Dari | English |
+| --- | --- | --- |
+| Phone | [390 × 844](previews/fa-phone.png) | [390 × 844](previews/en-phone.png) |
+| Desktop | [1440 × 960](previews/fa-desktop.png) | [1440 × 960](previews/en-desktop.png) |
+| Directions | [Both destinations](previews/fa-directions.png) | [Both destinations](previews/en-directions.png) |
+| Procedure finder | [Keyboard focus](previews/fa-finder.png) | [Keyboard focus](previews/en-finder.png) |

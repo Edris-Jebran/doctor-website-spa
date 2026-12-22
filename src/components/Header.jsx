@@ -8,15 +8,16 @@ import { LogoFull, LogoMark } from './Logo';
 
 const Header = () => {
   const { lang, content } = useLanguage();
-  const { ui, brand, contact } = content;
+  const { ui, brand, contact, locations } = content;
+  const clinic = locations.find((loc) => loc.type === 'clinic');
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
 
   const links = [
-    { href: '#surgery', label: ui.nav.surgery },
-    { href: '#about', label: ui.nav.about },
     { href: '#locations', label: ui.nav.locations },
+    { href: '#about', label: ui.nav.about },
+    { href: '#surgery', label: ui.nav.surgery },
     { href: '#contact', label: ui.nav.contact },
   ];
 
@@ -34,42 +35,36 @@ const Header = () => {
   }, [open]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 border-b border-primary/10 bg-white/95 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <a href="#main" className="inline-flex min-w-0 items-center gap-2.5 whitespace-nowrap text-base font-bold text-primary sm:text-lg">
-          {lang === 'en' ? (
-            <LogoFull alt={brand.short} className="h-10 w-auto flex-none" />
-          ) : (
+    <header
+      className="site-header"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <a className="skip" href="#main">{ui.skip}</a>
+      <div className="container-page masthead">
+        <a href="#main" className="brand" onClick={() => setOpen(false)}>
+          {lang === 'en' ? <LogoFull alt={brand.short} /> : (
             <>
-              <LogoMark className="h-10 w-auto flex-none" />
-              <span>{brand.short}</span>
+              <LogoMark />
+              <span>{clinic.name}</span>
             </>
           )}
         </a>
-
-        <nav className="hidden md:flex items-center gap-1 text-ink" aria-label={ui.menu}>
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-[44px] items-center rounded-md px-3 hover:text-primary hover:underline underline-offset-4"
-            >
-              {link.label}
-            </a>
-          ))}
-          <LanguageToggle className="text-lapis" />
-          <a href={telHref(contact)} onClick={trackPhoneCall} className="btn btn-primary ms-2">
-            <Icon name="phone" className="w-4 h-4" />
-            <span>{ui.call}</span>
-          </a>
+        <nav className="main-nav" aria-label={ui.menu}>
+          {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
-
-        <div className="flex items-center gap-1 md:hidden">
-          <LanguageToggle className="text-lapis" />
+        <div className="tools">
+          <LanguageToggle onChange={() => setOpen(false)} />
+          <a href={telHref(contact)} onClick={trackPhoneCall} className="header-phone">
+            <Icon name="phone" />
+            <span className="sr-only">{ui.call}</span>
+            <bdi dir="ltr">{contact.phoneDisplay}</bdi>
+          </a>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-primary"
+            className="menu-button"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
@@ -79,24 +74,11 @@ const Header = () => {
           </button>
         </div>
       </div>
-
-      {open && (
-        <nav id="mobile-nav-panel" ref={menuRef} className="md:hidden border-t border-primary/10 bg-white" aria-label={ui.menu}>
-          <ul className="container-page py-2">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-[48px] items-center text-lg text-ink"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <nav id="mobile-nav-panel" hidden={!open} ref={menuRef} aria-label={ui.menu}>
+        {links.map(({ href, label }) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+        ))}
+      </nav>
     </header>
   );
 };

@@ -15,7 +15,7 @@ const renderHeader = () =>
 
 test('shows the Dari brand by default', () => {
   renderHeader();
-  expect(screen.getByRole('link', { name: 'داکتر احسان جبران' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'کلینیک داکتر احسان جبران' })).toBeInTheDocument();
 });
 
 test('language button switches to English', () => {
@@ -35,7 +35,7 @@ test('call link dials the number without spaces', () => {
 
 test('brand link shows the logo mark without changing its name', () => {
   const { container } = renderHeader();
-  const brand = screen.getByRole('link', { name: 'داکتر احسان جبران' });
+  const brand = screen.getByRole('link', { name: 'کلینیک داکتر احسان جبران' });
   expect(brand.querySelector('img[data-logo="mark"]')).not.toBeNull();
   expect(container).toBeTruthy();
 });

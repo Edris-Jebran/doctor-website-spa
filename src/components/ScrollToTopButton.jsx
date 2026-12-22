@@ -18,9 +18,9 @@ const ScrollToTopButton = () => {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => document.getElementById('main').focus()}
       aria-label={content.ui.scrollTop}
-      className="hidden md:inline-flex fixed bottom-6 end-6 z-30 h-12 w-12 items-center justify-center rounded-full border border-primary bg-white text-primary"
+      className="hidden xl:inline-flex fixed bottom-6 end-6 z-30 h-12 w-12 items-center justify-center rounded-full border border-primary bg-white text-primary"
     >
       <Icon name="arrow-up" />
     </button>

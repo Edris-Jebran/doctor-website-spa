@@ -31,8 +31,8 @@ test('language comes from the path', () => {
 test('structured data describes the doctor, the clinic and the site', () => {
   const { jsonLd } = pageMeta('en', siteContent.en);
   const types = jsonLd['@graph'].map((n) => n['@type']);
-  expect(types).toEqual(expect.arrayContaining(['Physician', 'MedicalClinic', 'WebSite']));
-  const doc = jsonLd['@graph'].find((n) => n['@type'] === 'Physician');
+  expect(types).toEqual(expect.arrayContaining(['IndividualPhysician', 'MedicalClinic', 'WebSite']));
+  const doc = jsonLd['@graph'].find((n) => n['@type'] === 'IndividualPhysician');
   expect(doc.sameAs).toEqual([
     'https://www.facebook.com/jebran.mohammadehsan/',
     'https://www.instagram.com/jebranmohammad/',
@@ -47,7 +47,19 @@ test('structured data describes the doctor, the clinic and the site', () => {
 
 test.each(['fa', 'en'])('%s hospital affiliation carries the hospital street address', (lang) => {
   const hospital = siteContent[lang].locations.find((l) => l.type === 'hospital');
-  const doctor = pageMeta(lang, siteContent[lang]).jsonLd['@graph'].find((n) => n['@type'] === 'Physician');
+  const doctor = pageMeta(lang, siteContent[lang]).jsonLd['@graph'].find((n) => n['@type'] === 'IndividualPhysician');
   expect(hospital.address).toMatch(lang === 'fa' ? /خوشحال خان/ : /Khushal Khan/);
-  expect(doctor.hospitalAffiliation.address.streetAddress).toBe(hospital.address);
+  const graph = pageMeta(lang, siteContent[lang]).jsonLd['@graph'];
+  const facility = graph.find((node) => node['@type'] === 'Hospital');
+  const clinic = graph.find((node) => node['@type'] === 'MedicalClinic');
+  expect(doctor.hospitalAffiliation['@id']).toBe(facility['@id']);
+  expect(doctor.name).toBe(siteContent[lang].brand.full);
+  expect(doctor.address).toEqual(clinic.address);
+  expect(facility.address.streetAddress).toBe(hospital.address);
+  expect(facility.address.streetAddress).toContain(lang === 'fa' ? 'بازار افشار' : 'Bazar-e-Afshar');
+  expect(facility.geo).not.toEqual(clinic.geo);
+  expect(facility.hasMap).toContain('34.53086620344728,69.10817832799977');
+  expect(clinic.hasMap).toContain('34.53376621853714,69.0844923124286');
+  expect(facility.openingHoursSpecification).toBeUndefined();
+  expect(facility.telephone).toBeUndefined();
 });

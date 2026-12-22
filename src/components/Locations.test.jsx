@@ -40,6 +40,8 @@ test('the hospital card has its own map pin, loaded on tap', () => {
   const map = card.querySelector('iframe');
   expect(map.getAttribute('src')).toContain(`q=${hospital.coords.lat},${hospital.coords.lng}`);
   expect(map.getAttribute('title')).toContain(hospital.name);
+  fireEvent.click(within(card).getByRole('button', { name: siteContent.fa.ui.locations.hideMap }));
+  expect(card.querySelector('iframe')).toBeNull();
 });
 
 test('clinic and hospital cards share one style and the same actions', () => {
