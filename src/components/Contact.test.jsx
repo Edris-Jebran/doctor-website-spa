@@ -6,10 +6,9 @@ import Footer from './Footer';
 import Locations from './Locations';
 import { LanguageProvider } from '../context/LanguageContext.jsx';
 
-const wrap = (ui) => render(<LanguageProvider>{ui}</LanguageProvider>);
+const wrap = (ui) => render(<LanguageProvider initialLang="en">{ui}</LanguageProvider>);
 const originalClipboard = navigator.clipboard;
 
-beforeEach(() => window.localStorage.setItem('doctor_website_language', 'en'));
 afterEach(() => {
   Object.defineProperty(navigator, 'clipboard', { value: originalClipboard, configurable: true });
 });

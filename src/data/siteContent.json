@@ -149,7 +149,7 @@
       {
         "id": "appendectomy",
         "name": "عملیات اپاندیسیت",
-        "plain": "برداشتن اپاندیس ملتهب (درد در پایین سمت راست شکم).",
+        "plain": "برداشتن اپاندیس ملتهب.",
         "specialty": "general",
         "regions": [
           "abdomen"
@@ -340,8 +340,6 @@
       "closeMenu": "بستن منو",
       "call": "تماس",
       "whatsappLong": "گرفتن وقت در واتساپ",
-      "langButton": "English",
-      "switchLang": "Switch to English",
       "status": {
         "open": "اکنون باز است تا {time}",
         "later": "امروز ساعت {time} باز می‌شود",
@@ -373,12 +371,14 @@
         "everyDay": "هر روز",
         "directions": "مسیریابی",
         "copyAddress": "کاپی آدرس",
-        "mapOf": "نقشهٔ",
+        "mapOf": "نقشهٔ {name}",
         "whatToBring": "چه چیزهایی با خود بیاورید",
         "hours": "اوقات معاینه در کلینیک",
         "showMap": "دیدن نقشه",
         "hideMap": "بستن نقشه",
-        "to": "تا"
+        "to": "تا",
+        "share": "شریک‌ساختن آدرس",
+        "shareCopied": "آدرس و لینک کلینیک کاپی شد"
       },
       "contact": {
         "title": "چطور وقت معاینه بگیرم؟",
@@ -390,12 +390,15 @@
       "footer": {
         "rights": "تمام حقوق محفوظ است.",
         "followUs": "دنبال کنید",
-        "builtBy": "طراحی و نگهداری توسط"
+        "builtBy": "طراحی و نگهداری توسط",
+        "facebook": "فیسبوک",
+        "instagram": "انستاگرام"
       },
       "scrollTop": "برگشت به بالا",
       "quickActions": "اقدامات سریع",
       "skip": "رفتن به محتوای اصلی",
-      "whatsappShort": "گرفتن وقت در واتساپ"
+      "whatsappShort": "گرفتن وقت در واتساپ",
+      "language": "زبان"
     },
     "seo": {
       "title": "جراح ارتوپیدی و عمومی در کابل | کلینیک داکتر احسان جبران",
@@ -553,7 +556,7 @@
       {
         "id": "appendectomy",
         "name": "Appendectomy",
-        "plain": "Removal of an inflamed appendix (pain in the lower right belly).",
+        "plain": "Removal of an inflamed appendix.",
         "specialty": "general",
         "regions": [
           "abdomen"
@@ -744,8 +747,6 @@
       "closeMenu": "Close menu",
       "call": "Call",
       "whatsappLong": "Request a visit via WhatsApp",
-      "langButton": "دری",
-      "switchLang": "تغییر به دری",
       "status": {
         "open": "Open now until {time}",
         "later": "Opens today at {time}",
@@ -777,12 +778,14 @@
         "everyDay": "Every day",
         "directions": "Get directions",
         "copyAddress": "Copy address",
-        "mapOf": "Map of",
+        "mapOf": "Map of {name}",
         "whatToBring": "What to bring",
         "hours": "Clinic hours",
         "showMap": "Show map",
         "hideMap": "Hide map",
-        "to": "to"
+        "to": "to",
+        "share": "Share directions",
+        "shareCopied": "Clinic address and link copied"
       },
       "contact": {
         "title": "How do I request an appointment?",
@@ -794,17 +797,427 @@
       "footer": {
         "rights": "All rights reserved.",
         "followUs": "Follow",
-        "builtBy": "Built and maintained by"
+        "builtBy": "Built and maintained by",
+        "facebook": "Facebook",
+        "instagram": "Instagram"
       },
       "scrollTop": "Back to top",
       "quickActions": "Quick actions",
       "skip": "Skip to main content",
-      "whatsappShort": "WhatsApp for a visit"
+      "whatsappShort": "WhatsApp for a visit",
+      "language": "Language"
     },
     "seo": {
       "title": "Kabul Orthopedic & General Surgeon | Dr. Ehsan Jebran Clinic",
       "description": "See Dr. Mohammad Ehsan Wardak on Family Street, Chahrahi Qambar, Kabul. Request a clinic visit via WhatsApp. Surgery at Mawla Ali Hospital, Bazar-e-Afshar.",
       "ogImageAlt": "Dr. Mohammad Ehsan Wardak, Dr. Ehsan Jebran Clinic"
+    }
+  },
+  "ps": {
+    "brand": {
+      "short": "ډاکټر احسان جبران",
+      "full": "ډاکټر محمد احسان وردګ"
+    },
+    "hero": {
+      "title": "ډاکټر محمد احسان وردګ",
+      "specialty": "د ارتوپېډۍ جراح او عمومي جراح",
+      "imageUrl": "images/dr-wardak-960.webp",
+      "imageAlt": "د ډاکټر محمد احسان وردګ انځور",
+      "place": "د قمبر څلورلاره، کابل",
+      "intro": "د معاینې او درملنې په اړه د سلا لپاره د فامیلیو پر سړک د ډاکټر وردګ شخصي کلینیک ته ورشئ. ډاکټر له معاینې وروسته د اړتیا په صورت کې درمل درته لیکلی شي.",
+      "services": "په شخصي کلینیک کې معاینه او مشوره"
+    },
+    "regions": [
+      {
+        "id": "neck",
+        "label": "غاړه"
+      },
+      {
+        "id": "chest",
+        "label": "سینه"
+      },
+      {
+        "id": "abdomen",
+        "label": "نس"
+      },
+      {
+        "id": "groin",
+        "label": "د ورانه بېخ"
+      },
+      {
+        "id": "arms",
+        "label": "مټې او لاسونه"
+      },
+      {
+        "id": "legs",
+        "label": "ورنونه او پښې"
+      },
+      {
+        "id": "feet",
+        "label": "د پښو پنجې"
+      },
+      {
+        "id": "skin",
+        "label": "پوستکی او نرم نسجونه"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "orif",
+        "name": "په پلېټونو او پېچونو د مات هډوکي ټینګول",
+        "plain": "مات هډوکی په پلېټونو او پېچونو په خپل ځای کې ټینګېږي، څو بېرته سره ونښلي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "arms",
+          "legs"
+        ]
+      },
+      {
+        "id": "nailing",
+        "name": "د هډوکي دننه د فلزي مېلې ایښودل",
+        "plain": "د ورانه یا پنډۍ د مات هډوکي دننه فلزي مېله ایښودل کېږي چې هډوکی په خپل ځای کې ټینګ پاتې شي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "legs"
+        ]
+      },
+      {
+        "id": "hip-fracture",
+        "name": "د ورون د بند د ماتېدنې عملیات",
+        "plain": "د ورون د بند په برخه کې مات هډوکی ټینګېږي یا د بند یوه برخه بدلېږي. دا ډول ماتېدنه په زړو کسانو کې تر لوېدو وروسته ډېره پېښېږي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "legs"
+        ]
+      },
+      {
+        "id": "external-fixation",
+        "name": "له بهر څخه د مات هډوکي ټینګول",
+        "plain": "که ماتېدنه سخته وي یا زخم خلاص وي، د مټې یا پښې له بهر څخه هډوکی په یوه چوکاټ کې ټینګېږي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "arms",
+          "legs"
+        ]
+      },
+      {
+        "id": "closed-reduction",
+        "name": "د هډوکي یا بند سمول او ګچ لګول",
+        "plain": "مات هډوکی یا بې‌ځایه شوی بند له پرېکولو پرته خپل ځای ته راوستل کېږي او بیا ګچ پرې لګول کېږي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "arms",
+          "legs"
+        ]
+      },
+      {
+        "id": "debridement",
+        "name": "د زخم پاکول او د هډوکي د انتان درملنه",
+        "plain": "د زخم د رغېدو لپاره د نسج او هډوکي زیانمنې یا په انتان اخته برخې لرې کېږي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "arms",
+          "legs",
+          "skin"
+        ]
+      },
+      {
+        "id": "amputation",
+        "name": "د غړي پرې کول او د پاتې برخې سمول",
+        "plain": "کله چې د یوه غړي ژغورل شوني نه وي، اغېزمنه برخه پرې کېږي. دا د شکرې له امله د پښې د سخت زیان په صورت کې هم کېدای شي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "legs",
+          "feet"
+        ]
+      },
+      {
+        "id": "tendon",
+        "name": "د تاندونونو او رباطونو ترمیم",
+        "plain": "د لاس، مټې یا د پښې د ښنګري پرې شوي یا شلېدلي تاندونونه ترمیمېږي. په دې کې د پوندې تاندون هم راځي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "arms",
+          "feet"
+        ]
+      },
+      {
+        "id": "clubfoot",
+        "name": "د ماشوم د کږې پښې سمول",
+        "plain": "د ماشوم د هغې پښې درملنه چې پنجه یې دننه خوا ته کږه وي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "feet"
+        ]
+      },
+      {
+        "id": "bone-lesion",
+        "name": "د هډوکي د کیست، تومور یا فلزي وسایلو ایستل",
+        "plain": "د هډوکي کیست یا غیرطبیعي وده لرې کېږي، یا پخواني پلېټونه او پېچونه ایستل کېږي.",
+        "specialty": "orthopedic",
+        "regions": [
+          "arms",
+          "legs"
+        ]
+      },
+      {
+        "id": "appendectomy",
+        "name": "د اپنډېکس ایستل",
+        "plain": "په عملیاتو کې په التهاب اخته اپنډېکس ایستل کېږي.",
+        "specialty": "general",
+        "regions": [
+          "abdomen"
+        ]
+      },
+      {
+        "id": "hernia",
+        "name": "د فتق عملیات",
+        "plain": "د ورانه په بېخ، د نامه په شاوخوا یا د پخوانیو عملیاتو په ځای کې د فتق له امله راوتلې برخه بېرته سمېږي.",
+        "specialty": "general",
+        "regions": [
+          "abdomen",
+          "groin"
+        ]
+      },
+      {
+        "id": "cholecystectomy",
+        "name": "د صفرا کڅوړې ایستل",
+        "plain": "کله چې د صفرا د کڅوړې تیږې تر خوړو وروسته د درد لامل کېږي، کڅوړه د عملیاتو له لارې ایستل کېږي.",
+        "specialty": "general",
+        "regions": [
+          "abdomen"
+        ]
+      },
+      {
+        "id": "hydatid",
+        "name": "د هایداتید کیست عملیات",
+        "plain": "له ځیګر یا سږي څخه د ایکینوکوکس پرازیت له امله جوړ شوی کیست ایستل کېږي.",
+        "specialty": "general",
+        "regions": [
+          "abdomen",
+          "chest"
+        ]
+      },
+      {
+        "id": "thyroid",
+        "name": "د جاغور عملیات",
+        "plain": "په غاړه کې د تایرایډ د غټې شوې غدې یوه برخه یا ټوله غده ایستل کېږي.",
+        "specialty": "general",
+        "regions": [
+          "neck"
+        ]
+      },
+      {
+        "id": "laparotomy",
+        "name": "د نس بیړني عملیات",
+        "plain": "دا عملیات د معدې یا کولمې د زخم د سوري کېدو، د کولمو د بندېدو یا د نس د ټپ په صورت کې ترسره کېږي.",
+        "specialty": "general",
+        "regions": [
+          "abdomen"
+        ]
+      },
+      {
+        "id": "volvulus",
+        "name": "د غټې کولمې د تاوېدو عملیات",
+        "plain": "د غټې کولمې د وروستۍ برخې تاو سمېږي چې د نس د پړسوب او درد لامل شوی وي.",
+        "specialty": "general",
+        "regions": [
+          "abdomen"
+        ]
+      },
+      {
+        "id": "anorectal",
+        "name": "د بواسېرو، شقاق او ناسور عملیات",
+        "plain": "د بواسېرو، د مقعد د دردناکو چاودونو او د مقعد شاوخوا د ناسور درملنه کېږي.",
+        "specialty": "general",
+        "regions": [
+          "skin"
+        ]
+      },
+      {
+        "id": "pilonidal",
+        "name": "د ویښتانو د ناسور عملیات",
+        "plain": "د کوناټو ترمنځ د درز په پورتنۍ برخه کې په انتان اخته ناسور لرې کېږي.",
+        "specialty": "general",
+        "regions": [
+          "skin"
+        ]
+      },
+      {
+        "id": "hydrocele",
+        "name": "د هایدروسیل او واریکوسیل عملیات",
+        "plain": "د خصیو په کڅوړه کې د اوبو د راټولېدو یا د رګونو د پراخېدو له امله د پړسوب درملنه کېږي.",
+        "specialty": "general",
+        "regions": [
+          "groin"
+        ]
+      },
+      {
+        "id": "breast-mass",
+        "name": "د سینې او نرمو نسجونو د غوټو ایستل",
+        "plain": "د ناروغۍ د تشخیص لپاره د سینې یا تر پوستکي لاندې غوټې ایستل کېږي.",
+        "specialty": "general",
+        "regions": [
+          "chest",
+          "skin"
+        ]
+      },
+      {
+        "id": "skin-burns",
+        "name": "د زوو ایستل، د سوځېدنې درملنه او د پوستکي پیوند",
+        "plain": "له ابسې څخه زوې ایستل کېږي او د سوځېدلو برخو درملنه کېږي. د اړتیا په صورت کې پوستکی هم پیوند کېږي.",
+        "specialty": "general",
+        "regions": [
+          "skin"
+        ]
+      }
+    ],
+    "consultations": [
+      {
+        "id": "assessment",
+        "name": "د عملیاتو په اړه مشوره او دویم نظر",
+        "plain": "ډاکټر وردګ مو معاینه کوي او ایکس‌رې او طبي راپورونه مو ګوري."
+      },
+      {
+        "id": "pre-op",
+        "name": "له عملیاتو مخکې چمتووالی",
+        "plain": "ډاکټر درته وایي چې کومو ازموینو ته اړتیا لرئ، څه تمه ولرئ او څنګه ځان چمتو کړئ."
+      },
+      {
+        "id": "post-op",
+        "name": "له عملیاتو وروسته معاینه او د زخم پاملرنه",
+        "plain": "له عملیاتو وروسته بیا معاینه، د پانسمان بدلول او د ټانکو یا ګچ لرې کول."
+      }
+    ],
+    "about": {
+      "bio": "ډاکټر محمد احسان وردګ په کابل کې د هډوکو او بندونو جراح او عمومي جراح دی. د ۱۹۸۰مې لسیزې له وروستیو راهیسې جراحي کوي. د هډوکو د ماتېدنو، د بندونو د ټپونو، فتق او د صفرا د کڅوړې د تیږو درملنه کوي.",
+      "languages": "ډاکټر په پښتو، دري او انګلیسي خبرې کوي.",
+      "visit": "ډاکټر وردګ د کابل د قمبر څلورلارې د فامیلیو پر سړک د ډاکټر احسان جبران په کلینیک کې ناروغان معاینه کوي او د درملنې بهیر یې څاري.",
+      "schedule": "کلینیک د کابل پر وخت هره ورځ {open} بجې پرانیستل کېږي او {close} بجې تړل کېږي."
+    },
+    "locations": [
+      {
+        "type": "clinic",
+        "name": "د ډاکټر احسان جبران کلینیک",
+        "address": "د فامیلیو سړک، د قمبر څلورلاره، کابل",
+        "coords": {
+          "lat": 34.53376621853714,
+          "lng": 69.0844923124286
+        },
+        "note": "معاینه، درملنه او بیا کتنه",
+        "detail": "ډاکټر وردګ له معاینې وروسته د اړتیا په صورت کې درمل درته لیکلی شي."
+      },
+      {
+        "type": "hospital",
+        "name": "د مولا علي روغتون",
+        "address": "کابل، د افشار بازار، له قمبر څلورلارې څخه د خوشحال خان او باغ بالا پر لور پر عمومي سړک، د خوشحال خان د تېلو له ټانک مخکې",
+        "coords": {
+          "lat": 34.53086620344728,
+          "lng": 69.10817832799977
+        },
+        "note": "ډاکټر وردګ دلته عملیات کوي",
+        "approximatePinNote": "پر نقشه د روغتون ځای اټکلي ښودل شوی. د روغتون د ننوتلو دروازې د معلومولو لپاره کلینیک ته زنګ ووهئ."
+      }
+    ],
+    "hours": {
+      "open": "17:30",
+      "close": "20:00",
+      "days": "daily",
+      "tz": "Asia/Kabul"
+    },
+    "whatToBring": [
+      "ایکس‌رې، الټراساونډ یا سي ټي سکن که یې لرئ",
+      "د پخوانیو معاینو راپورونه او د ازموینو پایلې",
+      "د هغو درملو نوملړ چې کاروئ یې"
+    ],
+    "contact": {
+      "phone": "+93789158627",
+      "phoneDisplay": "+93 78 915 8627",
+      "whatsapp": "93789158627",
+      "email": "mohammadehsanjebran@gmail.com",
+      "socialLinks": {
+        "facebook": "https://www.facebook.com/jebran.mohammadehsan/",
+        "instagram": "https://www.instagram.com/jebranmohammad/"
+      },
+      "whatsappMessage": "سلام ډاکټر صاحب، د معاینې لپاره څه وخت کلینیک ته درتللی شم؟",
+      "abroadNote": "له بهر څخه اړیکه نیسئ؟ پر واټساپ راسره په اسانۍ اړیکه نیولی شئ.",
+      "emergencyNote": "په بیړني حالت کې د نږدې روغتون بیړنۍ څانګې ته ورشئ."
+    },
+    "ui": {
+      "nav": {
+        "surgery": "عملیات",
+        "about": "د ډاکټر په اړه",
+        "locations": "پته او وختونه",
+        "contact": "اړیکه"
+      },
+      "menu": "مېنو",
+      "closeMenu": "مېنو بندول",
+      "call": "زنګ",
+      "whatsappLong": "پر واټساپ وخت واخلئ",
+      "status": {
+        "open": "اوس پرانیستی دی، {time} بجې تړل کېږي",
+        "later": "نن {time} بجې پرانیستل کېږي",
+        "tomorrow": "سبا {time} بجې پرانیستل کېږي"
+      },
+      "procedures": {
+        "title": "ارتوپېډي او عمومي جراحي",
+        "intro": "د بدن یوه برخه وټاکئ، بیا د معلوماتو لپاره د عملیاتو پر نوم کېکاږئ.",
+        "filterLabel": "د بدن برخه",
+        "all": "ټول",
+        "orthopedic": "د هډوکو او بندونو جراحي",
+        "general": "عمومي جراحي",
+        "count": "{n} عملیات",
+        "one": "۱ عملیات",
+        "where": "ډاکټر وردګ د کابل د افشار بازار په مولا علي روغتون کې عملیات کوي."
+      },
+      "consultations": {
+        "title": "په کلینیک کې معاینه",
+        "question": "که د عملیاتو نیت نه لرم، بیا هم د معاینې لپاره راتللی شم؟",
+        "answer": "هو، د معاینې او درملنې په اړه د مشورې لپاره د ډاکټر وردګ شخصي کلینیک ته راتللی شئ. ډاکټر له معاینې وروسته د اړتیا په صورت کې درمل درته لیکلی شي."
+      },
+      "about": {
+        "title": "د ډاکټر وردګ په اړه",
+        "treats": "ډاکټر وردګ د کومو ناروغیو درملنه کوي؟",
+        "visit": "د معاینې لپاره چېرته او څه وخت ورشم؟"
+      },
+      "locations": {
+        "title": "د کلینیک او روغتون پتې",
+        "everyDay": "هره ورځ",
+        "directions": "لار ومومئ",
+        "copyAddress": "پته کاپي کړئ",
+        "mapOf": "{name} پر نقشه",
+        "whatToBring": "له ځان سره څه راوړئ؟",
+        "hours": "د کلینیک وختونه",
+        "showMap": "نقشه وګورئ",
+        "hideMap": "نقشه پټه کړئ",
+        "to": "–",
+        "share": "پته شریکه کړئ",
+        "shareCopied": "د کلینیک پته او لینک کاپي شول"
+      },
+      "contact": {
+        "title": "د معاینې لپاره څنګه وخت واخلم؟",
+        "intro": "له ډاکټر وردګ سره د معاینې د وخت لپاره کلینیک ته پر واټساپ پیغام واستوئ یا لاندې شمېرې ته زنګ ووهئ.",
+        "copyPhone": "شمېره کاپي کړئ"
+      },
+      "copied": "کاپي شو",
+      "copyFailed": "کاپي نه شو. د کاپي کولو لپاره پر متن ګوته کېږدئ او لږ یې ونیسئ.",
+      "footer": {
+        "rights": "ټول حقونه خوندي دي.",
+        "followUs": "موږ تعقیب کړئ",
+        "builtBy": "جوړونه او ساتنه",
+        "facebook": "فېسبوک",
+        "instagram": "انسټاګرام"
+      },
+      "scrollTop": "بېرته سر ته",
+      "quickActions": "چټکې اړیکې",
+      "skip": "اصلي منځپانګې ته لاړ شئ",
+      "whatsappShort": "پر واټساپ وخت واخلئ",
+      "language": "ژبه"
+    },
+    "seo": {
+      "title": "په کابل کې د ارتوپېډۍ جراح او عمومي جراح | ډاکټر وردګ",
+      "description": "کابل، د قمبر څلورلاره، د فامیلیو سړک. د ډاکټر احسان جبران په کلینیک کې پر واټساپ د معاینې وخت واخلئ. عملیات د افشار بازار په مولا علي روغتون کې کېږي.",
+      "ogImageAlt": "ډاکټر محمد احسان وردګ، د ډاکټر احسان جبران کلینیک"
     }
   }
 }

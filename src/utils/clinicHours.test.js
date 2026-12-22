@@ -25,3 +25,8 @@ test('formats times in Dari with Persian digits', () => {
   expect(formatTime('17:30', 'fa')).toBe('۵:۳۰ عصر');
   expect(formatTime('09:15', 'fa')).toBe('۹:۱۵ صبح');
 });
+
+test('Pashto has local digits with the period before each time', () => {
+  expect(formatTime('17:30', 'ps')).toBe('د مازدیګر ۵:۳۰');
+  expect(formatTime('20:00', 'ps')).toBe('د شپې ۸:۰۰');
+});

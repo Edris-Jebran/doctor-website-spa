@@ -1,20 +1,16 @@
 // Per-language <head> data. Used at build time (scripts/prerender.js) and in the
 // browser when the visitor switches language.
 
-export const SITE_URL = 'https://drjebran.com';
-const PATHS = { fa: '/', en: '/en/' };
-const HTML_LANG = { fa: 'fa-AF', en: 'en' };
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+import { languages, locales, htmlLang, pathForLang } from './languages';
+export { langFromPath, htmlLang, pathForLang } from './languages';
 
-export const langFromPath = (pathname = '/') => (/^\/en(\/|$)/.test(pathname) ? 'en' : 'fa');
-export const pathForLang = (lang) => PATHS[lang] || '/';
-export const htmlLang = (lang) => HTML_LANG[lang];
+export const SITE_URL = 'https://drjebran.com';
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export function pageMeta(lang, content) {
   const canonical = `${SITE_URL}${pathForLang(lang)}`;
   const alternates = [
-    { hreflang: 'fa-AF', href: `${SITE_URL}/` },
-    { hreflang: 'en', href: `${SITE_URL}/en/` },
+    ...languages.map((key) => ({ hreflang: htmlLang(key), href: SITE_URL + pathForLang(key) })),
     { hreflang: 'x-default', href: `${SITE_URL}/` },
   ];
   const { contact, hours, hero, brand, procedures, locations } = content;
@@ -28,7 +24,7 @@ export function pageMeta(lang, content) {
   const address = (loc) => ({
     '@type': 'PostalAddress',
     streetAddress: loc.address,
-    addressLocality: lang === 'fa' ? 'کابل' : 'Kabul',
+    addressLocality: lang === 'en' ? 'Kabul' : 'کابل',
     addressCountry: 'AF',
   });
   const place = (loc) => ({
@@ -57,7 +53,7 @@ export function pageMeta(lang, content) {
         email: contact.email,
         address: address(clinic),
         medicalSpecialty: ['https://schema.org/Surgical', 'https://schema.org/Musculoskeletal'],
-        knowsLanguage: ['fa-AF', 'ps', 'en'],
+        knowsLanguage: languages.map(htmlLang),
         sameAs,
         practicesAt: [ref('clinic'), ref('hospital')],
         hospitalAffiliation: ref('hospital'),
@@ -81,7 +77,7 @@ export function pageMeta(lang, content) {
         ...ref('website'),
         url: `${SITE_URL}/`,
         name: clinic.name,
-        inLanguage: ['fa-AF', 'en'],
+        inLanguage: languages.map(htmlLang),
         publisher: ref('clinic'),
       },
       {
@@ -101,14 +97,14 @@ export function pageMeta(lang, content) {
   return {
     lang,
     htmlLang: htmlLang(lang),
-    dir: lang === 'fa' ? 'rtl' : 'ltr',
+    dir: locales[lang].dir,
     siteName: clinic.name,
     title: content.seo.title,
     description: content.seo.description,
     ogImage: `${SITE_URL}/images/clinic-${lang}.jpg`,
     ogImageAlt: content.seo.ogImageAlt,
-    ogLocale: lang === 'fa' ? 'fa_AF' : 'en_US',
-    ogLocaleAlternate: lang === 'fa' ? 'en_US' : 'fa_AF',
+    ogLocale: locales[lang].og,
+    ogLocaleAlternates: languages.filter((key) => key !== lang).map((key) => locales[key].og),
     canonical,
     alternates,
     jsonLd,

@@ -4,9 +4,8 @@ import About from './About';
 import Consultations from './Consultations';
 import { LanguageProvider } from '../context/LanguageContext.jsx';
 
-beforeEach(() => window.localStorage.setItem('doctor_website_language', 'en'));
 
-const wrap = (ui) => render(<LanguageProvider>{ui}</LanguageProvider>);
+const wrap = (ui) => render(<LanguageProvider initialLang="en">{ui}</LanguageProvider>);
 
 test('About answers patient questions about treatment, location and hours', () => {
   wrap(<About />);

@@ -1,8 +1,8 @@
+import { languages, pathForLang, sections } from '../seo/languages';
 import { SITE_URL } from '../seo/pageMeta';
 
 const GA_TRACKING_ID = 'G-PREHWT9P6B';
-const pages = new Set(['/', '/en/']);
-const sections = new Set(['', '#main', '#locations', '#about', '#surgery', '#contact']);
+const pages = new Set(languages.map(pathForLang));
 
 // Never pass through an arbitrary path, campaign string, fragment or referrer.
 export function analyticsPage({ hostname, pathname, search, hash }) {

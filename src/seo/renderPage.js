@@ -21,7 +21,7 @@ function headTags(m) {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(m.ogImageAlt)}" />`,
     `<meta property="og:locale" content="${m.ogLocale}" />`,
-    `<meta property="og:locale:alternate" content="${m.ogLocaleAlternate}" />`,
+    ...m.ogLocaleAlternates.map((locale) => `<meta property="og:locale:alternate" content="${locale}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.description)}" />`,

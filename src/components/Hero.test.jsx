@@ -49,3 +49,13 @@ test('phones get a small photo file', () => {
   expect(webp.getAttribute('srcset')).toMatch(/dr-wardak-960\.webp 960w/);
   expect(webp.getAttribute('sizes')).toBeTruthy();
 });
+
+test.each([
+  [12, 59, 'نن د مازدیګر ۵:۳۰ بجې پرانیستل کېږي'],
+  [13, 0, 'اوس پرانیستی دی، د شپې ۸:۰۰ بجې تړل کېږي'],
+  [15, 30, 'سبا د مازدیګر ۵:۳۰ بجې پرانیستل کېږي'],
+])('Pashto clinic status at %i:%i UTC', (hour, minute, expected) => {
+  jest.setSystemTime(Date.UTC(2026, 10, 7, hour, minute));
+  render(<LanguageProvider initialLang="ps"><Hero /></LanguageProvider>);
+  expect(screen.getByText(expected)).toBeVisible();
+});

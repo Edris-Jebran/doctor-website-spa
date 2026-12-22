@@ -1,3 +1,5 @@
+import { localDigits } from './numbers';
+
 // Opening status is always computed in the clinic's own time zone, so family
 // members checking from abroad see the same answer as patients in Kabul.
 
@@ -28,9 +30,6 @@ export function getOpenStatus(now, hours) {
   return { state, open: hours.open, close: hours.close };
 }
 
-const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-const toPersianDigits = (s) => s.replace(/\d/g, (d) => PERSIAN_DIGITS[d]);
-
 const dariPeriod = (h) => {
   if (h < 12) return 'صبح';
   if (h < 15) return 'ظهر';
@@ -42,6 +41,10 @@ export function formatTime(hhmm, lang) {
   const [h, m] = hhmm.split(':').map(Number);
   const h12 = h % 12 === 0 ? 12 : h % 12;
   const clock = `${h12}:${String(m).padStart(2, '0')}`;
-  if (lang === 'fa') return `${toPersianDigits(clock)} ${dariPeriod(h)}`;
+  if (lang === 'ps') {
+    const period = h < 12 ? 'د سهار' : h < 15 ? 'د غرمې' : h < 19 ? 'د مازدیګر' : 'د شپې';
+    return period + ' ' + localDigits(clock, lang);
+  }
+  if (lang === 'fa') return `${localDigits(clock, lang)} ${dariPeriod(h)}`;
   return `${clock} ${h < 12 ? 'AM' : 'PM'}`;
 }

@@ -12,8 +12,8 @@ const Footer = () => {
   const clinic = locations.find((l) => l.type === 'clinic');
   const year = new Date().getFullYear();
   const social = [
-    { key: 'facebook', label: 'Facebook', href: contact.socialLinks?.facebook },
-    { key: 'instagram', label: 'Instagram', href: contact.socialLinks?.instagram },
+    { key: 'facebook', label: ui.footer.facebook, href: contact.socialLinks?.facebook },
+    { key: 'instagram', label: ui.footer.instagram, href: contact.socialLinks?.instagram },
   ].filter((s) => s.href);
 
   return (
@@ -27,7 +27,7 @@ const Footer = () => {
           <p className="mt-1 text-white/85">{content.hero.specialty}</p>
           <p className="mt-4 text-white/85">{clinic?.address}</p>
           <p className="text-white/85">
-            {ui.locations.everyDay} {formatTime(hours.open, lang)} – {formatTime(hours.close, lang)}
+            {ui.locations.everyDay} <time dateTime={hours.open}>{formatTime(hours.open, lang)}</time> – <time dateTime={hours.close}>{formatTime(hours.close, lang)}</time>
           </p>
         </div>
 

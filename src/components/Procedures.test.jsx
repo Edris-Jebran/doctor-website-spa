@@ -4,13 +4,10 @@ import userEvent from '@testing-library/user-event';
 import Procedures from './Procedures';
 import { LanguageProvider } from '../context/LanguageContext.jsx';
 
-beforeEach(() => {
-  window.localStorage.setItem('doctor_website_language', 'en');
-});
 
 const renderEn = () =>
   render(
-    <LanguageProvider>
+    <LanguageProvider initialLang="en">
       <Procedures />
     </LanguageProvider>
   );

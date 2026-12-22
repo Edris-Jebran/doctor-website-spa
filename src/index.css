@@ -40,7 +40,7 @@
     font: 400 1.125rem/1.55 'Source Sans 3', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  :lang(fa) body, .language:lang(fa) {
+  html[dir=rtl] body, .language[dir=rtl] {
     font-family: Vazirmatn, 'Source Sans 3', Tahoma, sans-serif;
     line-height: 1.85;
   }
@@ -48,19 +48,20 @@
   h1, h2 { font: 600 clamp(1.8rem, 3vw, 2.45rem)/1.14 'Source Serif 4', Georgia, serif; letter-spacing: -.035em; }
   h1 { font-size: clamp(2.15rem, 5vw, 4.65rem); text-wrap: balance; line-height: 1.05; }
   h3 { font-weight: 650; font-size: 1.3rem; line-height: 1.35; }
-  h1:lang(fa), h2:lang(fa), h3:lang(fa) {
+  html[dir=rtl] :is(h1, h2, h3) {
     font-family: inherit;
     font-weight: 800;
     letter-spacing: normal;
     line-height: 1.55;
   }
-  h1:lang(fa) { font-size: clamp(1.62rem, 7.85vw, 3.6rem); }
+  html[dir=rtl] h1 { font-size: clamp(1.62rem, 7.85vw, 3.6rem); }
+  time { white-space: nowrap; }
   svg { flex-shrink: 0; }
   :focus-visible { outline: 3px solid #1553a5; outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #62e5cc; }
   @media (min-width: 800px) {
     html { --header: 82px; scroll-padding-bottom: 16px; }
-    h1:lang(fa) { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+    html[dir=rtl] h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
   }
 }
 
@@ -88,7 +89,7 @@
   .appointment-actions .btn-primary { flex: 1 1 auto; min-width: 0; }
   .appointment-actions bdi { display: none; }
 
-  /* The masthead is a disclosure on small screens, with one visible language link. */
+  /* The masthead is a disclosure on small screens, with direct language links. */
   .site-header {
     position: sticky;
     top: 0;
@@ -115,8 +116,19 @@
     justify-content: center;
   }
   .menu-button { margin-inline-end: -8px; }
-  .language { font-size: 1rem; font-weight: 600; gap: .35rem; }
-  .language:lang(fa) { font-size: 1.125rem; }
+  .languages { display: flex; flex: none; align-items: center; gap: .125rem; }
+  .language { position: relative; padding-inline: .35rem; font-size: 1rem; font-weight: 600; }
+  .language[dir=rtl] { font-size: 1.08rem; }
+  .language[aria-current] { color: var(--teal); font-weight: 750; }
+  .language[aria-current]::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    height: 3px;
+    border-radius: 2px;
+    inset-inline: 20%;
+    background: currentColor;
+  }
   .language:hover, .main-nav a:hover, .header-phone:hover, #mobile-nav-panel a:hover {
     color: var(--teal);
     text-decoration: underline;
@@ -134,20 +146,36 @@
   }
   #mobile-nav-panel a { display: block; padding-block: .55rem; border-top: 1px solid var(--line); }
   @media (max-width: 359px) {
-    .language svg { display: none; }
-    .brand { gap: .25rem; }
+    .languages { gap: 0; }
+    .language { font-size: .92rem; padding-inline: .15rem; }
+    .language[dir=rtl] { font-size: 1rem; }
+    .brand span { @apply sr-only; }
+    .brand:lang(en) img { height: 27px; }
+    .brand { gap: .25rem; min-width: 44px; }
     .brand img { height: 32px; }
   }
-  @media (min-width: 990px) {
+  @media (min-width: 360px) and (max-width: 499px) {
+    .brand { gap: .32rem; font-size: .91rem; text-wrap: balance; }
+    .brand:lang(en) img { height: 33px; }
+  }
+  @media (min-width: 1060px) {
     .masthead { gap: 1.25rem; }
     .brand img { height: 48px; }
     .main-nav, .header-phone { display: flex; font-size: 1.06rem; font-weight: 550; }
-    .main-nav { gap: clamp(1rem, 2.3vw, 2.5rem); }
+    .main-nav { gap: clamp(.8rem, 1.6vw, 2rem); }
     .main-nav a { display: inline-flex; align-items: center; }
-    .tools { gap: 1.4rem; }
+    .tools { gap: 1rem; }
     .header-phone { border-inline-start: 1px solid var(--line); padding-inline-start: 1.4rem; }
     .header-phone svg { color: var(--teal); }
     .menu-button, #mobile-nav-panel { display: none; }
+  }
+
+  @media (min-width: 1060px) and (max-width: 1199px) {
+    .masthead, .tools { gap: .65rem; }
+    .brand { font-size: 1.08rem; }
+    .brand img { height: 42px; }
+    .main-nav, .header-phone { font-size: 1rem; white-space: nowrap; }
+    .header-phone { padding-inline-start: .65rem; }
   }
 
   /* Portrait and arch share one baseline, with the copy always at inline start. */
@@ -189,6 +217,12 @@
   .schedule svg:last-child { margin-inline-start: auto; }
   .schedule span, .schedule small { display: block; }
   .schedule small { font-size: .94rem; color: var(--slate); }
+  @media (max-width: 374px) {
+    .schedule { gap: .55rem; }
+    .schedule span { font-size: 1rem; }
+    .schedule small { font-size: .88rem; }
+    .schedule svg:last-child { display: none; }
+  }
   .schedule .is-open { color: var(--teal); font-weight: 650; }
   .schedule:hover strong { text-decoration: underline; text-underline-offset: 4px; }
   .quick {
@@ -246,6 +280,9 @@
   .place-heading h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   .clinic-details { display: flex; flex-wrap: wrap; column-gap: 1.25rem; align-items: center; margin-top: .4rem; }
   .hours { font-weight: 600; }
+  .share-status { flex-basis: 100%; color: var(--slate); font-size: 1rem; }
+  .share-status:empty { display: none; }
+  .share-status textarea { display: block; width: 100%; margin-block: .4rem; padding: .4rem; border: 1px solid var(--slate); border-radius: .5rem; }
   .places:has(iframe) { align-items: start; }
   @media (max-width: 799px) {
     #locations { padding-block-start: 1.3rem; }

@@ -20,7 +20,7 @@ test('shows the Dari brand by default', () => {
 
 test('language button switches to English', () => {
   renderHeader();
-  const toggles = screen.getAllByRole('link', { name: 'Switch to English' });
+  const toggles = screen.getAllByRole('link', { name: 'English' });
   expect(toggles[0]).toHaveAttribute('href', '/en/');
   expect(toggles[0]).toHaveAttribute('hreflang', 'en');
   userEvent.click(toggles[0]);
@@ -47,7 +47,7 @@ test('in English the brand link is the full clinic logo, named by its alt text',
   expect(brand.querySelector('img[data-logo="full"]')).not.toBeNull();
 });
 
-test.each(['/', '/en/'])('a touch on the X survives WebKit blur and allows reopening at %s', (path) => {
+test.each(['/', '/ps/', '/en/'])('a touch on the X survives WebKit blur and allows reopening at %s', (path) => {
   window.history.replaceState({}, '', path);
   const { container } = renderHeader();
   const button = container.querySelector('.menu-button');

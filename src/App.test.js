@@ -12,22 +12,22 @@ test('renders in Dari by default', () => {
 
 test('switches the whole page to English', () => {
   render(<App />);
-  userEvent.click(screen.getAllByRole('link', { name: 'Switch to English' })[0]);
+  userEvent.click(screen.getAllByRole('link', { name: 'English' })[0]);
   expect(screen.getByRole('heading', { level: 2, name: 'Orthopedic and general surgery' })).toBeInTheDocument();
   expect(document.documentElement.dir).toBe('ltr');
 });
 
-test.each(['fa', 'en'])('page makes no unsupported claims (%s)', (lang) => {
+test.each(['fa', 'ps', 'en'])('page makes no unsupported claims (%s)', (lang) => {
   const { container } = render(<App initialLang={lang} />);
   const sections = Array.from(container.querySelectorAll('main section'));
   expect(sections[1]).toHaveAttribute('id', 'locations');
   expect(sections[4]).toHaveAttribute('id', 'surgery');
   expect(container.querySelectorAll('.specialties li')).toHaveLength(22);
-  expect(container.querySelector('.hero')).toHaveTextContent(lang === 'fa' ? 'چهارراهی قمبر' : 'Chahrahi Qambar');
+  expect(container.querySelector('.hero')).toHaveTextContent(lang === 'ps' ? 'د قمبر څلورلاره' : lang === 'fa' ? 'چهارراهی قمبر' : 'Chahrahi Qambar');
   expect(container).not.toHaveTextContent(/24\/7|۲۴\/۷|Emergency Care Available|under 10 minutes|Family physician|پزشک خانواده/i);
 });
 
-test.each(['fa', 'en'])('clinic booking uses a localized appointment inquiry (%s)', (lang) => {
+test.each(['fa', 'ps', 'en'])('clinic booking uses a localized appointment inquiry (%s)', (lang) => {
   const { container } = render(<App initialLang={lang} />);
   const links = Array.from(container.querySelectorAll('a[href^="https://wa.me/"]'));
   expect(links).toHaveLength(2);
@@ -41,10 +41,10 @@ test.each(['fa', 'en'])('clinic booking uses a localized appointment inquiry (%s
     const url = new URL(link.href);
     expect(url.pathname).toBe('/93789158627');
     const message = url.searchParams.get('text');
-    expect(message).toContain(lang === 'fa' ? 'معاینه در کلینیک' : 'appointment for an examination');
+    expect(message).toContain(lang === 'ps' ? 'د معاینې لپاره' : lang === 'fa' ? 'معاینه در کلینیک' : 'appointment for an examination');
     expect(message).not.toMatch(/X-ray|report|اکسری|راپور/i);
   });
   expect(container.querySelector('#locations')).toHaveTextContent(
-    lang === 'fa' ? 'در صورت ضرورت دوا تجویز می‌کند' : 'prescribe medication after an examination if needed'
+    lang === 'ps' ? 'د اړتیا په صورت کې درمل درته لیکلی شي' : lang === 'fa' ? 'در صورت ضرورت دوا تجویز می‌کند' : 'prescribe medication after an examination if needed'
   );
 });
