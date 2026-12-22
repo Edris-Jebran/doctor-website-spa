@@ -35,7 +35,7 @@ test.each(['fa', 'ps', 'en'])('clinic booking uses a localized appointment inqui
   expect(panels).toHaveLength(22);
   for (const button of panels) {
     userEvent.click(button);
-    expect(container.querySelector('.specialties a').href).toBe(links[0].href);
+    expect(container.querySelector('.specialties a[href^="https://wa.me/"]').href).toBe(links[0].href);
   }
   links.forEach((link) => {
     const url = new URL(link.href);

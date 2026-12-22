@@ -9,6 +9,7 @@ The public site uses the Google tag for basic visit and contact measurement. The
 - The integration uses the canonical Dari, Pashto or English page address. The loader and custom events skip URLs with query parameters, unknown paths or unrecognized fragments. Known section anchors are omitted from event data.
 - The site supplies a blank analytics referrer and sets a no-referrer document policy. The configuration disables Google signals and ad personalization signals.
 - The procedure finder keeps selections in React state. It sends no filter or procedure events. All WhatsApp links use the same neutral message for the current language. Patients choose what to share in WhatsApp. The clinic directions share button uses the public name, address and a fixed localized link to the locations section. It queues no custom analytics event.
+- Each treatment link opens a separate static document. Guides omit the home application and Google tag. Their only executable script manages the navigation menu. The article address names the public topic, so it can appear in browser history, hosting logs or a link a visitor copies. The site omits the referrer and never adds the guide address to appointment or directions messages.
 
 ## Boundaries and external settings
 

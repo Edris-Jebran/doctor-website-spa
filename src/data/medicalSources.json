@@ -1,0 +1,182 @@
+{
+  "fix": {
+    "url": "https://www.orthoinfo.org/treatment/surgical-treatment/internal-fixation-for-fractures/",
+    "label": "AAOS · Internal Fixation for Fractures"
+  },
+  "fracture": {
+    "url": "https://www.orthoinfo.org/diseases--conditions/broken-bones/fractures-broken-bones/",
+    "label": "AAOS · Fractures (Broken Bones)"
+  },
+  "fractured": {
+    "url": "https://medlineplus.gov/ency/article/000001.htm",
+    "label": "MedlinePlus · Broken bone"
+  },
+  "femur": {
+    "url": "https://www.orthoinfo.org/bodypart/hip-thigh/femur-shaft-fractures-broken-thighbone/",
+    "label": "AAOS · Femur shaft fractures"
+  },
+  "tibia": {
+    "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/tibia-shinbone-shaft-fractures/",
+    "label": "AAOS · Tibial (Shinbone) Shaft Fractures"
+  },
+  "hip": {
+    "url": "https://www.nhs.uk/conditions/broken-hip/",
+    "label": "NHS · Broken hip"
+  },
+  "open": {
+    "url": "https://www.orthoinfo.org/diseases--conditions/broken-bones/open-fractures/",
+    "label": "AAOS · Open Fractures"
+  },
+  "cast": {
+    "url": "https://medlineplus.gov/ency/patientinstructions/000521.htm",
+    "label": "MedlinePlus · Closed reduction of a fractured bone"
+  },
+  "disloc": {
+    "url": "https://medlineplus.gov/dislocations.html",
+    "label": "MedlinePlus · Dislocation"
+  },
+  "infection": {
+    "url": "https://www.nhs.uk/conditions/osteomyelitis/",
+    "label": "NHS · Osteomyelitis"
+  },
+  "amp": {
+    "url": "https://www.nhs.uk/tests-and-treatments/amputation/",
+    "label": "NHS · Amputation"
+  },
+  "revision": {
+    "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-lower-limb-amputation-5359",
+    "label": "NHS · Lower limb amputation"
+  },
+  "hand": {
+    "url": "https://www.nhs.uk/tests-and-treatments/hand-tendon-repair/",
+    "label": "NHS · Hand tendon repair"
+  },
+  "ligament": {
+    "url": "https://www.orthoinfo.org/bodypart/foot-ankle/sprained-ankle/",
+    "label": "AAOS · Sprained Ankle"
+  },
+  "achilles": {
+    "url": "https://www.orthoinfo.org/bodypart/foot-ankle/achilles-tendon-rupture-tear/",
+    "label": "AAOS · Achilles Tendon Rupture (Tear)"
+  },
+  "club": {
+    "url": "https://www.nhs.uk/conditions/club-foot/",
+    "label": "NHS · Clubfoot"
+  },
+  "foot": {
+    "url": "https://www.orthoinfo.org/bodypart/foot-ankle/clubfoot/",
+    "label": "AAOS · Clubfoot"
+  },
+  "bone": {
+    "url": "https://www.orthoinfo.org/diseases--conditions/tumors/bone-tumor/",
+    "label": "AAOS · Bone Tumor - Types and Treatments"
+  },
+  "cyst": {
+    "url": "https://www.nhs.uk/conditions/bone-cyst/",
+    "label": "NHS · Bone cyst"
+  },
+  "metal": {
+    "url": "https://medlineplus.gov/ency/article/007644.htm",
+    "label": "MedlinePlus · Hardware removal - extremity"
+  },
+  "app": {
+    "url": "https://www.nhs.uk/conditions/appendicitis/",
+    "label": "NHS · Appendicitis"
+  },
+  "hernia": {
+    "url": "https://www.nhs.uk/conditions/hernia/",
+    "label": "NHS · Hernia"
+  },
+  "herniaRepair": {
+    "url": "https://www.nhs.uk/tests-and-treatments/inguinal-hernia-repair/",
+    "label": "NHS · Inguinal hernia repair"
+  },
+  "inguinal": {
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/inguinal-hernia",
+    "label": "NIDDK · Inguinal Hernia"
+  },
+  "gall": {
+    "url": "https://www.nhs.uk/conditions/gallstones/",
+    "label": "NHS · Gallstones"
+  },
+  "hydatid": {
+    "url": "https://www.who.int/news-room/fact-sheets/detail/echinococcosis",
+    "label": "WHO · Echinococcosis"
+  },
+  "thyroid": {
+    "url": "https://www.nhs.uk/conditions/goitre/",
+    "label": "NHS · Goitre"
+  },
+  "lap": {
+    "url": "https://medlineplus.gov/ency/article/002928.htm",
+    "label": "MedlinePlus · Abdominal exploration"
+  },
+  "perforation": {
+    "url": "https://medlineplus.gov/ency/article/000235.htm",
+    "label": "MedlinePlus · Gastrointestinal perforation"
+  },
+  "acute": {
+    "url": "https://medlineplus.gov/ency/article/000260.htm",
+    "label": "MedlinePlus · Intestinal obstruction and Ileus"
+  },
+  "emergency": {
+    "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "label": "NHS · Stomach ache"
+  },
+  "volv": {
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/anatomic-problems-lower-gi-tract/colonic-volvulus",
+    "label": "NIDDK · Colonic Volvulus"
+  },
+  "piles": {
+    "url": "https://www.nhs.uk/conditions/piles-haemorrhoids/",
+    "label": "NHS · Piles (haemorrhoids)"
+  },
+  "fissure": {
+    "url": "https://www.nhs.uk/conditions/anal-fissure/",
+    "label": "NHS · Anal fissure"
+  },
+  "fistula": {
+    "url": "https://www.nhs.uk/conditions/anal-fistula/",
+    "label": "NHS · Anal fistula"
+  },
+  "pilo": {
+    "url": "https://www.nhs.uk/conditions/pilonidal-sinus/",
+    "label": "NHS · Pilonidal sinus"
+  },
+  "abscess": {
+    "url": "https://www.nhs.uk/conditions/skin-abscess/",
+    "label": "NHS · Skin abscess"
+  },
+  "hydro": {
+    "url": "https://medlineplus.gov/ency/article/000518.htm",
+    "label": "MedlinePlus · Hydrocele"
+  },
+  "varico": {
+    "url": "https://medlineplus.gov/ency/article/001284.htm",
+    "label": "MedlinePlus · Varicocele"
+  },
+  "testis": {
+    "url": "https://www.nhs.uk/symptoms/testicle-pain/",
+    "label": "NHS · Testicle pain"
+  },
+  "breast": {
+    "url": "https://www.nhs.uk/symptoms/breast-lump/",
+    "label": "NHS · Breast lumps"
+  },
+  "lump": {
+    "url": "https://www.nhs.uk/symptoms/lumps/",
+    "label": "NHS · Lumps"
+  },
+  "breastbiopsy": {
+    "url": "https://medlineplus.gov/lab-tests/breast-biopsy/",
+    "label": "MedlinePlus · Breast Biopsy"
+  },
+  "burn": {
+    "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+    "label": "NHS · Burns and scalds"
+  },
+  "graft": {
+    "url": "https://medlineplus.gov/ency/article/002982.htm",
+    "label": "MedlinePlus · Skin graft"
+  }
+}

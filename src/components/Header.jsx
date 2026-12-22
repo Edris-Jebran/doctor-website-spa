@@ -6,7 +6,7 @@ import LanguageToggle from './LanguageToggle.jsx';
 import Icon from './Icon';
 import { LogoFull, LogoMark } from './Logo';
 
-const Header = () => {
+const Header = ({ home = '', pathForTreatment }) => {
   const { lang, content } = useLanguage();
   const { ui, brand, contact, locations } = content;
   const clinic = locations.find((loc) => loc.type === 'clinic');
@@ -17,8 +17,8 @@ const Header = () => {
 
   const links = [
     { href: '#locations', label: ui.nav.locations },
-    { href: '#about', label: ui.nav.about },
-    { href: '#surgery', label: ui.nav.surgery },
+    { href: home + '#about', label: ui.nav.about },
+    { href: home + '#surgery', label: ui.nav.surgery },
     { href: '#contact', label: ui.nav.contact },
   ];
 
@@ -53,7 +53,7 @@ const Header = () => {
     <header className="site-header" ref={headerRef}>
       <a className="skip" href="#main">{ui.skip}</a>
       <div className="container-page masthead">
-        <a href="#main" className="brand" onClick={() => setOpen(false)}>
+        <a href={home || '#main'} className="brand" onClick={() => setOpen(false)}>
           {lang === 'en' ? <LogoFull alt={brand.short} /> : (
             <>
               <LogoMark />
@@ -65,7 +65,7 @@ const Header = () => {
           {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="tools">
-          <LanguageToggle onChange={() => setOpen(false)} />
+          <LanguageToggle pathForTreatment={pathForTreatment} onChange={() => setOpen(false)} />
           <a href={telHref(contact)} onClick={trackPhoneCall} className="header-phone">
             <Icon name="phone" />
             <span className="sr-only">{ui.call}</span>
@@ -76,6 +76,7 @@ const Header = () => {
             type="button"
             className="menu-button"
             onClick={open ? dismissMenu : () => setOpen(true)}
+            data-close-label={home ? ui.closeMenu : undefined}
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
             aria-label={open ? ui.closeMenu : ui.menu}

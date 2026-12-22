@@ -84,3 +84,18 @@ test('an operation opens to show what it is and a neutral appointment link', () 
   expect(new URL(ask.href).searchParams.get('text')).toMatch(/appointment for an examination/);
   expect(decodeURIComponent(ask.href)).not.toMatch(/Hernia|Groin/i);
 });
+
+test('a filtered guide is keyboard reachable before the general appointment link', () => {
+  renderEn();
+  userEvent.click(within(chips()).getByRole('button', { name: 'Groin' }));
+  const op = within(section()).getByRole('button', { name: 'Hernia repair' });
+  op.focus();
+  userEvent.keyboard('{Enter}');
+  userEvent.tab();
+  const link = screen.getByRole('link', { name: /Read the guide Hernia repair/ });
+  expect(link).toHaveFocus();
+  expect(link).toHaveAttribute('href', '/en/treatments/hernia-repair/');
+  expect(link).toHaveAttribute('rel', 'noreferrer');
+  userEvent.tab();
+  expect(document.activeElement.href).toMatch(/^https:\/\/wa\.me\//);
+});

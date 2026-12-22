@@ -4,6 +4,7 @@ import { trackWhatsAppClick } from '../utils/analytics';
 import { whatsappHref } from '../utils/contactLinks';
 import { localDigits } from '../utils/numbers';
 import Icon from './Icon';
+import { treatmentPath } from '../seo/treatmentPaths';
 
 export default function Procedures() {
   const { lang, content } = useLanguage();
@@ -20,6 +21,7 @@ export default function Procedures() {
       <div className="container-page">
         <h2 id="surgery-title">{t.title}</h2>
         <p className="mt-2">{t.where}</p>
+        <p className="mt-2">{contact.emergencyNote}</p>
         <p className="filter-help mt-2 text-steel">{t.intro}</p>
         <div className="filters" role="group" aria-label={t.filterLabel}>
           {[{ id: null, label: t.all }, ...regions].map(({ id, label }) => (
@@ -60,6 +62,10 @@ export default function Procedures() {
                         </button>
                         <div id={`op-${p.id}`} hidden={!isOpen}>
                           <p>{p.plain}</p>
+                          <a className="guide-link" href={treatmentPath(lang, p.id)} rel="noreferrer">
+                            {t.guide}<span className="sr-only"> {p.name}</span>
+                            <Icon name="chevron" />
+                          </a>
                           {isOpen && (
                             <a
                               href={whatsappHref(contact)}
