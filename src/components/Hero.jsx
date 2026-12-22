@@ -18,7 +18,8 @@ const useNow = (intervalMs = 60000) => {
 
 const Hero = () => {
   const { lang, content } = useLanguage();
-  const { hero, ui, hours } = content;
+  const { hero, ui, hours, locations } = content;
+  const clinic = locations.find((loc) => loc.type === 'clinic');
   const now = useNow();
   const status = now ? getOpenStatus(now, hours) : null;
   const statusText = status
@@ -28,7 +29,7 @@ const Hero = () => {
     <section className="hero" aria-labelledby="doctor-name">
       <div className="container-page hero-grid">
         <div className="intro">
-          <a href="#locations" className="city"><Icon name="map" />{hero.place}</a>
+          <a href="#locations" className="city"><Icon name="map" />{clinic.address}</a>
           <h1 id="doctor-name">{hero.title}</h1>
           <p className="specialty">{hero.specialty}</p>
           <p className="visit-summary">{hero.services}</p>
@@ -37,6 +38,9 @@ const Hero = () => {
         <Portrait hero={hero} />
         <div className="booking">
           <AppointmentActions origin="hero" />
+          <a href="#surgery" className="guide-jump">
+            <Icon name="book" />{hero.guides}<Icon name="chevron" />
+          </a>
           <a href="#locations" className="schedule">
             <Icon name="clock" className="w-6 h-6" />
             <div>

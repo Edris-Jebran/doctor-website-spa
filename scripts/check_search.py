@@ -113,6 +113,10 @@ def check_page(lang, key, page):
     assert all(t in text for t in times[lang])
     nodes = {n["@type"]: n for n in page.graph}
     doctor = nodes["IndividualPhysician"]
+    clinic = nodes["MedicalClinic"]
+    assert doctor["name"] == data["brand"]["full"] != clinic["name"]
+    assert clinic["areaServed"] == {"@type": "City", "name": "Kabul" if lang == "en" else "کابل"}
+    assert {ref["@id"] for ref in doctor["practicesAt"]} == {clinic["@id"], nodes["Hospital"]["@id"]}
     assert doctor["hospitalAffiliation"]["@id"] == nodes["Hospital"]["@id"]
     assert set(nodes["WebSite"]["inLanguage"]) == set(CODES.values())
     web = nodes["MedicalWebPage" if key else "WebPage"]
@@ -125,6 +129,10 @@ def check_page(lang, key, page):
         check_guide(lang, key, page, nodes, web, url, text, links)
     else:
         assert web["mainEntity"]["@id"] == doctor["@id"]
+        assert page.heading == doctor["name"] and doctor["name"] in page.title
+        assert doctor["name"] in meta["description"]
+        assert data["hero"]["guides"] in text
+        assert any(a["href"] == "#surgery" and "guide-jump" in a.get("class", "").split() for a in tags["a"])
         assert data["ui"]["consultations"]["answer"] in text and data["about"]["visit"] in text
         assert all(p["name"] in text and p["plain"] in text for p in data["procedures"])
         assert [item["name"] for item in doctor["availableService"]] == [p["name"] for p in data["procedures"]]

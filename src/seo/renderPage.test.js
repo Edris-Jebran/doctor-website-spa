@@ -13,7 +13,7 @@ const TEMPLATE = `<!DOCTYPE html><html lang="fa-AF" dir="rtl"><head><meta charse
 test('English page is fully rendered with English head', () => {
   const html = renderPage('en', TEMPLATE);
   expect(html).toContain('<html lang="en" dir="ltr">');
-  expect(html).toContain('<title>Kabul Orthopedic &amp; General Surgeon | Dr. Ehsan Jebran Clinic</title>');
+  expect(html).toContain('<title>Dr. Mohammad Ehsan Wardak | Orthopedic Surgeon in Kabul</title>');
   expect(html).toContain('<link rel="canonical" href="https://drjebran.com/en/" />');
   expect(html).toContain('<link rel="alternate" hreflang="fa-AF" href="https://drjebran.com/" />');
   expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://drjebran.com/" />');

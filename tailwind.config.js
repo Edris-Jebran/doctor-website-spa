@@ -4,13 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#0B2A4A', // logo navy: brand, buttons, dark bands
-        lapis: '#0B2A4A', // links and focus on light (same navy)
-        ink: '#0F1B2D', // body text
+        primary: '#09253C', // logo navy: brand, buttons, dark bands
+        lapis: '#09253C', // links and focus on light (same navy)
+        ink: '#041A2E', // body text
         steel: '#4F5A73', // secondary text
-        muted: '#F3F7F7', // tinted section background
-        accent: '#2EC4A9', // logo teal, brightened: buttons and marks on navy
-        accentInk: '#00796B', // logo teal for text and marks on white (AA)
+        muted: '#EFF8FC', // tinted section background
+        accent: '#2FD6E0', // logo teal, brightened: buttons and marks on navy
+        accentInk: '#00697C', // logo teal for text and marks on white (AA)
       },
       fontFamily: {
         sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
