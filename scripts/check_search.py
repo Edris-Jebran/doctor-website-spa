@@ -1,0 +1,111 @@
+"""Offline smoke test for the two production documents. Run after npm run build."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "build"
+DOMAIN = "https://drjebran.com"
+ALTERNATES = {"fa-AF": DOMAIN + "/", "en": DOMAIN + "/en/", "x-default": DOMAIN + "/"}
+CONTENT = json.loads((ROOT / "src/data/siteContent.json").read_text(encoding="utf8"))
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = {}
+        self.text = []
+        self.graph = None
+        self.script = False
+        self.in_body = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.setdefault(tag, []).append(attrs)
+        if tag == "body":
+            self.in_body = True
+        if tag == "script":
+            self.script = attrs.get("type", "js")
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.script = False
+        if tag == "body":
+            self.in_body = False
+
+    def handle_data(self, text):
+        if self.script == "application/ld+json":
+            self.graph = json.loads(text)["@graph"]
+        elif self.in_body and not self.script:
+            self.text.append(text)
+
+
+def check_page(lang, path):
+    data = CONTENT[lang]
+    page = Page()
+    page.feed(path.read_text(encoding="utf8"))
+    tags = page.tags
+    code = "fa-AF" if lang == "fa" else "en"
+    url = ALTERNATES[code]
+    assert tags["html"] == [{"dir": "rtl" if lang == "fa" else "ltr", "lang": code}]
+    assert len(tags["h1"]) == 1
+    assert [a["href"] for a in tags["link"] if a.get("rel") == "canonical"] == [url]
+    assert {a["hreflang"]: a["href"] for a in tags["link"] if a.get("rel") == "alternate"} == ALTERNATES
+    assert not any("noindex" in a.get("content", "").lower() for a in tags["meta"])
+    for key in ("og:image", "twitter:image"):
+        image = next(a["content"] for a in tags["meta"] if a.get("property", a.get("name")) == key)
+        assert image == DOMAIN + "/images/clinic-" + lang + ".jpg"
+        assert (BUILD / image[len(DOMAIN) + 1:]).is_file()
+    assert any(a.get("property") == "og:url" and a["content"] == url for a in tags["meta"])
+    links = [a["href"] for a in tags["a"]]
+    assert ("/en/" if lang == "fa" else "/") in links
+    assert "tel:+93789158627" in links
+    assert any(link.startswith("https://wa.me/93789158627?text=") for link in links)
+    text = " ".join(page.text)
+    assert data["ui"]["consultations"]["answer"] in text
+    assert data["brand"]["full"] in text and data["about"]["visit"] in text
+    assert ("۵:۳۰ عصر" if lang == "fa" else "5:30 PM") in text
+    assert ("۸:۰۰ شب" if lang == "fa" else "8:00 PM") in text
+    assert all(p["name"] in text for p in data["procedures"])
+    nodes = {n["@type"]: n for n in page.graph}
+    doctor = nodes["IndividualPhysician"]
+    assert nodes["WebPage"]["mainEntity"]["@id"] == doctor["@id"]
+    assert nodes["WebPage"]["url"] == url and nodes["WebPage"]["inLanguage"] == code
+    assert doctor["hospitalAffiliation"]["@id"] == nodes["Hospital"]["@id"]
+    assert len(doctor["availableService"]) == 22
+    for location in data["locations"]:
+        node = nodes["Hospital" if location["type"] == "hospital" else "MedicalClinic"]
+        assert node["address"]["streetAddress"] == location["address"]
+        assert location["address"] in text and location["name"] in text
+        point = "{lat},{lng}".format(**location["coords"])
+        assert any("destination=" + point in link for link in links)
+        if location["type"] == "hospital":
+            assert location["approximatePinNote"] in text
+            assert "geo" not in node and "hasMap" not in node
+        else:
+            assert point in node["hasMap"]
+    print("OK", url, code, "HTML, links and structured data")
+
+
+def main():
+    lines = (BUILD / "robots.txt").read_text().splitlines()
+    robots = RobotFileParser()
+    robots.parse(lines)
+    assert DOMAIN + "/sitemap.xml" in robots.site_maps()
+    tree = ElementTree.parse(BUILD / "sitemap.xml")
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+    urls = tree.findall("s:url", ns)
+    assert len(urls) == 2 and {u.findtext("s:loc", namespaces=ns) for u in urls} == set(ALTERNATES.values())
+    for item in urls:
+        assert {a.get("hreflang"): a.get("href") for a in item.findall("x:link", ns)} == ALTERNATES
+        for bot in ("OAI-SearchBot", "Googlebot"):
+            assert robots.can_fetch(bot, item.findtext("s:loc", namespaces=ns)), bot
+    print("OK sitemap, reciprocal alternates and crawler access")
+    check_page("fa", BUILD / "index.html")
+    check_page("en", BUILD / "en/index.html")
+
+
+if __name__ == "__main__":
+    main()

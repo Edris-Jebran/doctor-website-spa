@@ -69,7 +69,11 @@ export const LanguageProvider = ({ children, initialLang }) => {
   }, [initialLang, setLang]);
 
   useEffect(() => {
-    const onPop = () => setLangState(langFromPath(window.location.pathname));
+    const onPop = () => {
+      const next = langFromPath(window.location.pathname);
+      writeStored(next);
+      setLangState(next);
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -79,6 +83,17 @@ export const LanguageProvider = ({ children, initialLang }) => {
     document.documentElement.lang = meta.htmlLang;
     document.documentElement.dir = meta.dir;
     document.title = meta.title;
+    const graph = document.head.querySelector('script[type="application/ld+json"]');
+    if (graph) graph.textContent = JSON.stringify(meta.jsonLd);
+    const social = {
+      image: meta.ogImage, site_name: meta.siteName, url: meta.canonical, title: meta.title,
+      description: meta.description, 'image:alt': meta.ogImageAlt,
+      locale: meta.ogLocale, 'locale:alternate': meta.ogLocaleAlternate,
+    };
+    for (const [key, value] of Object.entries(social)) {
+      setMeta(`meta[property="og:${key}"]`, 'content', value);
+      setMeta(`meta[name="twitter:${key}"]`, 'content', value);
+    }
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('link[rel="canonical"]', 'href', meta.canonical);
   }, [lang]);

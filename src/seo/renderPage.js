@@ -12,7 +12,7 @@ function headTags(m) {
   const tags = [
     ...m.alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`),
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Dr. Ehsan Jebran" />`,
+    `<meta property="og:site_name" content="${esc(m.siteName)}" />`,
     `<meta property="og:url" content="${m.canonical}" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
@@ -25,6 +25,7 @@ function headTags(m) {
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
+    `<meta name="twitter:image:alt" content="${esc(m.ogImageAlt)}" />`,
     `<meta name="twitter:image" content="${m.ogImage}" />`,
     `<script type="application/ld+json">${JSON.stringify(m.jsonLd).replace(/</g, '\\u003c')}</script>`,
   ];

@@ -20,10 +20,12 @@ function AppContent() {
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Procedures />
-        <Consultations />
-        <About />
         <Locations />
+        <div className="container-page visit-info">
+          <About />
+          <Consultations />
+        </div>
+        <Procedures />
         <Contact />
       </main>
       <Footer />

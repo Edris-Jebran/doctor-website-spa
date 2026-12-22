@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>داکتر احسان جبران | جراح ارتوپیدی و عمومی در کابل</title>
-    <meta name="description" content="جراح ارتوپیدی و جراح عمومی در کابل از اواخر دههٔ ۱۹۸۰: شکستگی، فتق، کیسهٔ صفرا، کیست هایداتید، تیروئید و بیشتر. کلینیک در چهارراهی قمبر." />
+    <title>جراح ارتوپیدی و عمومی در کابل | کلینیک داکتر احسان جبران</title>
+    <meta name="description" content="برای معاینه و مشوره نزد داکتر محمد احسان وردک در سرک فامیلی‌ها، چهارراهی قمبر، کابل از طریق واتساپ وقت بگیرید. عملیات در شفاخانهٔ مولا علی، بازار افشار." />
     <link rel="canonical" href="https://drjebran.com/" />
     <meta name="x-seo-head" content="" />
     <meta name="theme-color" content="#0B2A4A" />
@@ -13,17 +13,14 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json?v=2" />
 
-    <!-- Fonts load without blocking the first paint; system fonts show until they arrive. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
+    <!-- Static HTML retains directions and direct contact when scripts are off. -->
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" />
+      <style>
+        #root .menu-button, #root .filters, #root .filter-help, #root .place-actions button,
+        #root #contact button, #root .specialties button svg, #root .schedule small { display: none; }
+        #root .specialties [hidden] { display: block; }
+        #root .specialties button { pointer-events: none; }
+      </style>
     </noscript>
 
     <!-- Google tag: events queue immediately; the 177 KB script loads after the first
@@ -34,6 +31,7 @@
       gtag('js', new Date());
       gtag('config', 'G-PREHWT9P6B', { page_location: window.location.href, send_page_view: false });
       (function () {
+        if (location.hostname !== 'drjebran.com' && location.hostname !== 'www.drjebran.com') return;
         var done = false;
         function load() {
           if (done) return;

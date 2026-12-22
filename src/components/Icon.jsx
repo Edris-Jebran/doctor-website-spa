@@ -13,9 +13,12 @@ const STROKE = {
   'arrow-up': 'M5 15l7-7 7 7',
   chevron: 'M6 9l6 6 6-6',
   hospital:
-    'M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16M2 21h20M12 7v6M9 10h6M10 21v-4h4v4',
-  clinic: 'M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10z',
-  xray: 'M4 4h16v16H4zM12 7v10M9 9h6M9 12h6M9 15h6',
+    'M2 21h20M7 21V3h10v18M3 21V9h4m10 0h4v12M12 6v5M9.5 8.5h5M10 21v-6h4v6',
+  clinic: 'M2 10 12 2l10 8M4 8.5V21h16V8.5M12 9v7m-3.5-3.5h7',
+  globe: 'M22 12a10 10 0 11-20 0 10 10 0 0120 0zM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z',
+  route: 'M12 2L22 12 12 22 2 12zM8 15v-4h8m-3-3 3 3-3 3',
+  plus: 'M5 12h14M12 5v14',
+  minus: 'M5 12h14',
   instagram: 'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM16 12a4 4 0 11-8 0 4 4 0 018 0zM17.5 6.5h.01',
 };
 
@@ -36,7 +39,7 @@ export default function Icon({ name, className = 'w-5 h-5' }) {
     );
   }
   return (
-    <svg {...common} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <svg {...common} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
       <path d={STROKE[name]} />
     </svg>
   );

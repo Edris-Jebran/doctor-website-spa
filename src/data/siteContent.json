@@ -6,10 +6,12 @@
     },
     "hero": {
       "title": "داکتر محمد احسان وردک",
-      "specialty": "جراح ارتوپیدی و جراح عمومی در کابل",
-      "since": "جراح از اواخر دههٔ ۱۹۸۰، عملیات در شفاخانهٔ مولا علی",
-      "imageUrl": "images/doctorEhsanPhoto-a.jpeg",
-      "imageAlt": "تصویر داکتر محمد احسان وردک"
+      "specialty": "جراح ارتوپیدی و عمومی",
+      "imageUrl": "images/dr-wardak-960.webp",
+      "imageAlt": "تصویر داکتر محمد احسان وردک",
+      "place": "چهارراهی قمبر، کابل",
+      "intro": "برای معاینه و مشوره دربارهٔ تداوی به کلینیک شخصی داکتر وردک در سرک فامیلی‌ها مراجعه کنید. پس از معاینه، در صورت ضرورت داکتر برای‌تان دوا تجویز می‌کند.",
+      "services": "معاینه و مشوره در کلینیک شخصی داکتر"
     },
     "regions": [
       {
@@ -259,8 +261,8 @@
     "consultations": [
       {
         "id": "assessment",
-        "name": "معاینهٔ جراحی و نظر دوم",
-        "plain": "اکسری‌ها و راپورهای خود را بیاورید. داکتر به شما می‌گوید که آیا به عملیات ضرورت دارید یا نه."
+        "name": "مشوره در مورد عملیات و گرفتن نظر دوم",
+        "plain": "داکتر شما را معاینه می‌کند و اکسری‌ها و راپورهای شما را می‌بیند."
       },
       {
         "id": "pre-op",
@@ -274,28 +276,10 @@
       }
     ],
     "about": {
-      "bio": "داکتر محمد احسان وردک بیش از ۳۵ سال است که در کابل به حیث جراح کار می‌کند. او جراحت‌ها و امراض استخوان و مفاصل (ارتوپیدی) و امراض شکم و نسج نرم (جراحی عمومی) را تداوی می‌کند. داکتر در کلینیک خود بیماران را معاینه می‌کند و در شفاخانهٔ مولا علی عملیات انجام می‌دهد.",
-      "credentials": [
-        "سند طب از پوهنتون کابل",
-        "جراح از اواخر دههٔ ۱۹۸۰",
-        "جراحی ارتوپیدی و جراحی عمومی",
-        "عضو انجمن طبی افغانستان",
-        "به زبان‌های دری، پشتو و انگلیسی صحبت می‌کند"
-      ],
-      "highlights": [
-        {
-          "title": "استخوان و شکم، یک جراح",
-          "text": "از شکستگی مفصل ران تا سنگ صفرا، داکتر خودش معاینه، عملیات و پیگیری می‌کند."
-        },
-        {
-          "title": "تجربه با امراض رایج در افغانستان",
-          "text": "کیست هایداتید، گواتر، جراحت‌های ترافیکی و جنگی: امراض رایج افغانستان کار روزمرهٔ اوست."
-        },
-        {
-          "title": "همان داکتر، قبل و بعد از عملیات",
-          "text": "معاینه در کلینیک، عملیات و مراقبت بعد از آن همه نزد خود داکتر است."
-        }
-      ]
+      "bio": "داکتر محمد احسان وردک از اواخر دههٔ ۱۹۸۰ میلادی در کابل به حیث جراح ارتوپیدی و عمومی کار می‌کند. او شکستگی استخوان، صدمات مفاصل، فتق و سنگ کیسهٔ صفرا را تداوی می‌کند.",
+      "languages": "داکتر به زبان‌های دری، پشتو و انگلیسی صحبت می‌کند.",
+      "visit": "برای معاینه و پیگیری تداوی، به کلینیک داکتر احسان جبران در سرک فامیلی‌ها، چهارراهی قمبر، کابل مراجعه کنید.",
+      "schedule": "کلینیک هر روز از ساعت {open} تا {close} باز است."
     },
     "locations": [
       {
@@ -306,17 +290,19 @@
           "lat": 34.53376621853714,
           "lng": 69.0844923124286
         },
-        "note": "معاینه و مراجعه‌های بعدی"
+        "note": "معاینه، تداوی و پیگیری",
+        "detail": "داکتر پس از معاینه، در صورت ضرورت دوا تجویز می‌کند."
       },
       {
         "type": "hospital",
         "name": "شفاخانهٔ مولا علی",
-        "address": "سرک عمومی چهارراهی قمبر به طرف خوشحال خان و باغ بالا، پیش از تانک تیل خوشحال خان، کابل",
+        "address": "بازار افشار، سرک عمومی چهارراهی قمبر به طرف خوشحال خان و باغ بالا، پیش از تانک تیل خوشحال خان، کابل",
         "coords": {
           "lat": 34.53086620344728,
           "lng": 69.10817832799977
         },
-        "note": "عملیات‌ها در این‌جا انجام می‌شود."
+        "note": "محل انجام عملیات",
+        "approximatePinNote": "موقعیت روی نقشه تقریبی است. برای پیدا کردن دروازهٔ شفاخانه به کلینیک زنگ بزنید."
       }
     ],
     "hours": {
@@ -339,70 +325,66 @@
         "facebook": "https://www.facebook.com/jebran.mohammadehsan/",
         "instagram": "https://www.instagram.com/jebranmohammad/"
       },
-      "whatsappMessage": "سلام داکتر صاحب، می‌خواهم دربارهٔ وقت ملاقات بپرسم.",
-      "whatsappXrayMessage": "سلام داکتر صاحب، عکس اکسری یا راپور خود را می‌فرستم. آیا این را تداوی می‌کنید؟",
+      "whatsappMessage": "سلام داکتر صاحب، برای معاینه در کلینیک چه وقت می‌توانم بیایم؟",
       "abroadNote": "اگر از خارج تماس می‌گیرید، واتساپ ساده‌ترین راه تماس است.",
       "emergencyNote": "در حالت عاجل، به نزدیک‌ترین بخش عاجل شفاخانه مراجعه کنید.",
-      "whatsappProcedureMessage": "سلام داکتر صاحب، دربارهٔ «{name}» سوال دارم."
+      "whatsappProcedureMessage": "سلام داکتر صاحب، برای مشوره دربارهٔ «{name}» چه وقت می‌توانم بیایم؟"
     },
     "ui": {
       "nav": {
-        "surgery": "عملیات‌ها",
+        "surgery": "انواع عملیات",
         "about": "دربارهٔ داکتر",
-        "locations": "کلینیک و شفاخانه",
+        "locations": "آدرس و اوقات کار",
         "contact": "تماس"
       },
       "menu": "منو",
       "closeMenu": "بستن منو",
       "call": "تماس",
-      "whatsapp": "واتساپ",
-      "whatsappLong": "پیام در واتساپ",
+      "whatsappLong": "گرفتن وقت در واتساپ",
       "langButton": "English",
-      "langButtonLang": "en",
       "switchLang": "Switch to English",
-      "seeProcedures": "عملیات‌هایی که داکتر انجام می‌دهد را ببینید",
       "status": {
         "open": "اکنون باز است تا {time}",
         "later": "امروز ساعت {time} باز می‌شود",
         "tomorrow": "فردا ساعت {time} باز می‌شود"
       },
       "procedures": {
-        "title": "جراحی‌هایی که داکتر انجام می‌دهد",
-        "intro": "جای مشکل را انتخاب کنید تا عملیات‌های مربوط به آن بخش بدن را ببینید.",
-        "filterLabel": "کجای بدن تان مشکل دارد؟",
+        "title": "جراحی ارتوپیدی و عمومی",
+        "intro": "برای دیدن عملیات مربوط به هر قسمت بدن، همان قسمت را انتخاب کنید.",
+        "filterLabel": "قسمت بدن",
         "all": "همه",
-        "bodyMap": "نقشهٔ بدن",
-        "orthopedic": "ارتوپیدی",
+        "orthopedic": "جراحی ارتوپیدی",
         "general": "جراحی عمومی",
-        "notSure": "مطمئن نیستید که داکتر مشکل شما را تداوی می‌کند؟",
-        "xrayCta": "عکس اکسری یا راپور خود را بفرستید",
         "count": "{n} عملیات",
-        "askAbout": "دربارهٔ این عملیات در واتساپ بپرسید"
+        "askAbout": "برای مشوره در واتساپ وقت بگیرید",
+        "one": "۱ عملیات",
+        "where": "داکتر وردک در شفاخانهٔ مولا علی، بازار افشار، کابل عملیات انجام می‌دهد."
       },
       "consultations": {
         "title": "معاینه در کلینیک",
-        "intro": "هر عملیات با معاینه در کلینیک شروع و ختم می‌شود."
+        "question": "اگر قصد عملیات نداشته باشم، می‌توانم برای معاینه بیایم؟",
+        "answer": "بلی. برای معاینه و مشوره دربارهٔ تداوی می‌توانید به کلینیک شخصی داکتر وردک مراجعه کنید. داکتر پس از معاینه، در صورت ضرورت برای‌تان دوا تجویز می‌کند."
       },
       "about": {
         "title": "دربارهٔ داکتر وردک",
-        "credentials": "تحصیلات و تجربه"
+        "treats": "داکتر وردک کدام امراض را تداوی می‌کند؟",
+        "visit": "برای معاینه به کجا و چه وقت مراجعه کنم؟"
       },
       "locations": {
-        "title": "داکتر را کجا پیدا کنید",
+        "title": "آدرس کلینیک و شفاخانه",
         "everyDay": "هر روز",
-        "directions": "مسیر را ببینید",
+        "directions": "مسیریابی",
         "copyAddress": "کاپی آدرس",
-        "mapTitle": "نقشهٔ کلینیک داکتر احسان جبران",
         "mapOf": "نقشهٔ",
-        "mapLoading": "نقشه بارگذاری می‌شود…",
         "whatToBring": "چه چیزهایی با خود بیاورید",
-        "hours": "ساعات کاری",
-        "showMap": "نمایش نقشه",
-        "mapDataNote": "نقشه از انترنت موبایل استفاده می‌کند."
+        "hours": "اوقات معاینه در کلینیک",
+        "showMap": "دیدن نقشه",
+        "hideMap": "بستن نقشه",
+        "to": "تا"
       },
       "contact": {
-        "title": "تماس",
-        "intro": "برای گرفتن وقت یا پرسیدن دربارهٔ مشکل تان پیام بدهید یا تماس بگیرید.",
+        "title": "چطور وقت معاینه بگیرم؟",
+        "intro": "برای گرفتن وقت معاینه با داکتر وردک، در واتساپ پیام بدهید یا به شمارهٔ کلینیک زنگ بزنید.",
         "copyPhone": "کاپی شماره"
       },
       "copied": "کاپی شد",
@@ -413,12 +395,14 @@
         "builtBy": "طراحی و نگهداری توسط"
       },
       "scrollTop": "برگشت به بالا",
-      "quickActions": "اقدامات سریع"
+      "quickActions": "اقدامات سریع",
+      "skip": "رفتن به محتوای اصلی",
+      "whatsappShort": "گرفتن وقت در واتساپ"
     },
     "seo": {
-      "title": "داکتر احسان جبران | جراح ارتوپیدی و عمومی در کابل",
-      "description": "جراح ارتوپیدی و جراح عمومی در کابل از اواخر دههٔ ۱۹۸۰: شکستگی، فتق، کیسهٔ صفرا، کیست هایداتید، تیروئید و بیشتر. کلینیک در چهارراهی قمبر.",
-      "ogImageAlt": "داکتر احسان جبران، جراح ارتوپیدی و عمومی در کابل"
+      "title": "جراح ارتوپیدی و عمومی در کابل | کلینیک داکتر احسان جبران",
+      "description": "برای معاینه و مشوره نزد داکتر محمد احسان وردک در سرک فامیلی‌ها، چهارراهی قمبر، کابل از طریق واتساپ وقت بگیرید. عملیات در شفاخانهٔ مولا علی، بازار افشار.",
+      "ogImageAlt": "داکتر محمد احسان وردک، کلینیک داکتر احسان جبران"
     }
   },
   "en": {
@@ -428,10 +412,12 @@
     },
     "hero": {
       "title": "Dr. Mohammad Ehsan Wardak",
-      "specialty": "Orthopedic & general surgeon, Kabul",
-      "since": "Surgeon since the late 1980s, operating at Mawla Ali Hospital",
-      "imageUrl": "images/doctorEhsanPhoto-a.jpeg",
-      "imageAlt": "Portrait of Dr. Mohammad Ehsan Wardak"
+      "specialty": "Orthopedic & general surgeon",
+      "imageUrl": "images/dr-wardak-960.webp",
+      "imageAlt": "Portrait of Dr. Mohammad Ehsan Wardak",
+      "place": "Chahrahi Qambar, Kabul",
+      "intro": "Visit Dr. Wardak’s private clinic on Family Street for an examination and treatment advice. After examining you, he can prescribe medication if needed.",
+      "services": "Exams and advice at his private clinic"
     },
     "regions": [
       {
@@ -681,8 +667,8 @@
     "consultations": [
       {
         "id": "assessment",
-        "name": "Surgical assessment and second opinion",
-        "plain": "Bring your X-rays and reports. He will tell you whether you need an operation."
+        "name": "Surgical consultation and second opinion",
+        "plain": "Dr. Wardak examines you and reviews your X-rays and reports."
       },
       {
         "id": "pre-op",
@@ -696,49 +682,33 @@
       }
     ],
     "about": {
-      "bio": "For more than 35 years, Dr. Mohammad Ehsan Wardak has worked as a surgeon in Kabul. He treats injuries and diseases of bones and joints (orthopedics) and of the abdomen and soft tissue (general surgery). He sees patients at his own clinic and operates at Mawla Ali Hospital.",
-      "credentials": [
-        "Medical degree, Kabul University",
-        "Practising surgery since the late 1980s",
-        "Orthopedic surgery and general surgery",
-        "Member of the Afghan Medical Association",
-        "Speaks Dari, Pashto and English"
-      ],
-      "highlights": [
-        {
-          "title": "Bones and abdomen, one surgeon",
-          "text": "From a broken hip to gallstones, he examines you, operates and follows up himself."
-        },
-        {
-          "title": "Experience with local conditions",
-          "text": "Hydatid cysts, goiter, road and war injuries: the conditions common in Afghanistan are his daily work."
-        },
-        {
-          "title": "The same doctor before and after",
-          "text": "Your clinic visits, your operation and your follow-up are all with him."
-        }
-      ]
+      "bio": "Dr. Mohammad Ehsan Wardak is an orthopedic and general surgeon in Kabul. He has practised surgery since the late 1980s. He treats fractures, joint injuries, hernias and gallstones.",
+      "languages": "He speaks Dari, Pashto and English.",
+      "visit": "Dr. Wardak sees patients for consultations and follow-up at Dr. Ehsan Jebran Clinic on Family Street, Chahrahi Qambar, Kabul.",
+      "schedule": "The clinic is open daily from {open} to {close} Kabul time."
     },
     "locations": [
       {
         "type": "clinic",
-        "name": "Dr. Ehsan Jebran's clinic",
+        "name": "Dr. Ehsan Jebran Clinic",
         "address": "Family Street, Chahrahi Qambar, Kabul",
         "coords": {
           "lat": 34.53376621853714,
           "lng": 69.0844923124286
         },
-        "note": "Consultations and follow-up visits"
+        "note": "Examinations, treatment and follow-up",
+        "detail": "Dr. Wardak can prescribe medication after an examination if needed."
       },
       {
         "type": "hospital",
         "name": "Mawla Ali Hospital",
-        "address": "Main road from Chahrahi Qambar toward Khushal Khan and Bagh-e Bala, before the Khushal Khan fuel station, Kabul",
+        "address": "Bazar-e-Afshar, main road from Chahrahi Qambar toward Khushal Khan and Bagh-e Bala, before the Khushal Khan fuel station, Kabul",
         "coords": {
           "lat": 34.53086620344728,
           "lng": 69.10817832799977
         },
-        "note": "Operations are performed here."
+        "note": "Surgery with Dr. Wardak",
+        "approximatePinNote": "The map pin is approximate. Call the clinic to confirm the hospital entrance."
       }
     ],
     "hours": {
@@ -761,70 +731,66 @@
         "facebook": "https://www.facebook.com/jebran.mohammadehsan/",
         "instagram": "https://www.instagram.com/jebranmohammad/"
       },
-      "whatsappMessage": "Salaam Dr. Sahib, I would like to ask about an appointment.",
-      "whatsappXrayMessage": "Salaam Dr. Sahib, I am sending a photo of my X-ray or report. Can you treat this?",
+      "whatsappMessage": "Salaam Dr. Sahib, when could I have an appointment for an examination at your clinic?",
       "abroadNote": "Calling from abroad? WhatsApp is the easiest way to reach us.",
       "emergencyNote": "For a medical emergency, go to the nearest hospital emergency department.",
-      "whatsappProcedureMessage": "Salaam Dr. Sahib, I have a question about {name}."
+      "whatsappProcedureMessage": "Salaam Dr. Sahib, could I arrange a consultation about {name}?"
     },
     "ui": {
       "nav": {
         "surgery": "Operations",
         "about": "About",
-        "locations": "Clinic & hospital",
+        "locations": "Hours & directions",
         "contact": "Contact"
       },
       "menu": "Menu",
       "closeMenu": "Close menu",
       "call": "Call",
-      "whatsapp": "WhatsApp",
-      "whatsappLong": "Message on WhatsApp",
+      "whatsappLong": "Request a visit via WhatsApp",
       "langButton": "دری",
-      "langButtonLang": "fa",
       "switchLang": "تغییر به دری",
-      "seeProcedures": "See which operations he performs",
       "status": {
         "open": "Open now until {time}",
         "later": "Opens today at {time}",
         "tomorrow": "Opens tomorrow at {time}"
       },
       "procedures": {
-        "title": "Operations he performs",
-        "intro": "Choose where the problem is to see the operations for that part of the body.",
-        "filterLabel": "Where does it hurt?",
+        "title": "Orthopedic and general surgery",
+        "intro": "Filter by body area, then select an operation to read about it.",
+        "filterLabel": "Body area",
         "all": "All",
-        "bodyMap": "Body map",
-        "orthopedic": "Orthopedic",
+        "orthopedic": "Orthopedic surgery",
         "general": "General surgery",
-        "notSure": "Not sure if he treats your problem?",
-        "xrayCta": "Send a photo of your X-ray or report",
         "count": "{n} operations",
-        "askAbout": "Ask about this on WhatsApp"
+        "askAbout": "Ask for a consultation on WhatsApp",
+        "one": "1 operation",
+        "where": "Dr. Wardak operates at Mawla Ali Hospital in Bazar-e-Afshar, Kabul."
       },
       "consultations": {
         "title": "Clinic visits",
-        "intro": "Every operation starts and ends with a visit to his clinic."
+        "question": "Can I see the doctor if I’m not planning surgery?",
+        "answer": "Yes. You can visit Dr. Wardak’s private clinic for an examination and treatment advice. He can prescribe medication when appropriate after examining you."
       },
       "about": {
         "title": "About Dr. Wardak",
-        "credentials": "Training and experience"
+        "treats": "What does Dr. Wardak treat?",
+        "visit": "Where and when can I see him?"
       },
       "locations": {
-        "title": "Where to find him",
+        "title": "Clinic and hospital",
         "everyDay": "Every day",
         "directions": "Get directions",
         "copyAddress": "Copy address",
-        "mapTitle": "Map of Dr. Ehsan Jebran's clinic",
         "mapOf": "Map of",
-        "mapLoading": "Loading map…",
         "whatToBring": "What to bring",
-        "hours": "Opening hours",
+        "hours": "Clinic hours",
         "showMap": "Show map",
-        "mapDataNote": "The map uses mobile data."
+        "hideMap": "Hide map",
+        "to": "to"
       },
       "contact": {
-        "title": "Contact",
-        "intro": "Message or call to book a visit or ask whether he can treat your problem.",
+        "title": "How do I request an appointment?",
+        "intro": "To request an appointment with Dr. Wardak, message the clinic on WhatsApp or call the number below.",
         "copyPhone": "Copy number"
       },
       "copied": "Copied",
@@ -835,12 +801,14 @@
         "builtBy": "Built and maintained by"
       },
       "scrollTop": "Back to top",
-      "quickActions": "Quick actions"
+      "quickActions": "Quick actions",
+      "skip": "Skip to main content",
+      "whatsappShort": "WhatsApp for a visit"
     },
     "seo": {
-      "title": "Dr. Ehsan Jebran | Orthopedic & General Surgeon, Kabul",
-      "description": "Orthopedic and general surgeon in Kabul since the late 1980s: fractures, hernia, gallbladder, hydatid cysts, thyroid and more. Clinic in Chahrahi Qambar.",
-      "ogImageAlt": "Dr. Ehsan Jebran, orthopedic and general surgeon in Kabul"
+      "title": "Kabul Orthopedic & General Surgeon | Dr. Ehsan Jebran Clinic",
+      "description": "See Dr. Mohammad Ehsan Wardak on Family Street, Chahrahi Qambar, Kabul. Request a clinic visit via WhatsApp. Surgery at Mawla Ali Hospital, Bazar-e-Afshar.",
+      "ogImageAlt": "Dr. Mohammad Ehsan Wardak, Dr. Ehsan Jebran Clinic"
     }
   }
 }

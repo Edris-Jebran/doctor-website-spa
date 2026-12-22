@@ -1,10 +1,11 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { trackLanguageChange } from '../utils/analytics';
+import Icon from './Icon';
 import { pathForLang } from '../seo/pageMeta';
 
 // A real link to the other language's URL, so search engines can follow it.
-const LanguageToggle = ({ className = '' }) => {
+const LanguageToggle = ({ onChange }) => {
   const { lang, content, setLang } = useLanguage();
   const { ui } = content;
   const target = lang === 'fa' ? 'en' : 'fa';
@@ -14,6 +15,7 @@ const LanguageToggle = ({ className = '' }) => {
     event.preventDefault();
     trackLanguageChange(target);
     setLang(target);
+    onChange?.();
   };
 
   return (
@@ -21,10 +23,12 @@ const LanguageToggle = ({ className = '' }) => {
       href={pathForLang(target)}
       hrefLang={target === 'fa' ? 'fa-AF' : 'en'}
       onClick={handleClick}
+      lang={target === 'fa' ? 'fa-AF' : 'en'}
       aria-label={ui.switchLang}
-      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md px-3 font-bold underline-offset-4 hover:underline ${className}`}
+      className="language"
     >
-      <span lang={ui.langButtonLang}>{ui.langButton}</span>
+      <Icon name="globe" className="w-[18px] h-[18px]" />
+      <span>{ui.langButton}</span>
     </a>
   );
 };

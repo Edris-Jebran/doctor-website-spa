@@ -2,116 +2,366 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: Vazirmatn;
+  src: url('./fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('./fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('./fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 72px; /* fixed header */
+    --navy: #0b2a4a;
+    --teal: #00695e;
+    --slate: #415767;
+    --line: #c9dcd9;
+    --mist: #edf6f5;
+    --header: 68px;
+    scroll-padding-block: calc(var(--header) + 12px) calc(90px + env(safe-area-inset-bottom));
   }
-
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    a, button { transition: background-color .15s, color .15s; }
+  }
   body {
-    margin: 0;
-    @apply bg-muted text-ink font-sans text-base;
-    line-height: 1.55;
+    color: var(--navy);
+    font: 400 1.125rem/1.55 'Source Sans 3', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
-
-  /* Dari script reads smaller than Latin at the same size: 17px base on phones. */
-  @media (max-width: 767px) {
-    html[dir='rtl'] {
-      font-size: 106.25%;
-    }
+  :lang(fa) body, .language:lang(fa) {
+    font-family: Vazirmatn, 'Source Sans 3', Tahoma, sans-serif;
+    line-height: 1.85;
   }
-
-  [dir='rtl'] body {
-    @apply font-arabic;
-    line-height: 1.8;
+  bdi, .ltr-number, .language:lang(en) { font-family: 'Source Sans 3', system-ui, sans-serif; }
+  h1, h2 { font: 600 clamp(1.8rem, 3vw, 2.45rem)/1.14 'Source Serif 4', Georgia, serif; letter-spacing: -.035em; }
+  h1 { font-size: clamp(2.15rem, 5vw, 4.65rem); text-wrap: balance; line-height: 1.05; }
+  h3 { font-weight: 650; font-size: 1.3rem; line-height: 1.35; }
+  h1:lang(fa), h2:lang(fa), h3:lang(fa) {
+    font-family: inherit;
+    font-weight: 800;
+    letter-spacing: normal;
+    line-height: 1.55;
   }
-
-  h1,
-  h2,
-  h3 {
-    @apply text-primary font-bold;
-    line-height: 1.25;
-  }
-
-  [dir='rtl'] h1,
-  [dir='rtl'] h2,
-  [dir='rtl'] h3 {
-    line-height: 1.5;
-  }
-
-  :focus-visible {
-    outline: 3px solid #0b2a4a;
-    outline-offset: 2px;
-  }
-
-  .on-dark :focus-visible {
-    outline-color: #2ec4a9;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0s !important;
-      animation-duration: 0s !important;
-    }
-    html {
-      scroll-behavior: auto;
-    }
+  h1:lang(fa) { font-size: clamp(1.62rem, 7.85vw, 3.6rem); }
+  svg { flex-shrink: 0; }
+  :focus-visible { outline: 3px solid #1553a5; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #62e5cc; }
+  @media (min-width: 800px) {
+    html { --header: 82px; scroll-padding-bottom: 16px; }
+    h1:lang(fa) { font-size: clamp(2.2rem, 4vw, 3.6rem); }
   }
 }
 
 @layer components {
-  .container-page {
-    @apply max-w-6xl mx-auto px-5 sm:px-6;
-  }
-  .section {
-    @apply py-12 sm:py-20;
-  }
-  /* Girih: an eight-point star lattice from Afghan tilework, faint on lapis bands. */
-  .girih {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M32 0v15M32 49v15M0 32h15M49 32h15'/%3E%3C/g%3E%3C/svg%3E");
-  }
-  .h2 {
-    @apply text-xl sm:text-2xl font-bold text-primary;
-  }
+  .container-page { width: min(1140px, 90%); margin-inline: auto; }
+  h2 { text-wrap: balance; }
+  .section, .visit-info { padding-block: clamp(2.3rem, 4vw, 4.5rem); }
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 font-bold transition-colors;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 52px;
+    padding: .6rem 1.25rem;
+    border-radius: .65rem;
+    font-weight: 650;
+    line-height: 1.45;
   }
-  .btn-primary {
-    @apply bg-primary text-white hover:bg-[#071E36];
-  }
-  .btn-secondary {
-    @apply border border-primary bg-white text-primary hover:bg-muted;
-  }
-  .btn-accent {
-    @apply bg-accent text-primary hover:bg-[#4FD3BB];
-  }
-  .btn-outline-light {
-    @apply border border-white/70 text-white hover:bg-white/10;
-  }
-  .btn-on-dark {
-    @apply bg-white text-primary hover:bg-muted;
-  }
-}
+  .btn-primary { background: var(--teal); color: white; }
+  .btn-primary:hover { background: #005148; }
+  .btn-secondary { box-shadow: inset 0 0 0 1px #4f7076; }
+  .btn-secondary:hover { background: #dcefeb; }
+  .appointment-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+  .appointment-actions .btn { padding-inline: .8rem; font-size: 1.04rem; }
+  .appointment-actions .btn-primary { flex: 1 1 auto; min-width: 0; }
+  .appointment-actions bdi { display: none; }
 
-@layer utilities {
-  .break-anywhere {
-    overflow-wrap: anywhere;
+  /* The masthead is a disclosure on small screens, with one visible language link. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 30;
+    border-bottom: 1px solid #dfeae9;
   }
-  .ltr-number {
-    direction: ltr;
-    unicode-bidi: isolate;
-    display: inline-block;
+  .skip { position: absolute; top: -200px; padding: .75rem; background: white; }
+  .skip:focus { top: .4rem; }
+  .masthead, .brand, .main-nav, .tools, .language, .menu-button, .header-phone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
   }
-  .safe-bottom {
-    padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
+  .masthead { min-height: var(--header); }
+  .brand { font-size: clamp(.88rem, 4vw, 1.25rem); font-weight: 800; line-height: 1.45; min-height: 44px; }
+  .brand img { height: 38px; width: auto; }
+  .brand picture { flex: none; }
+  .tools { gap: .25rem; }
+  .menu-button, .language, .main-nav a, .header-phone, #mobile-nav-panel a {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
   }
-  @media (min-width: 768px) {
-    .safe-bottom {
-      padding-bottom: 0;
+  .menu-button { margin-inline-end: -8px; }
+  .language { font-size: 1rem; font-weight: 600; gap: .35rem; }
+  .language:lang(fa) { font-size: 1.125rem; }
+  .language:hover, .main-nav a:hover, .header-phone:hover, #mobile-nav-panel a:hover {
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: .32em;
+  }
+  .header-phone, .main-nav { display: none; }
+  #mobile-nav-panel {
+    position: absolute;
+    width: 100%;
+    padding: .5rem 5%;
+    background: white;
+    box-shadow: 0 12px 16px #082d4414;
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+  }
+  #mobile-nav-panel a { display: block; padding-block: .55rem; border-top: 1px solid var(--line); }
+  @media (max-width: 359px) {
+    .language svg { display: none; }
+    .brand { gap: .25rem; }
+    .brand img { height: 32px; }
+  }
+  @media (min-width: 990px) {
+    .masthead { gap: 1.25rem; }
+    .brand img { height: 48px; }
+    .main-nav, .header-phone { display: flex; font-size: 1.06rem; font-weight: 550; }
+    .main-nav { gap: clamp(1rem, 2.3vw, 2.5rem); }
+    .main-nav a { display: inline-flex; align-items: center; }
+    .tools { gap: 1.4rem; }
+    .header-phone { border-inline-start: 1px solid var(--line); padding-inline-start: 1.4rem; }
+    .header-phone svg { color: var(--teal); }
+    .menu-button, #mobile-nav-panel { display: none; }
+  }
+
+  /* Portrait and arch share one baseline, with the copy always at inline start. */
+  .hero { background: radial-gradient(ellipse at 50% 110%, #cbe8e3, var(--mist) 68%); }
+  .compact-label { display: none; }
+  @media (max-width: 1040px) {
+    .wide-label { display: none; }
+    .compact-label { display: inline; }
+  }
+  .hero-grid { display: grid; text-align: center; }
+  .intro { padding-block: .6rem .45rem; }
+  .text-link, .city { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
+  .text-link { color: var(--teal); font-weight: 650; }
+  .city:hover, .text-link:hover { text-decoration: underline; text-underline-offset: .3rem; }
+  .city { align-items: center; justify-content: center; gap: .35rem; font-size: 1rem; font-weight: 550; color: var(--slate); }
+  .city svg { width: 17px; color: var(--teal); }
+  h1 { margin-block: 0 .35rem; }
+  .specialty { font-weight: 600; font-size: 1.28rem; color: var(--teal); }
+  .summary { display: none; }
+  .visit-summary { font-size: 1.03rem; margin-top: .12rem; text-wrap: balance; color: var(--slate); }
+  .portrait { align-self: end; position: relative; width: min(80vw, 302px); aspect-ratio: 500/451; overflow: hidden; justify-self: center; }
+  .arch { position: absolute; width: 100%; inset: 0; }
+  .portrait img {
+    position: absolute;
+    top: 14%;
+    inset-inline-start: 3%;
+    width: 94%;
+  }
+  .booking { background: white; margin-inline: -5.5556%; padding: 1.25rem 5.5556% 0; text-align: start; }
+  .schedule {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin-top: .95rem;
+    padding-block: .5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .schedule svg:first-child { color: var(--teal); align-self: start; margin-block-start: .18rem; }
+  .schedule svg:last-child { margin-inline-start: auto; }
+  .schedule span, .schedule small { display: block; }
+  .schedule small { font-size: .94rem; color: var(--slate); }
+  .schedule .is-open { color: var(--teal); font-weight: 650; }
+  .schedule:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .quick {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    background: white;
+    box-shadow: 0 -3px 15px #082d4415;
+    padding: .65rem 5% calc(.65rem + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  @media (min-width: 500px) {
+    .appointment-actions bdi { display: inline; }
+    #hero-actions .btn-secondary span { @apply sr-only; }
+    .schedule strong { margin-inline-end: 1rem; }
+    .schedule span { display: inline; }
+  }
+  @media (min-width: 800px) {
+    .hero { background: radial-gradient(ellipse at 25% 100%, #c2e3dd, var(--mist) 63%); }
+    .hero:lang(en) { background: radial-gradient(ellipse at 75% 100%, #c2e3dd, var(--mist) 63%); }
+    .hero-grid {
+      grid-template-columns: 54% 44%;
+      column-gap: 2%;
+      text-align: start;
+    }
+    .intro { padding-block: clamp(1.8rem, 3vw, 3.1rem) 1.6rem; }
+    .city { justify-content: start; font-size: 1.1rem; }
+    h1 { margin-block: .4rem .65rem; }
+    .specialty { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+    .visit-summary { display: none; }
+    .summary { display: block; margin-top: .8rem; max-width: 58ch; text-wrap: pretty; font-size: 1.22rem; color: var(--slate); }
+    .portrait { grid-area: 1 / 2 / 3 / 3; width: 100%; aspect-ratio: 500/515; }
+    .booking { margin: 0; background: none; padding: 0 0 clamp(2rem, 3vw, 3rem); }
+    .appointment-actions .btn { font-size: 1.125rem; padding-inline: 1.3rem; min-height: 56px; }
+    .appointment-actions .btn-primary { flex: none; }
+    .schedule { width: fit-content; border: 0; padding-bottom: 0; margin-top: 1.3rem; }
+    .quick { display: none; }
+    .menu-button { margin-inline-end: 0; }
+  }
+  @media (min-width: 800px) and (max-width: 975px) {
+    .appointment-actions .btn { padding-inline: .8rem; font-size: 1rem; }
+    .appointment-actions bdi { display: none; }
+    #hero-actions .btn-secondary span { @apply not-sr-only; }
+  }
+
+  /* The two destinations have the same actions. Only the clinic has published hours. */
+  .places, .visit-info, .specialties { display: grid; gap: 2rem; }
+  .places { margin-top: 1.75rem; }
+  .places article { min-width: 0; display: flex; flex-direction: column; }
+  .places article + article { border-block-start: 1px solid var(--line); padding-block-start: 2rem; }
+  .place-heading, .hours, .place-actions, .place-actions > * { display: flex; align-items: center; gap: .45rem; }
+  .place-heading { gap: 1rem; margin-block-end: 1rem; }
+  .place-icon { stroke-width: 1.55; width: 54px; height: 54px; padding: 12px; background: #e1f2ef; border-radius: 50%; color: var(--teal); }
+  .place-heading p { font-size: 1rem; font-weight: 600; color: var(--teal); }
+  .place-heading h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+  .clinic-details { display: flex; flex-wrap: wrap; column-gap: 1.25rem; align-items: center; margin-top: .4rem; }
+  .hours { font-weight: 600; }
+  .places:has(iframe) { align-items: start; }
+  @media (max-width: 799px) {
+    #locations { padding-block-start: 1.3rem; }
+    .places { gap: 1.25rem; margin-top: 1rem; }
+    .places article + article { padding-block-start: .8rem; }
+    .places article + article .place-heading { margin-block-end: .25rem; }
+    .place-heading { margin-block-end: .6rem; }
+    .places .place-actions { padding-top: .6rem; }
+    .places .clinic-details + .place-actions { padding-top: .2rem; }
+    .places .address, .places .text-steel { line-height: 1.6; }
+  }
+  .hours svg { color: var(--teal); }
+  .place-actions { flex-wrap: wrap; column-gap: 1.1rem; margin-top: auto; padding-top: 1rem; }
+  .place-actions > * { min-height: 46px; font-weight: 600; font-size: 1rem; }
+  .place-actions a { background: var(--navy); color: white; border-radius: .55rem; padding: .5rem .9rem; }
+  .place-actions a:hover { background: var(--teal); }
+  .place-actions button:hover, .specialties a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .places [role=status]:not(:empty) { padding-block-start: .5rem; }
+  @media (min-width: 800px) {
+    .places, .visit-info, .specialties { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(2rem, 5vw, 5rem); }
+    .places { margin-top: 2rem; }
+    .places article + article { position: relative; border: none; padding: 0; }
+    .places article + article::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: clamp(-2.5rem, -2.5vw, -1rem);
+      height: 100%;
+      border-inline-start: 1px solid var(--line);
     }
   }
+  @media (max-width: 479px), (min-width: 800px) and (max-width: 980px) {
+    .place-actions { column-gap: .9rem; }
+    .place-actions button svg { display: none; }
+    .place-actions a { padding-inline: .65rem; }
+  }
+  @media (max-width: 359px) {
+    .place-actions:lang(en) a { flex-basis: 100%; justify-content: center; }
+    .place-actions:lang(en) button { flex: 1; justify-content: center; }
+    .place-actions:lang(en) button svg { display: block; }
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: .55rem; padding-block: 1.5rem 1rem; }
+  .filters button {
+    padding: .45rem .93rem;
+    min-height: 46px;
+    border-radius: 2rem;
+    border: 1px solid #718984;
+    background: white;
+    font-weight: 550;
+    font-size: 1.03rem;
+  }
+  .filters button:hover { background: #e1f2ef; border-color: var(--teal); }
+  .filters button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: white; }
+  .result-count { font-size: 1rem; color: var(--slate); margin-bottom: 1.2rem; }
+  .specialties h3 { color: var(--teal); margin-bottom: .6rem; font-size: 1.45rem; }
+  .specialties li { border-block-start: 1px solid var(--line); }
+  .specialties li:last-child { border-block-end: 1px solid var(--line); }
+  .specialties button, .visit-info summary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    min-height: 60px;
+    padding-block: .8rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+  }
+  .specialties svg, .specialties button:hover, .specialties button[aria-expanded=true], .visit-info summary { color: var(--teal); }
+  .specialties li div { color: var(--slate); padding-bottom: .8rem; }
+  .specialties a { display: inline-flex; gap: .5rem; min-height: 44px; align-items: center; font-weight: 650; color: var(--teal); }
+  .visit-info { border-block-start: 1px solid var(--line); }
+  .visit-info section > ul { margin-top: 1.5rem; border-inline-start: 1px solid #9ecac4; }
+  .visit-info section > ul li { padding-inline-start: 1.4rem; position: relative; }
+  .visit-info section > ul li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -5px;
+    top: .62em;
+    width: 9px;
+    height: 9px;
+    background: var(--teal);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 4px white;
+  }
+  .visit-info h3 { margin-bottom: .35rem; }
+  .address { color: var(--navy); font-weight: 550; margin-bottom: .3rem; }
+  .specialties li div { animation: unfold .16s ease-out; }
+  .specialties button[aria-expanded=true] { padding-bottom: .6rem; }
+  .specialties li div p { padding-top: .35rem; }
+  @keyframes unfold { from { opacity: .6; transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .specialties li div { animation: none; }
+  }
+  .visit-info p { color: var(--slate); }
+  .visit-info details { margin-top: 1.25rem; border-block-start: 1px solid var(--line); }
+  .visit-info details[open] svg { transform: rotate(180deg); }
+  .visit-info summary::-webkit-details-marker { display: none; }
+  .contact-grid { display: grid; gap: 1.5rem; }
+  .emergency { border-block-start: 1px solid #ffffff45; padding-top: 1.5rem; }
+  @media (min-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; column-gap: 5vw; row-gap: 2.5rem; }
+    .emergency { grid-column: 1/-1; }
+  }
+  #contact-actions .btn-primary { background: #71dfc8; color: var(--navy); }
+  #contact-actions .btn-primary:hover { background: white; }
+  #contact-actions .btn-secondary { box-shadow: inset 0 0 0 1px #c9dcd9; }
+  #contact-actions .btn-secondary:hover { background: #ffffff15; }
+  @media (max-width: 365px) {
+    .appointment-actions .btn { padding-inline: .55rem; font-size: .96rem; gap: .35rem; }
+    .place-actions { column-gap: .65rem; }
+    .place-actions > * { font-size: .95rem; }
+    .filters button { padding-inline: .75rem; }
+  }
+}
+@layer utilities {
+  .break-anywhere { overflow-wrap: anywhere; }
+  .ltr-number { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 }

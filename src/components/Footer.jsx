@@ -22,12 +22,12 @@ const Footer = () => {
         <div>
           <p className="flex items-center gap-2.5 text-lg font-bold">
             <span className="flex-none rounded-lg bg-white p-1"><LogoMark className="h-9 w-auto" /></span>
-            <span>{brand.short}</span>
+            <span>{clinic.name}</span>
           </p>
           <p className="mt-1 text-white/85">{content.hero.specialty}</p>
           <p className="mt-4 text-white/85">{clinic?.address}</p>
           <p className="text-white/85">
-            {ui.locations.everyDay}: {formatTime(hours.open, lang)} – {formatTime(hours.close, lang)}
+            {ui.locations.everyDay} {formatTime(hours.open, lang)} – {formatTime(hours.close, lang)}
           </p>
         </div>
 
@@ -66,7 +66,7 @@ const Footer = () => {
           )}
         </div>
       </div>
-      <div className="border-t border-white/15 safe-bottom">
+      <div className="border-t border-white/15 ">
         <div className="container-page flex flex-col gap-3 py-5 text-sm text-white/80 md:pe-20 sm:flex-row sm:items-center sm:justify-between">
           <p suppressHydrationWarning>
             © {year} {brand.short}. {ui.footer.rights}

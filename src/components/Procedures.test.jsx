@@ -15,10 +15,10 @@ const renderEn = () =>
     </LanguageProvider>
   );
 
-const section = () => screen.getByRole('region', { name: 'Operations he performs' });
+const section = () => screen.getByRole('region', { name: 'Orthopedic and general surgery' });
 const items = () => within(section()).queryAllByRole('listitem');
 const names = () => items().map((li) => li.textContent);
-const chips = () => screen.getByRole('group', { name: 'Where does it hurt?' });
+const chips = () => screen.getByRole('group', { name: 'Body area' });
 
 test('shows all 22 operations at first', () => {
   renderEn();
@@ -52,23 +52,18 @@ test('Neck shows exactly the thyroid operation', () => {
   expect(names()[0]).toMatch('Thyroid surgery for goiter');
 });
 
-test('body map region filters the same list', () => {
+test('all eight body areas have text controls', () => {
   renderEn();
-  const map = screen.getByRole('group', { name: 'Body map' });
-  userEvent.click(within(map).getByRole('button', { name: 'Feet' }));
+  const filters = chips();
+  expect(within(filters).getAllByRole('button')).toHaveLength(9);
+  userEvent.click(within(filters).getByRole('button', { name: 'Feet' }));
   expect(names().join('|')).toMatch('Clubfoot correction');
   expect(names().join('|')).not.toMatch('Appendectomy');
 });
 
-test('X-ray call to action opens WhatsApp', () => {
-  renderEn();
-  const cta = screen.getByRole('link', { name: /Send a photo of your X-ray or report/ });
-  expect(cta.getAttribute('href')).toMatch(/^https:\/\/wa\.me\//);
-});
-
 test('operations are grouped under Orthopedic and General surgery', () => {
   renderEn();
-  const ortho = screen.getByRole('list', { name: 'Orthopedic' });
+  const ortho = screen.getByRole('list', { name: 'Orthopedic surgery' });
   const general = screen.getByRole('list', { name: 'General surgery' });
   expect(within(ortho).getAllByRole('listitem')).toHaveLength(10);
   expect(within(general).getAllByRole('listitem')).toHaveLength(12);
@@ -77,7 +72,7 @@ test('operations are grouped under Orthopedic and General surgery', () => {
 test('a group with no matching operations is hidden', () => {
   renderEn();
   userEvent.click(within(chips()).getByRole('button', { name: 'Neck' }));
-  expect(screen.queryByRole('list', { name: 'Orthopedic' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('list', { name: 'Orthopedic surgery' })).not.toBeInTheDocument();
   expect(screen.getByRole('list', { name: 'General surgery' })).toBeInTheDocument();
 });
 
@@ -85,9 +80,9 @@ test('an operation opens to show what it is and a WhatsApp link about it', () =>
   renderEn();
   const toggle = within(section()).getByRole('button', { name: 'Hernia repair' });
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  expect(within(section()).queryByRole('link', { name: /Ask about this on WhatsApp/ })).toBeNull();
+  expect(within(section()).queryByRole('link', { name: /Ask for a consultation on WhatsApp/ })).toBeNull();
   userEvent.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const ask = within(section()).getByRole('link', { name: /Ask about this on WhatsApp/ });
+  const ask = within(section()).getByRole('link', { name: /Ask for a consultation on WhatsApp/ });
   expect(decodeURIComponent(ask.getAttribute('href'))).toMatch('Hernia repair');
 });

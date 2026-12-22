@@ -2,14 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://drjebran.com/</loc>
-    <lastmod>2026-11-08</lastmod>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://drjebran.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://drjebran.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://drjebran.com/" />
   </url>
   <url>
     <loc>https://drjebran.com/en/</loc>
-    <lastmod>2026-11-08</lastmod>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://drjebran.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://drjebran.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://drjebran.com/" />

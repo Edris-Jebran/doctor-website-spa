@@ -1,179 +1,101 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext.jsx';
-import { trackMapInteraction } from '../utils/analytics';
+import React, { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
+import { telHref } from '../utils/contactLinks';
+import { trackMapInteraction, trackPhoneCall } from '../utils/analytics';
 import { formatTime } from '../utils/clinicHours';
 import useCopy from '../utils/useCopy';
 import Icon from './Icon';
 
-const isWideScreen = () =>
-  typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
-
-// Desktop: load when scrolled near. Phones: wait for a tap, a Google Maps embed costs ~1 MB of data.
-const LazyMap = ({ coords, t, lang, title = t.mapTitle }) => {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !isWideScreen()) return undefined;
-    if (typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          trackMapInteraction('locations_auto_load_map');
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '200px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const show = () => {
-    setVisible(true);
-    trackMapInteraction('locations_tap_load_map');
-  };
+function Location({ loc }) {
+  const { lang, content: { ui, hours, contact } } = useLanguage();
+  const t = ui.locations;
+  const [copyStatus, copy] = useCopy();
+  const [showMap, setShowMap] = useState(false);
+  const clinic = loc.type === 'clinic';
+  const point = `${loc.coords.lat},${loc.coords.lng}`;
+  const id = `place-${loc.type}`;
+  const mapDescription = loc.approximatePinNote ? `${id} ${id}-notice` : id;
 
   return (
-    <div ref={ref} className="h-56 overflow-hidden rounded-md bg-muted sm:h-64">
-      {visible ? (
-        <iframe
-          title={title}
-          src={`https://www.google.com/maps?q=${coords.lat},${coords.lng}&z=16&hl=${lang === 'fa' ? 'fa' : 'en'}&output=embed`}
-          className="h-full w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      ) : (
-        <div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center">
-          <button type="button" onClick={show} className="btn btn-secondary">
-            <Icon name="map" />
-            <span>{t.showMap}</span>
-          </button>
-          <p className="text-sm text-steel">{t.mapDataNote}</p>
+    <article aria-labelledby={id}>
+      <div className="place-heading">
+        <Icon name={loc.type} className="place-icon" />
+        <div>
+          <p>{loc.note}</p>
+          <h3 id={id}>{loc.name}</h3>
+        </div>
+      </div>
+      <p className="address">{loc.address}</p>
+      {loc.detail && <p className="text-steel">{loc.detail}</p>}
+      {clinic && (
+        <div className="clinic-details">
+          <p className="hours">
+            <Icon name="clock" />
+            {t.everyDay} {formatTime(hours.open, lang)} {t.to} {formatTime(hours.close, lang)}
+          </p>
+          <a href={telHref(contact)} onClick={trackPhoneCall} className="text-link">
+            <Icon name="phone" />
+            <bdi dir="ltr">{contact.phoneDisplay}</bdi>
+          </a>
         </div>
       )}
-    </div>
-  );
-};
-
-// One card for every place: clinic and hospital look and behave the same.
-const LocationCard = ({ loc, t, ui, lang, hoursText, whatToBring }) => {
-  const [copyStatus, copy] = useCopy();
-  const isClinic = loc.type === 'clinic';
-
-  return (
-    <article className="self-start rounded-xl border border-primary/15 p-5 sm:p-6">
-      <div className="flex items-center gap-3">
-        <Icon name={isClinic ? 'clinic' : 'hospital'} className="w-6 h-6 text-primary" />
-        <h3 className="text-lg">{loc.name}</h3>
+      {loc.approximatePinNote && (
+        <p id={id + '-notice'} className="text-steel">{loc.approximatePinNote}</p>
+      )}
+      <div className="place-actions">
+        <a
+          href={`https://www.google.com/maps/dir/?api=1&destination=${point}`}
+          aria-describedby={mapDescription}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackMapInteraction(clinic ? 'locations_directions' : 'hospital_directions')}
+        >
+          <Icon name="route" />{t.directions}
+        </a>
+        <button type="button" aria-describedby={id} onClick={() => copy(loc.address)}>
+          <Icon name={copyStatus === 'copied' ? 'check' : 'copy'} />
+          {t.copyAddress}
+        </button>
+        <button
+          type="button"
+          aria-describedby={mapDescription}
+          aria-expanded={showMap}
+          aria-controls={id + '-map'}
+          onClick={() => {
+            if (!showMap) trackMapInteraction('locations_tap_load_map');
+            setShowMap(!showMap);
+          }}
+        >
+          <Icon name="map" />{showMap ? t.hideMap : t.showMap}
+        </button>
       </div>
-      <p className="mt-1 text-steel">{loc.note}</p>
-
-      <dl className="mt-4 space-y-3">
-        {loc.address && (
-          <div className="flex gap-3">
-            <dt className="sr-only">{t.title}</dt>
-            <Icon name="map" className="mt-1 w-5 h-5 flex-none text-steel" />
-            <dd className="text-ink">{loc.address}</dd>
-          </div>
+      <p role="status">
+        {copyStatus === 'copied' && ui.copied}
+        {copyStatus === 'failed' && ui.copyFailed}
+      </p>
+      <div id={id + '-map'}>
+        {showMap && (
+          <iframe
+            aria-describedby={mapDescription}
+            title={t.mapOf + ' ' + loc.name}
+            src={`https://www.google.com/maps?q=${point}&z=16&hl=${lang}&output=embed`}
+            className="mt-3 w-full h-64 border-0"
+            referrerPolicy="no-referrer"
+          />
         )}
-        {isClinic && (
-          <div className="flex gap-3">
-            <dt className="sr-only">{t.hours}</dt>
-            <Icon name="clock" className="mt-1 w-5 h-5 flex-none text-steel" />
-            <dd className="text-ink">{hoursText}</dd>
-          </div>
-        )}
-      </dl>
-
-      {loc.coords && (
-        <>
-          <div className="mt-5">
-            <LazyMap
-              coords={loc.coords}
-              t={t}
-              lang={lang}
-              title={isClinic ? t.mapTitle : `${t.mapOf} ${loc.name}`}
-            />
-          </div>
-
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${loc.coords.lat},${loc.coords.lng}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackMapInteraction(isClinic ? 'locations_directions' : 'hospital_directions')}
-              className="btn btn-primary"
-            >
-              <Icon name="map" />
-              <span>{t.directions}</span>
-            </a>
-            {loc.address && (
-              <button type="button" onClick={() => copy(loc.address)} className="btn btn-secondary">
-                <Icon name={copyStatus === 'copied' ? 'check' : 'copy'} />
-                <span>{t.copyAddress}</span>
-              </button>
-            )}
-            <span aria-live="polite" className="text-sm text-steel">
-              {copyStatus === 'copied' && ui.copied}
-              {copyStatus === 'failed' && ui.copyFailed}
-            </span>
-          </div>
-        </>
-      )}
-
-      {isClinic && (
-        <>
-          <h4 className="mt-6 font-bold text-primary">{t.whatToBring}</h4>
-          <ul className="mt-2 space-y-1">
-            {whatToBring.map((item) => (
-              <li key={item} className="flex gap-3 text-ink">
-                <span aria-hidden="true" className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-primary" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      </div>
     </article>
   );
-};
+}
 
-const Locations = () => {
-  const { lang, content } = useLanguage();
-  const { locations, hours, whatToBring, ui } = content;
-  const t = ui.locations;
-  const hoursText = `${t.everyDay}: ${formatTime(hours.open, lang)} – ${formatTime(hours.close, lang)}`;
-
+export default function Locations() {
+  const { content: { locations, ui } } = useLanguage();
   return (
-    <section id="locations" className="section bg-white" aria-labelledby="locations-title">
-      <div className="container-page">
-        <h2 id="locations-title" className="h2">
-          {t.title}
-        </h2>
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {locations.map((loc) => (
-            <LocationCard
-              key={loc.name}
-              loc={loc}
-              t={t}
-              ui={ui}
-              lang={lang}
-              hoursText={hoursText}
-              whatToBring={whatToBring}
-            />
-          ))}
-        </div>
+    <section id="locations" className="container-page section" aria-labelledby="locations-title">
+      <h2 id="locations-title">{ui.locations.title}</h2>
+      <div className="places">
+        {locations.map((loc) => <Location key={loc.type} loc={loc} />)}
       </div>
     </section>
   );
-};
-
-export default Locations;
+}
